@@ -1,5 +1,6 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
+import { toImageUrls } from "../utils/imageUtils";
 
 /**
  * FAQPage JSON-LD schema for AEO (Answer Engine Optimization)
@@ -39,11 +40,18 @@ export const ProductStructuredData = ({ product }) => {
     ? window.location.href.split("?")[0]
     : `https://www.decorom.in/products/${product.id}`;
 
+  const extractedImages = toImageUrls(product).filter(
+    (u) => typeof u === "string" && u.trim().length > 0 && !u.startsWith("data:")
+  );
+  const finalImages = extractedImages.length > 0
+    ? extractedImages
+    : ["https://www.decorom.in/logo/logo.png"];
+
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": product.name || "Custom Nameplate",
-    "image": product.images || [product.image || "https://www.decorom.in/logo/logo.png"],
+    "image": finalImages,
     "description": product.description || `Custom ${product.name} handcrafted by Decorom in Ahmedabad, Gujarat.`,
     "sku": `DEC-${product.id}`,
     "brand": {
@@ -63,11 +71,47 @@ export const ProductStructuredData = ({ product }) => {
       "priceCurrency": "INR",
       "price": price,
       "priceValidUntil": "2027-12-31",
+      "validFrom": "2026-01-01",
       "itemCondition": "https://schema.org/NewCondition",
       "availability": "https://schema.org/InStock",
       "seller": {
         "@type": "Organization",
         "name": "Decorom",
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "0",
+          "currency": "INR",
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "IN",
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 3,
+            "unitCode": "DAY",
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 3,
+            "maxValue": 6,
+            "unitCode": "DAY",
+          },
+        },
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "IN",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 7,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
       },
     },
   };

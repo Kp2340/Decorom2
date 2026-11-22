@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { getFeaturedProducts } from '../api/products.api';
 import { BEST_SELLER_IDS, BEST_SELLER_FALLBACKS } from '../config/bestSellers';
 import { calculateFinalPrice } from '../utils/pricingUtils';
@@ -16,7 +16,6 @@ const priceFor = (product) => {
 };
 
 const HorizontalRail = () => {
-  const navigate = useNavigate();
 
   const { data: products = [] } = useQuery({
     queryKey: ['featuredProducts'],
@@ -73,10 +72,6 @@ const HorizontalRail = () => {
 
   const slides = [...items, ...items];
 
-  const handleCardClick = (id) => {
-    navigate(`/products/${id}`);
-  };
-
   return (
     <section className="py-12 bg-gray-50/50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
@@ -103,8 +98,8 @@ const HorizontalRail = () => {
         >
           {slides.map((item, index) => (
             <SwiperSlide key={`${item.id}-${index}`} style={{ width: '220px' }}>
-              <div
-                onClick={() => handleCardClick(item.id)}
+              <Link
+                to={`/products/${item.id}`}
                 className="group cursor-pointer bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-[280px]"
               >
                 <div className="relative h-[200px] w-full overflow-hidden bg-gray-100">
@@ -124,7 +119,7 @@ const HorizontalRail = () => {
                     {item.price}
                   </p>
                 </div>
-              </div>
+              </Link>
             </SwiperSlide>
           ))}
         </Swiper>

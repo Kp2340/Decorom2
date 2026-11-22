@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getFeaturedProducts } from "../api/products.api";
 import { BEST_SELLER_IDS, BEST_SELLER_FALLBACKS } from "../config/bestSellers";
@@ -19,7 +19,6 @@ const SkeletonCard = () => (
 );
 
 const BestSellers = () => {
-  const navigate = useNavigate();
 
   const { data: rawList = [], isLoading: loading, isError } = useQuery({
     queryKey: ["featuredProducts"],
@@ -82,9 +81,9 @@ const BestSellers = () => {
           {loading
             ? Array.from({ length: 8 }).map((_, i) => <SkeletonCard key={i} />)
             : products.map((product, index) => (
-                <div
+                <Link
                   key={product.id}
-                  onClick={() => navigate(`/products/${product.id}`)}
+                  to={`/products/${product.id}`}
                   className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 product-card-lift cursor-pointer flex flex-col h-full"
                 >
                   {/* Image + Rank Badge */}
@@ -123,11 +122,11 @@ const BestSellers = () => {
                         {product.basePrice.toLocaleString()}
                       </p>
                     )}
-                    <button className="w-full mt-auto bg-white hover:bg-[#E59500] text-[#E59500] hover:text-white border border-[#E59500] text-xs font-bold py-2.5 rounded-xl transition-all duration-200 active:scale-95 shadow-xs cursor-pointer">
+                    <span className="block text-center w-full mt-auto bg-white group-hover:bg-[#E59500] text-[#E59500] group-hover:text-white border border-[#E59500] text-xs font-bold py-2.5 rounded-xl transition-all duration-200 shadow-xs">
                       Order Now -&gt;
-                    </button>
+                    </span>
                   </div>
-                </div>
+                </Link>
               ))}
         </div>
 

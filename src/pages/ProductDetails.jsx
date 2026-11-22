@@ -10,6 +10,7 @@ import { CONTACT_WHATSAPP_URL, GOOGLE_MAPS_REVIEWS_URL } from "../constants/cont
 import { CATEGORIES } from "../constants/categories";
 import { recordProductView } from "../utils/recentlyViewedUtils";
 import { isFixedPrice, getDisplayPrice } from "../utils/productUtils";
+import { toImageUrls } from "../utils/imageUtils";
 import FreeDeliveryBanner from "../components/FreeDeliveryBanner";
 import TrustBadges from "../components/TrustBadges";
 import { useAuth } from "../auth/AuthContext";
@@ -193,12 +194,17 @@ const ProductDetails = () => {
     { name: product.name, url: productUrl },
   ];
 
+  const heroImage = useMemo(() => {
+    const urls = toImageUrls(product);
+    return urls[0] || "https://www.decorom.in/logo/logo.png";
+  }, [product]);
+
   return (
     <div>
       <SEO
         title={highCtrTitle}
         description={highCtrDesc}
-        image={product?.images?.[0] || ""}
+        image={heroImage}
         url={productUrl}
       />
       <ProductStructuredData product={product} />

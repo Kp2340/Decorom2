@@ -17,7 +17,8 @@ const SEO = ({ title, description, keywords, image, url, noindex = false }) => {
   const defaultKeywords =
     "Designer Nameplates Ahmedabad, Custom Nameplates Gujarat, Home Entrance Decor, LED Nameplates, Wooden Nameplates, Acrylic Nameplates";
 
-  const ogImage = image || DEFAULT_OG_IMAGE;
+  const rawImage = typeof image === "string" ? image : (image?.imageUrl || image?.url || DEFAULT_OG_IMAGE);
+  const ogImage = rawImage && !rawImage.startsWith("data:") ? rawImage : DEFAULT_OG_IMAGE;
 
   // Clean canonical URL generation without tracking query parameters
   const canonicalUrl = url
