@@ -83,6 +83,10 @@ const ProductDetails = () => {
     [product, parsedEditorConfig],
   );
 
+  const heroImage = useMemo(() => {
+    return toImageUrls(product)[0] || "";
+  }, [product]);
+
   useEffect(() => {
     const fetchProduct = async () => {
       try {
@@ -193,11 +197,6 @@ const ProductDetails = () => {
     { name: "Products", url: "https://www.decorom.in/products" },
     { name: product.name, url: productUrl },
   ];
-
-  const heroImage = useMemo(() => {
-    const urls = toImageUrls(product);
-    return urls[0] || "https://www.decorom.in/logo/logo.png";
-  }, [product]);
 
   return (
     <div>

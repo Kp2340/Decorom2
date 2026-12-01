@@ -92,8 +92,8 @@ const VideoShowcase = () => (
           1280: { slidesPerView: 5,   spaceBetween: 20 },
         }}
       >
-        {VIDEOS.map((v) => (
-          <SwiperSlide key={v.id}>
+        {[...VIDEOS, ...VIDEOS].map((v, index) => (
+          <SwiperSlide key={`${v.id}-${index}`}>
             <VideoSlideItem item={v} />
           </SwiperSlide>
         ))}
