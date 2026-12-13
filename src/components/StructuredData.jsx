@@ -34,11 +34,9 @@ export const FAQStructuredData = ({ faqs }) => {
 export const ProductStructuredData = ({ product }) => {
   if (!product) return null;
 
-  const rawPrice = product.basePrice ?? product.price ?? 999;
-  const price = Number(rawPrice) > 0 ? Number(rawPrice) : 999;
-  const canonicalProductUrl = typeof window !== "undefined"
-    ? window.location.href.split("?")[0]
-    : `https://www.decorom.in/products/${product.id}`;
+  const rawPrice = product.basePrice ?? product.price;
+  const price = Number(rawPrice) > 0 ? Number(rawPrice) : null;
+  const canonicalProductUrl = `https://www.decorom.in/products/${product.id}`;
 
   const extractedImages = toImageUrls(product).filter(
     (u) => typeof u === "string" && u.trim().length > 0 && !u.startsWith("data:")
@@ -46,6 +44,9 @@ export const ProductStructuredData = ({ product }) => {
   const finalImages = extractedImages.length > 0
     ? extractedImages
     : ["https://www.decorom.in/logo/logo.png"];
+
+  const reviewCountNum = Number(product.reviewsCount || product.reviewCount || 0);
+  const ratingNum = Number(product.rating || 0);
 
   const schema = {
     "@context": "https://schema.org",
@@ -58,62 +59,70 @@ export const ProductStructuredData = ({ product }) => {
       "@type": "Brand",
       "name": "Decorom",
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": product.rating ? String(product.rating) : "4.9",
-      "reviewCount": product.reviewsCount || product.reviewCount ? String(product.reviewsCount || product.reviewCount) : "48",
-      "bestRating": "5",
-      "worstRating": "1",
-    },
-    "offers": {
-      "@type": "Offer",
-      "url": canonicalProductUrl,
-      "priceCurrency": "INR",
-      "price": price,
-      "priceValidUntil": "2027-12-31",
-      "validFrom": "2026-01-01",
-      "itemCondition": "https://schema.org/NewCondition",
-      "availability": "https://schema.org/InStock",
-      "seller": {
-        "@type": "Organization",
-        "name": "Decorom",
-      },
-      "shippingDetails": {
-        "@type": "OfferShippingDetails",
-        "shippingRate": {
-          "@type": "MonetaryAmount",
-          "value": "0",
-          "currency": "INR",
-        },
-        "shippingDestination": {
-          "@type": "DefinedRegion",
-          "addressCountry": "IN",
-        },
-        "deliveryTime": {
-          "@type": "ShippingDeliveryTime",
-          "handlingTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 1,
-            "maxValue": 3,
-            "unitCode": "DAY",
+    ...(ratingNum > 0 && reviewCountNum > 0
+      ? {
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": String(ratingNum),
+            "reviewCount": String(reviewCountNum),
+            "bestRating": "5",
+            "worstRating": "1",
           },
-          "transitTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 3,
-            "maxValue": 6,
-            "unitCode": "DAY",
+        }
+      : {}),
+    ...(price !== null
+      ? {
+          "offers": {
+            "@type": "Offer",
+            "url": canonicalProductUrl,
+            "priceCurrency": "INR",
+            "price": price,
+            "priceValidUntil": "2027-12-31",
+            "validFrom": "2026-01-01",
+            "itemCondition": "https://schema.org/NewCondition",
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@type": "Organization",
+              "name": "Decorom",
+            },
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "value": "0",
+                "currency": "INR",
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "IN",
+              },
+              "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 1,
+                  "maxValue": 3,
+                  "unitCode": "DAY",
+                },
+                "transitTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 3,
+                  "maxValue": 6,
+                  "unitCode": "DAY",
+                },
+              },
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "IN",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 7,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/FreeReturn",
+            },
           },
-        },
-      },
-      "hasMerchantReturnPolicy": {
-        "@type": "MerchantReturnPolicy",
-        "applicableCountry": "IN",
-        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": 7,
-        "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/FreeReturn",
-      },
-    },
+        }
+      : {}),
   };
 
   return (

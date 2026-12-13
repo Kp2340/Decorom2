@@ -178,11 +178,49 @@ const ProductDetails = () => {
     window.open(CONTACT_WHATSAPP_URL(message), "_blank", "noopener,noreferrer");
   };
 
-  if (loading) return <div className="text-center py-20">Loading...</div>;
-  if (error)
-    return <div className="text-center py-20 text-red-500">{error}</div>;
-  if (!product)
-    return <div className="text-center py-20">Product not found</div>;
+  const heroImage = useMemo(() => {
+    const urls = toImageUrls(product);
+    return urls[0] || "https://www.decorom.in/logo/logo.png";
+  }, [product]);
+
+  if (loading) {
+    return (
+      <>
+        <SEO
+          title="Custom Designer Nameplate"
+          description="View handcrafted custom designer door nameplates from Decorom in Ahmedabad, Gujarat with free delivery across India."
+          url={`https://www.decorom.in/products/${productId}`}
+        />
+        <div className="text-center py-20">Loading...</div>
+      </>
+    );
+  }
+  if (error) {
+    return (
+      <>
+        <SEO
+          title="Product Unavailable"
+          description="Unable to load nameplate details right now."
+          url={`https://www.decorom.in/products/${productId}`}
+          noindex={true}
+        />
+        <div className="text-center py-20 text-red-500">{error}</div>
+      </>
+    );
+  }
+  if (!product) {
+    return (
+      <>
+        <SEO
+          title="Product Not Found"
+          description="The requested nameplate could not be found."
+          url={`https://www.decorom.in/products/${productId}`}
+          noindex={true}
+        />
+        <div className="text-center py-20">Product not found</div>
+      </>
+    );
+  }
 
   const displayPrice = getDisplayPrice(product, config && config.isValid ? config.price : 0);
 

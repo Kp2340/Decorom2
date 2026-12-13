@@ -201,7 +201,7 @@ const CategoryPage = () => {
   const breadcrumbItems = [
     { name: "Home", url: "https://www.decorom.in" },
     { name: "Categories", url: "https://www.decorom.in/products" },
-    { name: "Nameplates", url: canonicalUrl },
+    { name: `${currentCategory.name} Nameplates`, url: canonicalUrl },
   ];
 
   return (

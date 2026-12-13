@@ -56,9 +56,10 @@ const BestSellers = () => {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title="Best Selling Door Nameplates in Ahmedabad | Top Custom Designs"
-        description="Explore Decorom's highest-rated custom door nameplates in Ahmedabad. Trending acrylic, wooden & LED designs with 5-star customer reviews and free doorstep delivery."
+        title="Best Selling Nameplates in Ahmedabad | Top Designs"
+        description="Shop Decorom's best-selling custom door nameplates in Ahmedabad starting at ₹799. Acrylic, teak wood, SS 304 & LED designs with free pan-India delivery."
         keywords="Best Seller Nameplates, Popular Nameplates Ahmedabad, Top Nameplate Designs, Trending Door Nameplates"
+        url="https://www.decorom.in/best-sellers"
       />
 
       {/* Page Header */}

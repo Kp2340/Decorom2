@@ -159,7 +159,7 @@ const Footer = () => (
         <p className="text-slate-400 text-right whitespace-nowrap">
           Made with <span className="text-red-500">♥</span> by{" "}
           <a
-            href="https://zendadigitalsolutions.com"
+            href="https://zendadigitalsolutions.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white font-medium transition-colors duration-200"

@@ -13,7 +13,6 @@
     <meta name="keywords" content="Designer Nameplates Ahmedabad, Custom Nameplates Gujarat, Door Name Plates Online, LED Nameplates, Wooden Nameplates, Acrylic Nameplates" />
     <meta name="author" content="Decorom" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.decorom.in" />
 
     <!-- Local SEO Geo-Tags (Ahmedabad, Gujarat) -->
     <meta name="geo.region" content="IN-GJ" />
@@ -24,7 +23,6 @@
     <!-- Open Graph / Facebook / WhatsApp Preview -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Decorom" />
-    <meta property="og:url" content="https://www.decorom.in" />
     <meta property="og:title" content="Decorom | Premium Designer Nameplates in Ahmedabad" />
     <meta
       property="og:description"
@@ -38,7 +36,6 @@
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@decorom_in" />
-    <meta name="twitter:url" content="https://www.decorom.in" />
     <meta name="twitter:title" content="Decorom | Premium Designer Nameplates in Ahmedabad" />
     <meta
       name="twitter:description"
@@ -52,6 +49,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/logo/logo.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <!-- Agentic Resource Discovery (ARD) Manifest -->
+    <link rel="ard" type="application/json" href="/.well-known/ard.json" />
     <link rel="ai-catalog" type="application/ai-catalog+json" href="https://www.decorom.in/ai-catalog.json" />
     <meta name="theme-color" content="#2C3E50" />
 
@@ -82,12 +80,19 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
+      "@type": ["Store", "LocalBusiness"],
+      "@id": "https://www.decorom.in/#business",
       "name": "Decorom",
       "image": "https://www.decorom.in/logo/logo.png",
+      "logo": "https://www.decorom.in/logo/logo.png",
       "telephone": "+91-9016707658",
       "email": "decorom213@gmail.com",
       "url": "https://www.decorom.in",
+      "hasMap": "https://www.google.com/maps?cid=6058749169901264755",
+      "sameAs": [
+        "https://www.facebook.com/decoromindia/",
+        "https://www.instagram.com/decorom.in/"
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Shop A/7, Second Floor, Shreekunj Shopping Centre, Near HDFC Bank, K.K. Nagar, Ghatlodiya",
