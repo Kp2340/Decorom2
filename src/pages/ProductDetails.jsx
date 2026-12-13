@@ -84,7 +84,8 @@ const ProductDetails = () => {
   );
 
   const heroImage = useMemo(() => {
-    return toImageUrls(product)[0] || "";
+    const urls = toImageUrls(product);
+    return urls[0] || "https://www.decorom.in/logo/logo.png";
   }, [product]);
 
   useEffect(() => {
@@ -177,11 +178,6 @@ const ProductDetails = () => {
 
     window.open(CONTACT_WHATSAPP_URL(message), "_blank", "noopener,noreferrer");
   };
-
-  const heroImage = useMemo(() => {
-    const urls = toImageUrls(product);
-    return urls[0] || "https://www.decorom.in/logo/logo.png";
-  }, [product]);
 
   if (loading) {
     return (
