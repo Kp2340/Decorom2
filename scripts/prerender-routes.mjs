@@ -28,7 +28,7 @@ function formatSize(sizeStr) {
 }
 
 function upgradeImageUrl(url) {
-  if (!url || typeof url !== "string") return `${BASE_URL}/logo/hero-bg.jpg`;
+  if (!url || typeof url !== "string") return `${BASE_URL}/og-decorom.jpg`;
   return url.replace(/\/w_\d+,/, "/w_800,");
 }
 
@@ -72,7 +72,18 @@ function buildHeadTags({ title, description, canonical, image, type = "website",
   const escTitle = escapeHtml(title);
   const escDesc = escapeHtml(description);
   const escCanonical = escapeHtml(canonical);
-  const escImage = escapeHtml(image || `${BASE_URL}/logo/hero-bg.jpg`);
+  const resolvedImage = image || `${BASE_URL}/og-decorom.jpg`;
+  const escImage = escapeHtml(resolvedImage);
+  const isDefaultOg = resolvedImage.endsWith("/og-decorom.jpg");
+  const ogImageType = isDefaultOg
+    ? `<meta data-rh="true" property="og:image:type" content="image/jpeg" />`
+    : "";
+  const ogImageDims = isDefaultOg
+    ? [
+        `<meta data-rh="true" property="og:image:width" content="1200" />`,
+        `<meta data-rh="true" property="og:image:height" content="630" />`,
+      ].join("\n    ")
+    : "";
 
   const schemaBlocks = jsonLd
     .map(
@@ -91,6 +102,9 @@ function buildHeadTags({ title, description, canonical, image, type = "website",
     `<meta data-rh="true" property="og:description" content="${escDesc}" />`,
     `<meta data-rh="true" property="og:url" content="${escCanonical}" />`,
     `<meta data-rh="true" property="og:image" content="${escImage}" />`,
+    ogImageType,
+    ogImageDims,
+    `<meta data-rh="true" property="og:image:alt" content="${escTitle}" />`,
     `<meta data-rh="true" property="og:locale" content="en_IN" />`,
     `<meta data-rh="true" name="twitter:card" content="summary_large_image" />`,
     `<meta data-rh="true" name="twitter:site" content="@decorom_in" />`,

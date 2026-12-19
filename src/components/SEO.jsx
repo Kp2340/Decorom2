@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const DEFAULT_OG_IMAGE = "https://www.decorom.in/logo/logo.png";
+const DEFAULT_OG_IMAGE = "https://www.decorom.in/og-decorom.jpg";
 const BASE_DOMAIN = "https://www.decorom.in";
 
 const SEO = ({ title, description, keywords, image, url, noindex = false }) => {
@@ -50,8 +50,10 @@ const SEO = ({ title, description, keywords, image, url, noindex = false }) => {
       <meta property="og:title" content={formattedTitle} />
       <meta property="og:description" content={description || defaultDescription} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:image:type" content="image/jpeg" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={formattedTitle} />
       <meta property="og:locale" content="en_IN" />
 
       {/* Twitter Cards */}
