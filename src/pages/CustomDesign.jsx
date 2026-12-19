@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { submitCustomInquiry } from "../api/orders.api";
 import SEO from "../components/SEO";
@@ -12,8 +12,39 @@ const CustomDesign = () => {
     city: "",
     description: "",
   });
+  const [referenceImage, setReferenceImage] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Please select a valid image file (JPG, PNG, or WEBP).");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Reference image must be 5 MB or smaller.");
+      return;
+    }
+    setError(null);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setReferenceImage(file);
+    setPreviewUrl(URL.createObjectURL(file));
+  };
+
+  const handleRemoveImage = () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setReferenceImage(null);
+    setPreviewUrl(null);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -21,7 +52,7 @@ const CustomDesign = () => {
     setError(null);
 
     try {
-      const response = await submitCustomInquiry(formData);
+      const response = await submitCustomInquiry(formData, referenceImage);
       if (response && response.orderId) {
         navigate(`/track/${response.orderId}`);
       } else {
@@ -146,6 +177,45 @@ const CustomDesign = () => {
                     value={formData.description}
                     onChange={(e) => setFormData({...formData, description: e.target.value})}
                   />
+                </div>
+
+                <div className="space-y-2">
+                  <label htmlFor="referenceImage" className="text-[10px] uppercase font-black text-gray-400 tracking-wider">
+                    Reference Image (Optional, max 5 MB)
+                  </label>
+                  {previewUrl ? (
+                    <div className="flex items-center gap-4 p-3 bg-gray-50 rounded-2xl border border-gray-200">
+                      <img
+                        src={previewUrl}
+                        alt="Reference preview"
+                        className="w-16 h-16 rounded-xl object-cover border border-gray-200"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-bold text-gray-700 truncate">{referenceImage?.name}</p>
+                        <button
+                          type="button"
+                          onClick={handleRemoveImage}
+                          className="mt-1 text-xs font-bold text-red-600 hover:underline cursor-pointer"
+                        >
+                          Remove image
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <label
+                      htmlFor="referenceImage"
+                      className="flex items-center justify-center gap-2 w-full px-5 py-4 bg-gray-50 border-2 border-dashed border-gray-200 hover:border-[#E59500] rounded-2xl cursor-pointer transition-colors text-sm font-bold text-gray-500"
+                    >
+                      <span>Upload a reference photo (JPG, PNG, WEBP)</span>
+                      <input
+                        id="referenceImage"
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageChange}
+                        className="sr-only"
+                      />
+                    </label>
+                  )}
                 </div>
 
                 {error && <p className="text-red-500 text-xs font-bold">{error}</p>}
