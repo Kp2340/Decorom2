@@ -166,12 +166,12 @@ async function prerender() {
     },
     {
       route: "/name-plate-ahmedabad",
-      title: "Custom Name Plate for House in Ahmedabad | Maker & Shop | Decorom",
+      title: "Custom Name Plate in Ahmedabad & Gandhinagar | Maker & Shop | Decorom",
       description:
-        "Looking for a custom house name plate in Ahmedabad? Decorom crafts waterproof acrylic, wooden, ACP, metal & SS 304 door nameplates with free delivery across Ahmedabad & India.",
-      heading: "Custom Name Plate for House in Ahmedabad",
+        "Custom house nameplates in Ahmedabad, Gandhinagar & across Gujarat. Waterproof acrylic, wooden, ACP, metal & SS 304 door plates shipped free with screws, bolts & farmo (character mounting template).",
+      heading: "Custom Name Plate in Ahmedabad & Gandhinagar",
       summary:
-        "Handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin door nameplates made in Ghatlodiya, Ahmedabad with Gujarati, Hindi & English fonts.",
+        "Handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin door nameplates delivered across Ahmedabad, Gandhinagar & all of Gujarat with screws, bolts & farmo (character placement base template).",
     },
     {
       route: "/customers",

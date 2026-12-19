@@ -86,8 +86,8 @@ const FAQS = [
     a: "Yes. Every nameplate can be customized in English, Gujarati, or Hindi scripts with symbols such as Om, Swastik, Ganesha, or custom family motifs.",
   },
   {
-    q: "Do you provide delivery across Ahmedabad and India?",
-    a: "Yes, we offer free doorstep delivery across Ahmedabad (including Ghatlodiya, Satellite, Bopal, SG Highway, Bodakdev, and Gandhinagar) and pan-India insured packaging.",
+    q: "Do you provide delivery across Ahmedabad, Gandhinagar, and Gujarat?",
+    a: "Yes, we offer free doorstep delivery across Ahmedabad, Gandhinagar, and all of Gujarat (plus pan-India insured packaging). Every nameplate ships with screws, bolts, and a farmo (alignment base/template showing exactly where to place the characters and drill holes).",
   },
 ];
 
@@ -114,10 +114,10 @@ const AhmedabadNameplates = () => {
   return (
     <div className="bg-white text-slate-900">
       <SEO
-        title="Custom Name Plate for House in Ahmedabad | Maker & Shop"
-        description="Looking for a custom house name plate in Ahmedabad? Decorom crafts waterproof acrylic, wooden, ACP, metal & SS 304 door nameplates with free delivery across Ahmedabad & India."
+        title="Custom Name Plate in Ahmedabad & Gandhinagar | Maker & Shop"
+        description="Custom house nameplates in Ahmedabad, Gandhinagar & across Gujarat. Waterproof acrylic, wooden, ACP, metal & SS 304 door plates shipped free with screws, bolts & farmo (character mounting template)."
         url={canonical}
-        keywords="name plate for house ahmedabad, name plate ahmedabad, name plate maker ahmedabad, acrylic name plate ahmedabad, wooden name plate ahmedabad, name plate shop ahmedabad"
+        keywords="name plate for house ahmedabad, name plate ahmedabad, name plate gandhinagar, name plate maker ahmedabad, acrylic name plate ahmedabad, wooden name plate ahmedabad, name plate gujarat"
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
@@ -130,10 +130,10 @@ const AhmedabadNameplates = () => {
             Ahmedabad Nameplate Studio
           </p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">
-            Custom Name Plate for House in Ahmedabad
+            Custom Name Plate in Ahmedabad &amp; Gandhinagar
           </h1>
           <p className="text-slate-200 text-base sm:text-lg max-w-3xl mb-7 leading-relaxed">
-            Handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin door nameplates made in Ghatlodiya, Ahmedabad — with Gujarati, Hindi &amp; English font options and free doorstep delivery across India.
+            Handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin door nameplates made in Ghatlodiya, Ahmedabad — delivered free across Gandhinagar, all of Gujarat, and India with <strong>screws, bolts &amp; farmo</strong> (character placement mounting template) included.
           </p>
           <div className="flex flex-wrap gap-3">
             <a
@@ -236,7 +236,10 @@ const AhmedabadNameplates = () => {
             </a>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-            <h2 className="text-lg font-bold mb-3">Delivery Areas Across Ahmedabad</h2>
+            <h2 className="text-lg font-bold mb-3">Delivery Across Ahmedabad, Gandhinagar &amp; Gujarat</h2>
+            <p className="text-xs text-slate-700 mb-3 leading-relaxed">
+              Every order ships installation-ready with <strong>screws, bolts, and a farmo</strong> (mounting base template showing where to place characters and drill holes).
+            </p>
             <div className="flex flex-wrap gap-2">
               {AREAS_SERVED.map((area) => (
                 <span
