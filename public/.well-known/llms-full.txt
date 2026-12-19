@@ -54,5 +54,5 @@ Decorom's live online customizer enables buyers to preview their exact names bef
 
 ## 4. Ordering, Dispatch & Pan-India Fulfillment
 - **Dispatch SLA**: Handcrafted and dispatched within 2 to 3 business days from design confirmation.
-- **Delivery**: Next-day doorstep delivery within Ahmedabad and Gandhinagar; 4 to 6 working days express courier across all states in India.
+- **Delivery**: Next-day doorstep delivery within Ahmedabad; 4 to 6 working days express courier across all states in India.
 - **Warranty**: 1-year manufacturer warranty against letter detachment, manufacturing defects, and LED lighting failure.
