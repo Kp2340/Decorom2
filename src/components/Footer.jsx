@@ -67,6 +67,7 @@ const Footer = () => (
         <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">Quick Links</h3>
         <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
           <li><Link to="/products" className="hover:text-[#E59500] transition-colors duration-200">All Products</Link></li>
+          <li><Link to="/name-plate-ahmedabad" className="hover:text-[#E59500] transition-colors duration-200">Ahmedabad Nameplates</Link></li>
           <li><Link to="/best-sellers" className="hover:text-[#E59500] transition-colors duration-200">Best Sellers</Link></li>
           <li><Link to="/custom-design" className="hover:text-[#E59500] transition-colors duration-200">Custom Design</Link></li>
           <li><Link to="/customers" className="hover:text-[#E59500] transition-colors duration-200">Happy Customers</Link></li>

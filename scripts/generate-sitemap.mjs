@@ -45,6 +45,7 @@ async function generateSitemap() {
   const urls = [
     { loc: `${BASE_URL}/`, lastmod: today, changefreq: "daily", priority: "1.0" },
     { loc: `${BASE_URL}/products`, lastmod: today, changefreq: "daily", priority: "0.9" },
+    { loc: `${BASE_URL}/name-plate-ahmedabad`, lastmod: today, changefreq: "weekly", priority: "0.9" },
     { loc: `${BASE_URL}/best-sellers`, lastmod: today, changefreq: "weekly", priority: "0.85" },
     { loc: `${BASE_URL}/customers`, lastmod: today, changefreq: "weekly", priority: "0.8" },
     { loc: `${BASE_URL}/custom-design`, lastmod: today, changefreq: "monthly", priority: "0.75" },

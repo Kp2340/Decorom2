@@ -27,6 +27,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const BestSellers = lazy(() => import("./pages/BestSellers"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const Wishlist = lazy(() => import("./pages/Wishlist"));
+const AhmedabadNameplates = lazy(() => import("./pages/AhmedabadNameplates"));
 
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
@@ -67,6 +68,7 @@ const App = () => (
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/products" element={<Products />} />
+                  <Route path="/name-plate-ahmedabad" element={<AhmedabadNameplates />} />
                   <Route path="/customers" element={<Customers />} />
                   <Route path="/category/:materialName" element={<CategoryPage />} />
                   <Route path="/products/:productId" element={<ProductDetails />} />
