@@ -116,7 +116,7 @@ const HorizontalRail = () => {
                     {item.name}
                   </p>
                   <p className="text-sm font-bold text-gray-900 mt-1">
-                    {item.price}
+                    {item.price ? `₹${Number(item.price).toLocaleString("en-IN")}` : ""}
                   </p>
                 </div>
               </Link>

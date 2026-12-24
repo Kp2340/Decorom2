@@ -1,4 +1,5 @@
 import { PROMO_CODES, PROMO_PRIORITY } from "../config/promos";
+import { getMidnightIST } from "./deliveryUtils";
 
 const FIRST_VISIT_KEY = "decorom_first_visit_ts";
 const IS_RETURNING_KEY = "decorom_is_returning";
@@ -25,10 +26,9 @@ export function getCountdownTarget(code) {
   if (!promo) return null;
 
   if (promo.expiryMode === "END_OF_DAY") {
-    const firstVisitTs = parseInt(localStorage.getItem(FIRST_VISIT_KEY) || Date.now().toString(), 10);
-    const visitDate = new Date(firstVisitTs);
-    visitDate.setHours(23, 59, 59, 999);
-    return visitDate;
+    // Match backend daily IST expiry rules so returning visitors aren't permanently locked out
+    // after day 1 (previously anchored to FIRST_VISIT_KEY in browser-local time).
+    return getMidnightIST();
   }
 
   if (promo.expiryMode === "FIXED_DATE" && promo.expiryDate) {

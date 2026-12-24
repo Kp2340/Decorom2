@@ -221,11 +221,11 @@ const Header = () => {
         {/* Mobile Logo + Close */}
         <div className="flex items-center justify-between p-4 border-b border-slate-800">
           <img
-            src="/logo/logo.png"
+            src="/logo/decorom-email.png"
             alt="Decorom"
-            width="60"
-            height="36"
-            className="h-9 w-auto brightness-0 invert"
+            width="72"
+            height="38"
+            className="h-9 w-auto rounded-md drop-shadow-xs shrink-0"
           />
           <button
             onClick={closeMenu}

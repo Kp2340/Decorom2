@@ -1,4 +1,5 @@
 import { Phone } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { CONTACT_WHATSAPP_URL, CONTACT_PHONE } from "../constants/contact";
 
 const WhatsAppIcon = () => (
@@ -7,8 +8,12 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-const FloatingButtons = () => (
-  <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2 sm:gap-3 items-end">
+const FloatingButtons = () => {
+  const { pathname } = useLocation();
+  const isProductDetail = /^\/products\/[^/]+\/?$/.test(pathname);
+
+  return (
+  <div className={`fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-50 ${isProductDetail ? "hidden sm:flex" : "flex"} flex-col gap-2 sm:gap-3 items-end`}>
     {/* Call button */}
     <a
       href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}
@@ -39,6 +44,7 @@ const FloatingButtons = () => (
       </span>
     </a>
   </div>
-);
+  );
+};
 
 export default FloatingButtons;

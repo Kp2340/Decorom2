@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { AlertCircle } from "lucide-react";
 import { processCheckout } from "../api/checkout.api";
 import { getProductById } from "../api/products.api";
-import { toImageUrls } from "../utils/imageUtils";
+import { PLACEHOLDER_IMAGE, toImageUrls } from "../utils/imageUtils";
 import { initFirstVisit, getEligiblePromo, calculateDiscount } from "../utils/promoUtils";
 import PromoSection from "../components/PromoSection";
 import FreeDeliveryBanner from "../components/FreeDeliveryBanner";
@@ -113,8 +113,7 @@ const Checkout = () => {
 
   if (!product || !config) return null;
   const productImages = toImageUrls(product);
-  const productImageSrc =
-    productImages[0] || "https://via.placeholder.com/64x64?text=No+Image";
+  const productImageSrc = productImages[0] || PLACEHOLDER_IMAGE;
 
   const handleShippingChange = (e) => {
     const { name, value } = e.target;

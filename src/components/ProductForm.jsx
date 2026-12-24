@@ -1,6 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { deleteProductImage } from "../api/admin.api";
 
+const unwrapEditorConfig = (raw) => {
+  let current = raw;
+  let depth = 0;
+  while (typeof current === "string" && depth < 25) {
+    const trimmed = current.trim();
+    if (!trimmed) return null;
+    try {
+      current = JSON.parse(trimmed);
+      depth += 1;
+    } catch {
+      return null;
+    }
+  }
+  return current && typeof current === "object" && !Array.isArray(current) ? current : null;
+};
+
 const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
   const [formData, setFormData] = useState({
     name: "",
@@ -149,9 +165,10 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         defaultSize: initialData.defaultSize || "",
         customizable: Boolean(initialData.customizable),
         featured: Boolean(initialData.featured),
-        editorConfig: initialData.editorConfig
-          ? JSON.stringify(initialData.editorConfig, null, 2)
-          : "",
+        editorConfig: (() => {
+          const parsed = unwrapEditorConfig(initialData.editorConfig);
+          return parsed ? JSON.stringify(parsed, null, 2) : "";
+        })(),
       });
 
       // Handle existing images with IDs - backend returns 'images' array
@@ -271,15 +288,16 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
       return;
     }
 
-    // editorConfig MUST be sent as a JSON string inside the single "data" field.
-    // Validate it is valid JSON before sending (but keep it as a string).
-    if (formData.editorConfig) {
-      try {
-        JSON.parse(formData.editorConfig);
-      } catch {
+    // editorConfig MUST be sent as a single JSON-encoded string inside "data".
+    // Unwrap any accidentally double-escaped input before re-serializing once.
+    let serializedEditorConfig = "{}";
+    if (formData.editorConfig && formData.editorConfig.trim()) {
+      const parsedConfig = unwrapEditorConfig(formData.editorConfig);
+      if (!parsedConfig) {
         setError("Invalid JSON in Editor Config");
         return;
       }
+      serializedEditorConfig = JSON.stringify(parsedConfig);
     }
 
     const payload = {
@@ -291,7 +309,7 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
       ...(formData.defaultSize ? { defaultSize: formData.defaultSize } : {}),
       customizable: Boolean(formData.customizable),
       featured: Boolean(formData.featured),
-      editorConfig: formData.editorConfig || "{}", // backend expects string
+      editorConfig: serializedEditorConfig, // backend expects single JSON string
       imageOrder: existingImages
         .map((img) => img.id)
         .filter((id) => id && !String(id).startsWith("temp-") && !String(id).startsWith("link-")),
@@ -481,8 +499,8 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
                 defaultHeight: 8,
                 fonts: ["Cinzel", "Great Vibes", "Montserrat", "Playfair Display"],
                 textZones: [
-                  { id: "family_name", label: "Family Name / Main Text", placeholder: "The Patels", default: "The Patels" },
-                  { id: "house_number", label: "House Number / Flat No.", placeholder: "A-302", default: "A-302" }
+                  { id: "familyName", label: "Family Name / Main Text", placeholder: "The Patels", default: "The Patels" },
+                  { id: "flatNumber", label: "House Number / Flat No.", placeholder: "A-302", default: "A-302" }
                 ]
               };
               setFormData((prev) => ({

@@ -42,6 +42,7 @@ const ProductDetails = () => {
 
   // State for calculator values to pass to checkout
   const [config, setConfig] = useState(null);
+  const [dimensionError, setDimensionError] = useState("");
 
   // Dimensions driven by the live nameplate editor (when the product supports it)
   const [editorDimensions, setEditorDimensions] = useState(null);
@@ -103,22 +104,41 @@ const ProductDetails = () => {
     fetchProduct();
   }, [productId]);
 
-  // "You may also like" — same material, excludes the current product.
+  // "You may also like" — match exact or alias material, fallback to catalog list so composite/MS/SS SKUs stay populated.
   useEffect(() => {
     if (!product) return;
-    const category = CATEGORIES.find(
-      (c) => c.name.toLowerCase() === (product.material || "").toLowerCase(),
-    );
-    if (!category) {
-      setRelatedProducts([]);
-      return;
-    }
+    const rawMaterial = (product.material || "").toLowerCase();
+    const resolveCategory = () => {
+      const exact = CATEGORIES.find((c) => c.name.toLowerCase() === rawMaterial);
+      if (exact) return exact;
+      const rules = [
+        { test: /\b(mild\s*steel|ms)\b/, id: "5" },
+        { test: /\b(stainless\s*steel|ss|steel)\b/, id: "4" },
+        { test: /\bacrylic\b/, id: "1" },
+        { test: /\bacp\b/, id: "2" },
+        { test: /\bwood(en)?\b/, id: "3" },
+        { test: /\bresin\b/, id: "6" },
+      ];
+      const matched = rules.find((r) => r.test.test(rawMaterial));
+      return matched ? CATEGORIES.find((c) => c.id === matched.id) : null;
+    };
+    const category = resolveCategory();
     let cancelled = false;
     (async () => {
       try {
-        const data = await getProducts(0, 8, category.id);
-        const list = data?.content ?? (Array.isArray(data) ? data : []);
-        if (!cancelled) setRelatedProducts(list.filter((p) => p.id !== product.id));
+        let filtered = [];
+        if (category) {
+          const data = await getProducts(0, 8, category.id);
+          const list = data?.content ?? (Array.isArray(data) ? data : []);
+          filtered = list.filter((p) => p.id !== product.id);
+        }
+        if (filtered.length === 0) {
+          const fallbackData = await getProducts(0, 8);
+          const fallbackList =
+            fallbackData?.content ?? (Array.isArray(fallbackData) ? fallbackData : []);
+          filtered = fallbackList.filter((p) => p.id !== product.id);
+        }
+        if (!cancelled) setRelatedProducts(filtered);
       } catch {
         if (!cancelled) setRelatedProducts([]);
       }
@@ -129,6 +149,7 @@ const ProductDetails = () => {
   }, [product]);
 
   const handlePriceChange = React.useCallback((newConfig) => {
+    if (newConfig?.isValid) setDimensionError("");
     setConfig((prev) => {
       if (
         prev &&
@@ -149,9 +170,10 @@ const ProductDetails = () => {
 
   const handleBuyNow = () => {
     if (!config || !config.isValid) {
-      alert("Please select valid dimensions.");
+      setDimensionError("Please select valid dimensions (1\" to 96\") before ordering.");
       return;
     }
+    setDimensionError("");
 
     navigate(`/products/${product.id}/checkout`, {
       state: { config, product },
@@ -160,7 +182,7 @@ const ProductDetails = () => {
 
   const handleWhatsAppCustomize = () => {
     const productUrl = typeof window !== "undefined" ? window.location.href : "";
-    const imageUrl = product.images?.[0] || "";
+    const imageUrl = toImageUrls(product)[0] || "";
     
     let message = `Hello Decorom Team, I am interested in personalizing a nameplate for my home. Below are the details of the design I found on your website:\n\n`;
     message += `*Product:* ${product.name}\n`;
@@ -400,6 +422,11 @@ const ProductDetails = () => {
           <TrustBadges variant="compact" className="mb-6" />
 
           <div className="flex flex-col gap-3">
+            {dimensionError && (
+              <p role="alert" className="text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                {dimensionError}
+              </p>
+            )}
             <button
               onClick={handleBuyNow}
               className="w-full bg-white hover:bg-[#E59500] text-[#E59500] hover:text-white border border-[#E59500] font-bold py-4 px-6 rounded-xl shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 text-base cursor-pointer"
@@ -435,7 +462,13 @@ const ProductDetails = () => {
       </div>
 
       {/* Sticky mobile buy bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 flex items-center gap-3">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3">
+        {dimensionError && (
+          <p role="alert" className="text-xs font-medium text-red-700 mb-2">
+            {dimensionError}
+          </p>
+        )}
+        <div className="flex items-center gap-3">
         <div className="flex flex-col leading-tight">
           <span className="text-[10px] text-slate-400 uppercase font-semibold">Total</span>
           <span className="text-lg font-bold text-[#2C3E50]">₹{displayPrice.toLocaleString("en-IN")}</span>
@@ -453,6 +486,7 @@ const ProductDetails = () => {
         >
           <WhatsAppIcon />
         </button>
+        </div>
       </div>
     </div>
   );

@@ -3,6 +3,28 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, X, Trash2, ShoppingBag, Sparkles } from "lucide-react";
 import { useWishlist } from "../wishlist/WishlistContext";
 import { toImageUrls } from "../utils/imageUtils";
+import { calculateFinalPrice } from "../utils/pricingUtils";
+import { getDisplayPrice, isFixedPrice, parseDefaultSize } from "../utils/productUtils";
+
+const buildDefaultConfig = (item) => {
+  const fixed = isFixedPrice(item);
+  const { width, height } = parseDefaultSize(item?.defaultSize || item?.size);
+  const w = fixed ? width : width || 12;
+  const h = fixed ? height : height || 8;
+  const calculated = fixed ? 0 : calculateFinalPrice(item?.material || "", w, h);
+  const price = getDisplayPrice(item, calculated);
+  return {
+    width: w,
+    height: h,
+    price,
+    withLighting: false,
+    withFitting: false,
+    material: item?.material || "",
+    totalSqInch: w * h,
+    isValid: price > 0,
+    fixedPrice: fixed,
+  };
+};
 
 const MiniCartDrawer = () => {
   const { items, isDrawerOpen, closeDrawer, removeFromWishlist, count } = useWishlist();
@@ -27,10 +49,12 @@ const MiniCartDrawer = () => {
   if (!isDrawerOpen) return null;
 
   const handleCheckoutItem = (item) => {
+    const config = buildDefaultConfig(item);
     closeDrawer();
     navigate(`/products/${item.id}/checkout`, {
       state: {
         product: item,
+        config,
       },
     });
   };
@@ -108,7 +132,7 @@ const MiniCartDrawer = () => {
               items.map((item) => {
                 const imgUrls = toImageUrls(item);
                 const thumbnail = imgUrls[0] || item.thumbnailUrl || "/logo/logo.png";
-                const price = item.basePrice ?? item.price ?? 0;
+                const price = buildDefaultConfig(item).price;
 
                 return (
                   <div key={item.id} className="py-4 flex gap-4 items-start group">
