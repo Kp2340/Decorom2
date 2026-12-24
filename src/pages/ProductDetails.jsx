@@ -7,7 +7,7 @@ import ProductCard from "../components/ProductCard";
 import SEO from "../components/SEO";
 import { ProductStructuredData, BreadcrumbStructuredData } from "../components/StructuredData";
 import { CONTACT_WHATSAPP_URL, GOOGLE_MAPS_REVIEWS_URL } from "../constants/contact";
-import { CATEGORIES } from "../constants/categories";
+import { CATEGORIES, slugify } from "../constants/categories";
 import { recordProductView } from "../utils/recentlyViewedUtils";
 import { isFixedPrice, getDisplayPrice } from "../utils/productUtils";
 import { toImageUrls } from "../utils/imageUtils";
@@ -29,6 +29,22 @@ const WhatsAppIcon = ({ className = "w-6 h-6 shrink-0 transition-transform durat
     />
   </svg>
 );
+
+const resolveProductCategory = (rawMaterial = "") => {
+  const mat = rawMaterial.toLowerCase();
+  const exact = CATEGORIES.find((c) => c.name.toLowerCase() === mat);
+  if (exact) return exact;
+  const rules = [
+    { test: /\b(mild\s*steel|ms)\b/, id: "5" },
+    { test: /\b(stainless\s*steel|ss|steel)\b/, id: "4" },
+    { test: /\bacrylic\b/, id: "1" },
+    { test: /\bacp\b/, id: "2" },
+    { test: /\bwood(en)?\b/, id: "3" },
+    { test: /\bresin\b/, id: "6" },
+  ];
+  const matched = rules.find((r) => r.test.test(mat));
+  return matched ? CATEGORIES.find((c) => c.id === matched.id) : null;
+};
 
 const ProductDetails = () => {
   const { productId } = useParams();
@@ -107,22 +123,7 @@ const ProductDetails = () => {
   // "You may also like" — match exact or alias material, fallback to catalog list so composite/MS/SS SKUs stay populated.
   useEffect(() => {
     if (!product) return;
-    const rawMaterial = (product.material || "").toLowerCase();
-    const resolveCategory = () => {
-      const exact = CATEGORIES.find((c) => c.name.toLowerCase() === rawMaterial);
-      if (exact) return exact;
-      const rules = [
-        { test: /\b(mild\s*steel|ms)\b/, id: "5" },
-        { test: /\b(stainless\s*steel|ss|steel)\b/, id: "4" },
-        { test: /\bacrylic\b/, id: "1" },
-        { test: /\bacp\b/, id: "2" },
-        { test: /\bwood(en)?\b/, id: "3" },
-        { test: /\bresin\b/, id: "6" },
-      ];
-      const matched = rules.find((r) => r.test.test(rawMaterial));
-      return matched ? CATEGORIES.find((c) => c.id === matched.id) : null;
-    };
-    const category = resolveCategory();
+    const category = resolveProductCategory(product.material || "");
     let cancelled = false;
     (async () => {
       try {
@@ -248,9 +249,20 @@ const ProductDetails = () => {
     ? `${product.description.slice(0, 140)}... Handcrafted in Ahmedabad with free doorstep delivery across India.`
     : `Buy ${product.name} online at Decorom. Custom handcrafted designer nameplate with weather-resistant finish. Fast delivery in Ahmedabad & India.`;
 
+  const productCategory = resolveProductCategory(product.material || "");
+  const categorySlug = productCategory ? slugify(productCategory.name) : null;
+
   const breadcrumbs = [
-    { name: "Home", url: "https://www.decorom.in" },
+    { name: "Home", url: "https://www.decorom.in/" },
     { name: "Products", url: "https://www.decorom.in/products" },
+    ...(productCategory && categorySlug
+      ? [
+          {
+            name: `${productCategory.name} Nameplates`,
+            url: `https://www.decorom.in/category/${categorySlug}`,
+          },
+        ]
+      : []),
     { name: product.name, url: productUrl },
   ];
 
@@ -274,6 +286,14 @@ const ProductDetails = () => {
           <Link to="/" className="hover:text-decorom-bronze transition-colors">Home</Link>
           <span>/</span>
           <Link to="/products" className="hover:text-decorom-bronze transition-colors">Products</Link>
+          {productCategory && categorySlug && (
+            <>
+              <span>/</span>
+              <Link to={`/category/${categorySlug}`} className="hover:text-decorom-bronze transition-colors truncate max-w-[140px]">
+                {productCategory.name} Nameplates
+              </Link>
+            </>
+          )}
           <span>/</span>
           <span className="text-decorom-obsidian font-medium truncate max-w-[200px] sm:max-w-xs">{product.name}</span>
         </div>

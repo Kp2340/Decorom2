@@ -12,6 +12,7 @@ const Wishlist = () => {
       <SEO
         title="Your Wishlist — Decorom"
         description="Nameplates you've saved to come back to later."
+        noindex={true}
       />
 
       <div className="container mx-auto px-4 py-10">

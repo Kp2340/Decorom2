@@ -29,12 +29,18 @@ const Home = () => (
     <HorizontalRail />
 
     {/* 3b. View All Best Sellers CTA */}
-    <div className="bg-white pb-8 flex justify-center">
+    <div className="bg-white pb-8 flex flex-wrap items-center justify-center gap-3 px-4">
       <Link
         to="/best-sellers"
         className="inline-flex items-center gap-2 text-sm font-bold bg-decorom-obsidian hover:bg-white text-white hover:text-decorom-obsidian border border-decorom-obsidian px-7 py-3 rounded-xl transition-all shadow-xs hover:shadow-md cursor-pointer"
       >
         View All Best Sellers →
+      </Link>
+      <Link
+        to="/name-plate-ahmedabad"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-decorom-bronze hover:text-decorom-led-text underline underline-offset-4 px-3 py-2 transition-colors"
+      >
+        Nameplate Studio in Ahmedabad →
       </Link>
     </div>
 

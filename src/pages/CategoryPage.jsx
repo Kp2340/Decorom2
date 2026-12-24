@@ -6,8 +6,17 @@ import ProductFilters from "../components/ProductFilters";
 import SEO from "../components/SEO";
 import { FAQStructuredData, BreadcrumbStructuredData, CollectionPageStructuredData } from "../components/StructuredData";
 import { CATEGORIES, CATEGORY_SEO_DATA, slugify } from "../constants/categories";
+import { calculateFinalPrice } from "../utils/pricingUtils";
+import { getDisplayPrice, isFixedPrice, parseDefaultSize } from "../utils/productUtils";
+import NotFound from "./NotFound";
 
 const PAGE_SIZE = 12;
+
+const getProductDisplayPrice = (product) => {
+  if (isFixedPrice(product)) return getDisplayPrice(product);
+  const { width, height } = parseDefaultSize(product.defaultSize || product.size);
+  return getDisplayPrice(product, calculateFinalPrice(product.material, width, height));
+};
 
 const CategoryPage = () => {
   const { materialName } = useParams();
@@ -33,9 +42,12 @@ const CategoryPage = () => {
   const [ledOnly, setLedOnlyState] = useState(
     searchParams.get("ledOnly") === "true"
   );
+  const [sortBy, setSortByState] = useState(
+    searchParams.get("sort") || "default"
+  );
 
-  const currentCategory =
-    CATEGORIES.find((c) => slugify(c.name) === materialName) || CATEGORIES[0];
+  const matchedCategory = CATEGORIES.find((c) => slugify(c.name) === materialName);
+  const currentCategory = matchedCategory || CATEGORIES[0];
 
   // Helper to sync filter state changes into URL searchParams
   const updateUrl = (overrides = {}) => {
@@ -44,6 +56,7 @@ const CategoryPage = () => {
     const newMin = overrides.minPrice !== undefined ? overrides.minPrice : minPrice;
     const newMax = overrides.maxPrice !== undefined ? overrides.maxPrice : maxPrice;
     const newLed = overrides.ledOnly !== undefined ? overrides.ledOnly : ledOnly;
+    const newSort = overrides.sort !== undefined ? overrides.sort : sortBy;
 
     nextParams.delete("page");
 
@@ -59,7 +72,15 @@ const CategoryPage = () => {
     if (newLed) nextParams.set("ledOnly", "true");
     else nextParams.delete("ledOnly");
 
+    if (newSort && newSort !== "default") nextParams.set("sort", newSort);
+    else nextParams.delete("sort");
+
     setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleSortChange = (val) => {
+    setSortByState(val);
+    updateUrl({ sort: val });
   };
 
   const handleShapeChange = (newShape) => {
@@ -88,10 +109,17 @@ const CategoryPage = () => {
     setMinPriceState(searchParams.get("minPrice") || "");
     setMaxPriceState(searchParams.get("maxPrice") || "");
     setLedOnlyState(searchParams.get("ledOnly") === "true");
+    setSortByState(searchParams.get("sort") || "default");
   }, [searchParams]);
 
   // Initial fetch: Load first 12 products when category or shape changes
   useEffect(() => {
+    if (!matchedCategory) {
+      setProducts([]);
+      setHasMore(false);
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
 
     const fetchInitial = async () => {
@@ -125,11 +153,11 @@ const CategoryPage = () => {
     return () => {
       cancelled = true;
     };
-  }, [materialName, currentCategory.id, selectedShape]);
+  }, [materialName, matchedCategory, currentCategory.id, selectedShape]);
 
   // Fetch next batch of 12 products
   const loadMoreProducts = useCallback(async () => {
-    if (loading || loadingMore || !hasMore) return;
+    if (!matchedCategory || loading || loadingMore || !hasMore) return;
 
     setLoadingMore(true);
     const nextPage = page + 1;
@@ -151,7 +179,7 @@ const CategoryPage = () => {
     } finally {
       setLoadingMore(false);
     }
-  }, [loading, loadingMore, hasMore, page, currentCategory.id, selectedShape]);
+  }, [matchedCategory, loading, loadingMore, hasMore, page, currentCategory.id, selectedShape]);
 
   // Sentinel ref for infinite scroll observer
   const sentinelRef = useRef(null);
@@ -176,18 +204,32 @@ const CategoryPage = () => {
     };
   }, [loadMoreProducts, hasMore, loading, loadingMore]);
 
-  // Client-side refinement over the currently loaded page — cheap, no extra requests.
+  // Client-side refinement & sorting over the loaded products using display price
   const visibleProducts = useMemo(() => {
     const min = minPrice === "" ? null : Number(minPrice);
     const max = maxPrice === "" ? null : Number(maxPrice);
-    return products.filter((p) => {
-      const price = p.basePrice ?? p.price ?? 0;
+    const filtered = products.filter((p) => {
+      const price = getProductDisplayPrice(p);
       if (min !== null && price < min) return false;
       if (max !== null && price > max) return false;
       if (ledOnly && !p.hasLight) return false;
       return true;
     });
-  }, [products, minPrice, maxPrice, ledOnly]);
+    if (sortBy === "price-asc") {
+      return [...filtered].sort((a, b) => getProductDisplayPrice(a) - getProductDisplayPrice(b));
+    }
+    if (sortBy === "price-desc") {
+      return [...filtered].sort((a, b) => getProductDisplayPrice(b) - getProductDisplayPrice(a));
+    }
+    if (sortBy === "best-selling") {
+      return [...filtered].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+    }
+    return filtered;
+  }, [products, minPrice, maxPrice, ledOnly, sortBy]);
+
+  if (!matchedCategory) {
+    return <NotFound />;
+  }
 
   const categorySlug = slugify(currentCategory.name);
   const seoConfig = CATEGORY_SEO_DATA[categorySlug] || {
@@ -291,6 +333,25 @@ const CategoryPage = () => {
               />
               <span className="text-sm text-gray-700 font-medium">LED available only</span>
             </label>
+            <div className="flex items-center gap-2">
+              <label htmlFor="category-sort" className="text-sm text-gray-600">Sort</label>
+              <select
+                id="category-sort"
+                value={sortBy}
+                onChange={(e) => handleSortChange(e.target.value)}
+                className="px-3 py-2 border border-decorom-input-border/60 rounded-lg text-sm bg-white text-decorom-obsidian focus:outline-none focus:ring-2 focus:ring-decorom-gold"
+              >
+                <option value="default">Featured</option>
+                <option value="best-selling">Best Selling</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+            {!loading && !error && (
+              <span className="text-xs font-medium text-decorom-stone">
+                Showing {visibleProducts.length} design{visibleProducts.length === 1 ? "" : "s"}
+              </span>
+            )}
           </div>
         </div>
 

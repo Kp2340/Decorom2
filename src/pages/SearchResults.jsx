@@ -22,6 +22,7 @@ const SearchResults = () => {
       <SEO
         title={query ? `Search results for "${query}"` : "Search"}
         description="Search Decorom's designer nameplates by name, material, or shape."
+        noindex={true}
       />
 
       <div className="container mx-auto px-4 py-10">

@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { ChevronDown, Search } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
@@ -86,11 +87,11 @@ const FAQ = () => {
     );
   }, [query]);
 
-  // Generate valid schema.org/FAQPage JSON-LD Structured Data
+  // Generate valid schema.org/FAQPage JSON-LD matching only visible FAQs
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: ALL_FAQS.map((faq) => ({
+    mainEntity: filteredFaqs.map((faq) => ({
       "@type": "Question",
       name: faq.q,
       acceptedAnswer: {
@@ -156,9 +157,9 @@ const FAQ = () => {
 
         <p className="text-center mt-7 text-sm text-decorom-stone">
           Still have questions?{" "}
-          <a href="/contact" className="text-decorom-bronze hover:text-decorom-led-text font-semibold hover:underline">
+          <Link to="/contact" className="text-decorom-bronze hover:text-decorom-led-text font-semibold hover:underline">
             Get in touch →
-          </a>
+          </Link>
         </p>
       </div>
     </section>

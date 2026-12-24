@@ -69,6 +69,7 @@ const Footer = () => (
           <li><Link to="/products" className="hover:text-decorom-gold transition-colors duration-200">All Products</Link></li>
           <li><Link to="/name-plate-ahmedabad" className="hover:text-decorom-gold transition-colors duration-200">Ahmedabad Nameplates</Link></li>
           <li><Link to="/best-sellers" className="hover:text-decorom-gold transition-colors duration-200">Best Sellers</Link></li>
+          <li><Link to="/wishlist" className="hover:text-decorom-gold transition-colors duration-200">Saved Wishlist</Link></li>
           <li><Link to="/custom-design" className="hover:text-decorom-gold transition-colors duration-200">Custom Design</Link></li>
           <li><Link to="/customers" className="hover:text-decorom-gold transition-colors duration-200">Happy Customers</Link></li>
           <li><Link to="/about" className="hover:text-decorom-gold transition-colors duration-200">About Us</Link></li>

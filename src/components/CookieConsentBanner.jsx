@@ -44,7 +44,7 @@ const CookieConsentBanner = () => {
           <p className="font-semibold text-decorom-obsidian mb-0.5 text-xs">We value your privacy</p>
           <p className="leading-relaxed text-xs">
             We use cookies to improve experience and analyze traffic. Read our{" "}
-            <Link to="/privacy" className="text-decorom-bronze underline font-medium hover:text-decorom-led-text">
+            <Link to="/privacy-policy" className="text-decorom-bronze underline font-medium hover:text-decorom-led-text">
               Privacy Policy
             </Link>.
           </p>

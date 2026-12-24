@@ -24,7 +24,8 @@ function safeJsonLd(data) {
 
 function formatSize(sizeStr) {
   if (!sizeStr || typeof sizeStr !== "string") return "";
-  return sizeStr.replace(/\s*\*\s*/g, " x ") + " inches";
+  const normalized = sizeStr.trim().replace(/\s*[*x×X]\s*/g, " × ");
+  return /inch/i.test(normalized) ? normalized : `${normalized} inches`;
 }
 
 function upgradeImageUrl(url) {
@@ -32,13 +33,27 @@ function upgradeImageUrl(url) {
   return url.replace(/\/w_\d+,/, "/w_800,");
 }
 
-function resolveCategorySlug(material, categories, slugify) {
+function resolveCategorySlugs(material, categories, slugify) {
   const m = String(material || "").toLowerCase();
-  if (!m) return null;
+  if (!m) return [];
   const exact = categories.find((c) => c.name.toLowerCase() === m);
-  if (exact) return slugify(exact.name);
-  const partial = categories.find((c) => m.includes(c.name.toLowerCase()));
-  return partial ? slugify(partial.name) : null;
+  if (exact) return [slugify(exact.name)];
+  const rules = [
+    { test: /\b(mild\s*steel|ms)\b/, slug: "mild-steel" },
+    { test: /\b(stainless\s*steel|ss|steel)\b/, slug: "stainless-steel" },
+    { test: /\bacrylic\b/, slug: "acrylic" },
+    { test: /\bacp\b/, slug: "acp" },
+    { test: /\bwood(en)?\b/, slug: "wooden" },
+    { test: /\bresin\b/, slug: "resin" },
+  ];
+  const matched = rules
+    .filter((r) => r.test.test(m) && categories.some((c) => slugify(c.name) === r.slug))
+    .map((r) => r.slug);
+  return Array.from(new Set(matched));
+}
+
+function resolveCategorySlug(material, categories, slugify) {
+  return resolveCategorySlugs(material, categories, slugify)[0] || null;
 }
 
 async function fetchLiveProducts() {
@@ -57,15 +72,24 @@ async function fetchLiveProducts() {
   }
 }
 
-function stripHomeHeadTags(html) {
-  return html
-    .replace(/<title>[\s\S]*?<\/title>/i, "")
+function stripHomeHeadTags(html, { preserveJsonLd = false, stripHeroPreload = true } = {}) {
+  let out = html
+    .replace(/<title[^>]*>[\s\S]*?<\/title>/i, "")
     .replace(/<meta\s+name="description"[^>]*>/gi, "")
     .replace(/<meta\s+name="keywords"[^>]*>/gi, "")
     .replace(/<meta\s+property="og:[^"]*"[^>]*>/gi, "")
     .replace(/<meta\s+name="twitter:[^"]*"[^>]*>/gi, "")
-    .replace(/<link\s+rel="canonical"[^>]*>/gi, "")
-    .replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "");
+    .replace(/<link\s+rel="canonical"[^>]*>/gi, "");
+
+  if (!preserveJsonLd) {
+    out = out.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "");
+  }
+
+  if (stripHeroPreload) {
+    out = out.replace(/<link\s+rel="preload"\s+as="image"[^>]*fetchpriority="high"[^>]*\/?>/gi, "");
+  }
+
+  return out;
 }
 
 function buildHeadTags({ title, description, canonical, image, type = "website", jsonLd = [] }) {
@@ -76,49 +100,49 @@ function buildHeadTags({ title, description, canonical, image, type = "website",
   const escImage = escapeHtml(resolvedImage);
   const isDefaultOg = resolvedImage.endsWith("/og-decorom.jpg");
   const ogImageType = isDefaultOg
-    ? `<meta data-rh="true" property="og:image:type" content="image/jpeg" />`
+    ? `<meta data-prerender="true" property="og:image:type" content="image/jpeg" />`
     : "";
   const ogImageDims = isDefaultOg
     ? [
-        `<meta data-rh="true" property="og:image:width" content="1200" />`,
-        `<meta data-rh="true" property="og:image:height" content="630" />`,
+        `<meta data-prerender="true" property="og:image:width" content="1200" />`,
+        `<meta data-prerender="true" property="og:image:height" content="630" />`,
       ].join("\n    ")
     : "";
 
   const schemaBlocks = jsonLd
     .map(
       (schema) =>
-        `<script type="application/ld+json">${safeJsonLd(schema)}</script>`
+        `<script data-prerender="true" type="application/ld+json">${safeJsonLd(schema)}</script>`
     )
     .join("\n    ");
 
   return [
-    `<title data-rh="true">${escTitle}</title>`,
-    `<meta data-rh="true" name="description" content="${escDesc}" />`,
-    `<link data-rh="true" rel="canonical" href="${escCanonical}" />`,
-    `<meta data-rh="true" property="og:type" content="${escapeHtml(type)}" />`,
-    `<meta data-rh="true" property="og:site_name" content="Decorom" />`,
-    `<meta data-rh="true" property="og:title" content="${escTitle}" />`,
-    `<meta data-rh="true" property="og:description" content="${escDesc}" />`,
-    `<meta data-rh="true" property="og:url" content="${escCanonical}" />`,
-    `<meta data-rh="true" property="og:image" content="${escImage}" />`,
+    `<title data-prerender="true">${escTitle}</title>`,
+    `<meta data-prerender="true" name="description" content="${escDesc}" />`,
+    `<link data-prerender="true" rel="canonical" href="${escCanonical}" />`,
+    `<meta data-prerender="true" property="og:type" content="${escapeHtml(type)}" />`,
+    `<meta data-prerender="true" property="og:site_name" content="Decorom" />`,
+    `<meta data-prerender="true" property="og:title" content="${escTitle}" />`,
+    `<meta data-prerender="true" property="og:description" content="${escDesc}" />`,
+    `<meta data-prerender="true" property="og:url" content="${escCanonical}" />`,
+    `<meta data-prerender="true" property="og:image" content="${escImage}" />`,
     ogImageType,
     ogImageDims,
-    `<meta data-rh="true" property="og:image:alt" content="${escTitle}" />`,
-    `<meta data-rh="true" property="og:locale" content="en_IN" />`,
-    `<meta data-rh="true" name="twitter:card" content="summary_large_image" />`,
-    `<meta data-rh="true" name="twitter:site" content="@decorom_in" />`,
-    `<meta data-rh="true" name="twitter:title" content="${escTitle}" />`,
-    `<meta data-rh="true" name="twitter:description" content="${escDesc}" />`,
-    `<meta data-rh="true" name="twitter:image" content="${escImage}" />`,
+    `<meta data-prerender="true" property="og:image:alt" content="${escTitle}" />`,
+    `<meta data-prerender="true" property="og:locale" content="en_IN" />`,
+    `<meta data-prerender="true" name="twitter:card" content="summary_large_image" />`,
+    `<meta data-prerender="true" name="twitter:site" content="@decorom_in" />`,
+    `<meta data-prerender="true" name="twitter:title" content="${escTitle}" />`,
+    `<meta data-prerender="true" name="twitter:description" content="${escDesc}" />`,
+    `<meta data-prerender="true" name="twitter:image" content="${escImage}" />`,
     schemaBlocks,
   ]
     .filter(Boolean)
     .join("\n    ");
 }
 
-function writeRouteHtml(template, routePath, pageMeta, bodyHtml) {
-  const cleaned = stripHomeHeadTags(template);
+function writeRouteHtml(template, routePath, pageMeta, bodyHtml, stripOpts) {
+  const cleaned = stripHomeHeadTags(template, stripOpts);
   const headInject = buildHeadTags(pageMeta);
   let html = cleaned.replace("</head>", `    ${headInject}\n  </head>`);
   html = html.replace(
@@ -147,7 +171,8 @@ async function prerender() {
   const bestSellersModule = await import(
     pathToFileURL(path.join(rootDir, "src", "config", "bestSellers.js")).href
   );
-  const { BEST_SELLER_FALLBACKS } = bestSellersModule;
+  const { BEST_SELLER_IDS, BEST_SELLER_FALLBACKS } = bestSellersModule;
+  const bestSellerSet = new Set(BEST_SELLER_IDS || []);
 
   const liveProducts = await fetchLiveProducts();
   const seenIds = new Set();
@@ -260,12 +285,32 @@ async function prerender() {
 
   let count = 0;
 
+  // Prerender root / (dist/index.html) preserving baseline LocalBusiness JSON-LD & hero preload
+  const homeBodyHtml = `<main style="padding:2rem;max-width:960px;margin:0 auto"><h1>Unique Nameplates for Your Dream Home</h1><p>Shop handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin designer door nameplates in Ahmedabad, Gujarat with free delivery across India.</p><nav aria-label="Categories"><ul>${categoryLinksHtml}<li><a href="/name-plate-ahmedabad">Custom Name Plate in Ahmedabad</a></li><li><a href="/best-sellers">Best Sellers</a></li><li><a href="/products">All Products</a></li></ul></nav></main>`;
+  writeRouteHtml(
+    template,
+    "/",
+    {
+      title: "Premium Designer Nameplates in Ahmedabad - Decorom",
+      description:
+        "Discover the best designer nameplates in Ahmedabad, Gujarat. Handcrafted custom nameplates for your home and office. Shop our collection now.",
+      canonical: `${BASE_URL}/`,
+      image: `${BASE_URL}/og-decorom.jpg`,
+    },
+    homeBodyHtml,
+    { preserveJsonLd: true, stripHeroPreload: false }
+  );
+
+  const bestSellerProducts = products.filter(
+    (p) => bestSellerSet.has(p.id) || p.featured === true
+  );
+
   for (const page of staticPages) {
     const canonical = `${BASE_URL}${page.route}`;
+    const listSource = page.route === "/best-sellers" ? bestSellerProducts : products.slice(0, 68);
     const linksList =
       page.route === "/products" || page.route === "/best-sellers"
-        ? `<ul>${products
-            .slice(0, 68)
+        ? `<ul>${listSource
             .map((p) => `<li><a href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></li>`)
             .join("")}</ul>`
         : "";
@@ -300,12 +345,16 @@ async function prerender() {
     const slug = slugify(cat.name);
     const seo = CATEGORY_SEO_DATA[slug] || {};
     const canonical = `${BASE_URL}/category/${slug}`;
-    const title = seo.title ? `${seo.title} | Decorom` : `${cat.name} Nameplates | Decorom`;
+    const title = seo.title
+      ? seo.title.trim().endsWith("Decorom")
+        ? seo.title.trim()
+        : `${seo.title.trim()} | Decorom`
+      : `${cat.name} Nameplates | Decorom`;
     const description =
       seo.description ||
       `Shop custom handcrafted ${cat.name} nameplates in Ahmedabad with free delivery across India.`;
-    const catProducts = products.filter(
-      (p) => resolveCategorySlug(p.material, CATEGORIES, slugify) === slug
+    const catProducts = products.filter((p) =>
+      resolveCategorySlugs(p.material, CATEGORIES, slugify).includes(slug)
     );
     const productLinks = (catProducts.length > 0 ? catProducts : products.slice(0, 8))
       .map((p) => `<li><a href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></li>`)
@@ -322,7 +371,7 @@ async function prerender() {
         title,
         description,
         canonical,
-        image: cat.images?.[0] || `${BASE_URL}/logo/hero-bg.jpg`,
+        image: `${BASE_URL}/og-decorom.jpg`,
         jsonLd: [
           {
             "@context": "https://schema.org",
@@ -351,7 +400,7 @@ async function prerender() {
       ? CATEGORIES.find((c) => slugify(c.name) === catSlug)?.name || prod.material
       : prod.material || "Custom";
 
-    const title = `${prod.name} | Decorom`;
+    const title = `${prod.name} | Custom Door Nameplate in Ahmedabad - Decorom`;
     const description = [
       `Buy ${prod.name} handcrafted by Decorom in Ahmedabad.`,
       prod.material ? `Material: ${prod.material}.` : "",
@@ -404,7 +453,11 @@ async function prerender() {
     });
 
     const related = products
-      .filter((other) => other.id !== prod.id && (!catSlug || resolveCategorySlug(other.material, CATEGORIES, slugify) === catSlug))
+      .filter(
+        (other) =>
+          other.id !== prod.id &&
+          (!catSlug || resolveCategorySlugs(other.material, CATEGORIES, slugify).includes(catSlug))
+      )
       .slice(0, 4);
     const relatedHtml = related
       .map((r) => `<li><a href="/products/${escapeHtml(r.id)}">${escapeHtml(r.name)}</a></li>`)
