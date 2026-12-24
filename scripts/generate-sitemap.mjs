@@ -49,6 +49,10 @@ async function generateSitemap() {
     { loc: `${BASE_URL}/best-sellers`, lastmod: today, changefreq: "weekly", priority: "0.85" },
     { loc: `${BASE_URL}/customers`, lastmod: today, changefreq: "weekly", priority: "0.8" },
     { loc: `${BASE_URL}/custom-design`, lastmod: today, changefreq: "monthly", priority: "0.75" },
+    { loc: `${BASE_URL}/track-order`, lastmod: today, changefreq: "monthly", priority: "0.7" },
+    { loc: `${BASE_URL}/bulk-orders`, lastmod: today, changefreq: "monthly", priority: "0.75" },
+    { loc: `${BASE_URL}/installation-guide`, lastmod: today, changefreq: "monthly", priority: "0.7" },
+    { loc: `${BASE_URL}/faq`, lastmod: today, changefreq: "monthly", priority: "0.7" },
     { loc: `${BASE_URL}/about`, lastmod: today, changefreq: "monthly", priority: "0.6" },
     { loc: `${BASE_URL}/contact`, lastmod: today, changefreq: "monthly", priority: "0.6" },
     { loc: `${BASE_URL}/privacy-policy`, lastmod: today, changefreq: "yearly", priority: "0.3" },
@@ -71,6 +75,23 @@ async function generateSitemap() {
       });
       categoryCount++;
     }
+  }
+
+  const curatedCollectionSlugs = [
+    "led-nameplates",
+    "vastu-religious-nameplates",
+    "round-nameplates",
+    "gujarati-nameplates",
+    "office-desk-nameplates",
+  ];
+  for (const colSlug of curatedCollectionSlugs) {
+    urls.push({
+      loc: `${BASE_URL}/category/${colSlug}`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.85",
+    });
+    categoryCount++;
   }
 
   const liveProducts = await fetchLiveProducts();

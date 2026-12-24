@@ -28,6 +28,11 @@ const BestSellers = lazy(() => import("./pages/BestSellers"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const Wishlist = lazy(() => import("./pages/Wishlist"));
 const AhmedabadNameplates = lazy(() => import("./pages/AhmedabadNameplates"));
+const CollectionPage = lazy(() => import("./pages/CollectionPage"));
+const TrackOrderHub = lazy(() => import("./pages/TrackOrderHub"));
+const BulkOrders = lazy(() => import("./pages/BulkOrders"));
+const InstallationGuide = lazy(() => import("./pages/InstallationGuide"));
+const FaqPage = lazy(() => import("./pages/FaqPage"));
 
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
@@ -70,6 +75,11 @@ const App = () => (
                   <Route path="/products" element={<Products />} />
                   <Route path="/name-plate-ahmedabad" element={<AhmedabadNameplates />} />
                   <Route path="/customers" element={<Customers />} />
+                  <Route path="/category/led-nameplates" element={<CollectionPage slug="led-nameplates" />} />
+                  <Route path="/category/vastu-religious-nameplates" element={<CollectionPage slug="vastu-religious-nameplates" />} />
+                  <Route path="/category/round-nameplates" element={<CollectionPage slug="round-nameplates" />} />
+                  <Route path="/category/gujarati-nameplates" element={<CollectionPage slug="gujarati-nameplates" />} />
+                  <Route path="/category/office-desk-nameplates" element={<CollectionPage slug="office-desk-nameplates" />} />
                   <Route path="/category/:materialName" element={<CategoryPage />} />
                   <Route path="/products/:productId" element={<ProductDetails />} />
                   <Route
@@ -97,7 +107,11 @@ const App = () => (
                   <Route path="/terms" element={<TermsAndConditions />} />
                   <Route path="/refund-policy" element={<RefundPolicy />} />
                   <Route path="/shipping-policy" element={<ShippingPolicy />} />
+                  <Route path="/track-order" element={<TrackOrderHub />} />
                   <Route path="/track/:orderId" element={<OrderTracking />} />
+                  <Route path="/bulk-orders" element={<BulkOrders />} />
+                  <Route path="/installation-guide" element={<InstallationGuide />} />
+                  <Route path="/faq" element={<FaqPage />} />
                   <Route path="/best-sellers" element={<BestSellers />} />
                   <Route path="/search" element={<SearchResults />} />
                   <Route path="/wishlist" element={<Wishlist />} />

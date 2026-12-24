@@ -59,6 +59,11 @@ const Footer = () => (
           <li><Link to="/category/mild-steel" className="hover:text-decorom-gold transition-colors duration-200">Mild Steel</Link></li>
           <li><Link to="/category/stainless-steel" className="hover:text-decorom-gold transition-colors duration-200">Stainless Steel</Link></li>
           <li><Link to="/category/resin" className="hover:text-decorom-gold transition-colors duration-200">Resin Art</Link></li>
+          <li><Link to="/category/led-nameplates" className="hover:text-decorom-gold transition-colors duration-200">LED Nameplates</Link></li>
+          <li><Link to="/category/vastu-religious-nameplates" className="hover:text-decorom-gold transition-colors duration-200">Vastu &amp; Religious</Link></li>
+          <li><Link to="/category/round-nameplates" className="hover:text-decorom-gold transition-colors duration-200">Round Nameplates</Link></li>
+          <li><Link to="/category/gujarati-nameplates" className="hover:text-decorom-gold transition-colors duration-200">Gujarati &amp; Hindi</Link></li>
+          <li><Link to="/category/office-desk-nameplates" className="hover:text-decorom-gold transition-colors duration-200">Office &amp; Desk</Link></li>
         </ul>
       </div>
 
@@ -69,6 +74,10 @@ const Footer = () => (
           <li><Link to="/products" className="hover:text-decorom-gold transition-colors duration-200">All Products</Link></li>
           <li><Link to="/name-plate-ahmedabad" className="hover:text-decorom-gold transition-colors duration-200">Ahmedabad Nameplates</Link></li>
           <li><Link to="/best-sellers" className="hover:text-decorom-gold transition-colors duration-200">Best Sellers</Link></li>
+          <li><Link to="/track-order" className="hover:text-decorom-gold transition-colors duration-200">Track Order</Link></li>
+          <li><Link to="/bulk-orders" className="hover:text-decorom-gold transition-colors duration-200">Bulk Orders</Link></li>
+          <li><Link to="/installation-guide" className="hover:text-decorom-gold transition-colors duration-200">Installation Guide</Link></li>
+          <li><Link to="/faq" className="hover:text-decorom-gold transition-colors duration-200">FAQ</Link></li>
           <li><Link to="/wishlist" className="hover:text-decorom-gold transition-colors duration-200">Saved Wishlist</Link></li>
           <li><Link to="/custom-design" className="hover:text-decorom-gold transition-colors duration-200">Custom Design</Link></li>
           <li><Link to="/customers" className="hover:text-decorom-gold transition-colors duration-200">Happy Customers</Link></li>

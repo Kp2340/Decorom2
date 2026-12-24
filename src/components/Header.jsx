@@ -5,6 +5,7 @@ import SearchBar from "./SearchBar";
 import MiniCartDrawer from "./MiniCartDrawer";
 import { useWishlist } from "../wishlist/WishlistContext";
 import { CATEGORIES, slugify } from "../constants/categories";
+import { COLLECTION_LIST } from "../config/collections";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -145,7 +146,7 @@ const Header = () => {
                       : "opacity-0 invisible -translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0"
                   }`}
                 >
-                  <div className="bg-decorom-obsidian border border-decorom-obsidian-hover rounded-xl shadow-xl py-2 px-1 min-w-[190px] backdrop-blur-md">
+                  <div className="bg-decorom-obsidian border border-decorom-obsidian-hover rounded-xl shadow-xl py-2 px-1 min-w-[210px] backdrop-blur-md">
                     {CATEGORIES.map((cat) => (
                       <NavLink
                         key={cat.name}
@@ -160,6 +161,23 @@ const Header = () => {
                         }
                       >
                         {cat.name}
+                      </NavLink>
+                    ))}
+                    <div className="my-1.5 border-t border-decorom-obsidian-hover" />
+                    {COLLECTION_LIST.map((col) => (
+                      <NavLink
+                        key={col.slug}
+                        to={`/category/${col.slug}`}
+                        onClick={() => setCategoriesDropdownOpen(false)}
+                        className={({ isActive }) =>
+                          `block px-3 py-2 text-xs font-medium rounded-lg transition-colors ${
+                            isActive
+                              ? "text-decorom-gold bg-white/5 font-semibold"
+                              : "text-slate-300 hover:text-decorom-gold hover:bg-white/5"
+                          }`
+                        }
+                      >
+                        {col.name}
                       </NavLink>
                     ))}
                   </div>
@@ -288,6 +306,16 @@ const Header = () => {
                 </NavLink>
               </li>
             ))}
+          <li>
+            <NavLink to="/track-order" onClick={closeMenu} className={mobileLinkClass}>
+              Track Order
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/bulk-orders" onClick={closeMenu} className={mobileLinkClass}>
+              Bulk Orders
+            </NavLink>
+          </li>
         </ul>
       </div>
     </>
