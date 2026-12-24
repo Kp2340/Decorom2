@@ -10,6 +10,7 @@ import FreeDeliveryBanner from "../components/FreeDeliveryBanner";
 import useFreeDeliveryOffer from "../hooks/useFreeDeliveryOffer";
 import { isFixedPrice, parseDefaultSize } from "../utils/productUtils";
 import { getDeliveryLines, FREE_DELIVERY_CODE } from "../utils/deliveryUtils";
+import { BEST_SELLER_IDS } from "../config/bestSellers";
 
 const Checkout = () => {
   const location = useLocation();
@@ -48,6 +49,7 @@ const Checkout = () => {
   // A fixed-price best seller: no size editing, no user-selectable promos, ₹150 delivery that
   // FREEDELIVERY waives automatically. Mirrors CheckoutController's fixedPrice branch.
   const fixedPrice = isFixedPrice(product);
+  const isBestSeller = BEST_SELLER_IDS.includes(product?.id);
   const offer = useFreeDeliveryOffer();
   const delivery = getDeliveryLines(product, config?.price ?? 0, offer.active);
 
@@ -364,7 +366,7 @@ const Checkout = () => {
             <div>
               <h3 className="font-medium">{product.name}</h3>
               <p className="text-sm text-gray-500">
-                {config.height}" x {config.width}"
+                {config.width}" × {config.height}" (W × H)
               </p>
             </div>
           </div>
@@ -577,38 +579,19 @@ const Checkout = () => {
                 <>
                   <div className="flex items-center justify-between rounded-xl border-2 border-gray-100 bg-gray-50 p-4">
                     <span className="font-bold text-gray-900">
-                      {config.height}" × {config.width}"
+                      {config.width}" × {config.height}" (W × H)
                     </span>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                      Standard size
+                      {isBestSeller ? "Best Seller · Standard size" : "Fixed Size & Price"}
                     </span>
                   </div>
                   <p className="text-[10px] font-medium text-gray-400">
-                    * This best seller ships in one standard size.
+                    * {isBestSeller ? "This best seller ships in one standard size." : "This design ships in one fixed standard size."}
                   </p>
                 </>
               ) : (
                 <>
                   <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <div className="flex justify-between items-center mb-1.5 flex-wrap gap-1">
-                        <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider">Height</label>
-                        {errors.height && (
-                          <span className="text-xs font-semibold text-red-600">{errors.height}</span>
-                        )}
-                      </div>
-                      <input
-                        type="number"
-                        name="height"
-                        value={customDetails.height}
-                        onChange={handleCustomChange}
-                        className={`w-full border-2 rounded-xl p-4 outline-none transition-all font-bold no-spinner ${
-                          errors.height
-                            ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
-                            : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
-                        }`}
-                      />
-                    </div>
                     <div>
                       <div className="flex justify-between items-center mb-1.5 flex-wrap gap-1">
                         <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider">Width</label>
@@ -623,6 +606,25 @@ const Checkout = () => {
                         onChange={handleCustomChange}
                         className={`w-full border-2 rounded-xl p-4 outline-none transition-all font-bold no-spinner ${
                           errors.width
+                            ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
+                            : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
+                        }`}
+                      />
+                    </div>
+                    <div>
+                      <div className="flex justify-between items-center mb-1.5 flex-wrap gap-1">
+                        <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider">Height</label>
+                        {errors.height && (
+                          <span className="text-xs font-semibold text-red-600">{errors.height}</span>
+                        )}
+                      </div>
+                      <input
+                        type="number"
+                        name="height"
+                        value={customDetails.height}
+                        onChange={handleCustomChange}
+                        className={`w-full border-2 rounded-xl p-4 outline-none transition-all font-bold no-spinner ${
+                          errors.height
                             ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
                             : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
                         }`}

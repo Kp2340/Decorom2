@@ -247,7 +247,7 @@ const OrderTracking = () => {
                   <p className="text-[10px] uppercase font-bold text-gray-400 mb-1 tracking-wider">Product Size</p>
                   <p className="font-bold text-gray-800">
                     {orderData?.height && orderData?.width 
-                      ? `${orderData.width}" x ${orderData.height}"` 
+                      ? `${orderData.width}" × ${orderData.height}"` 
                       : orderData?.size ? `${orderData.size} Inch` : "N/A"}
                   </p>
               </div>

@@ -23,13 +23,7 @@ import { BEST_SELLER_IDS } from "../config/bestSellers";
  * TODO: Replace src with CDN URL helper when available for responsive images.
  */
 import { calculateFinalPrice } from "../utils/pricingUtils";
-import { isFixedPrice, getDisplayPrice } from "../utils/productUtils";
-
-const parseSize = (sizeStr) => {
-  if (!sizeStr || typeof sizeStr !== "string") return { w: 0, h: 0 };
-  const match = sizeStr.toLowerCase().match(/(\d+(?:\.\d+)?)\s*[x*]\s*(\d+(?:\.\d+)?)/);
-  return match ? { w: parseFloat(match[1]), h: parseFloat(match[2]) } : { w: 0, h: 0 };
-};
+import { isFixedPrice, getDisplayPrice, parseDefaultSize } from "../utils/productUtils";
 
 const ProductCard = memo(({ product, onClick }) => {
   const { isWishlisted, toggleWishlist } = useWishlist();
@@ -37,7 +31,10 @@ const ProductCard = memo(({ product, onClick }) => {
   const isBestSeller = BEST_SELLER_IDS.includes(product.id);
   const isLed = Boolean(product.hasLight);
   const fixedPrice = isFixedPrice(product);
-  const { w, h } = useMemo(() => parseSize(product.defaultSize || product.size), [product]);
+  const { width: w, height: h } = useMemo(
+    () => parseDefaultSize(product.defaultSize || product.size),
+    [product],
+  );
   const calculatedPrice = useMemo(() => {
     // A fixed SKU is never priced by area — computing it here is what made this card disagree
     // with the product page for the same product.
@@ -156,7 +153,10 @@ const ProductCard = memo(({ product, onClick }) => {
         <div className="text-xs text-decorom-stone space-y-0.5 flex-1">
           {product.material && <p className="truncate"><span className="text-slate-400">Material:</span> {product.material}</p>}
           {(product.defaultSize || product.size) && (
-            <p className="truncate"><span className="text-slate-400">Size:</span> {product.defaultSize || product.size}"</p>
+            <p className="truncate">
+              <span className="text-slate-400">Size:</span>{" "}
+              {w > 0 && h > 0 ? `${w}" × ${h}"` : `${product.defaultSize || product.size}"`}
+            </p>
           )}
         </div>
 

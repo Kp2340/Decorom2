@@ -8,7 +8,7 @@ const AboutUs = () => {
     <>
       <SEO
         title="About Us"
-        description="Decorom — 5 years of crafting premium custom nameplates in Ahmedabad. Handcrafted with acrylic, wood, steel, and laser-cut finishes. Your home's first impression, perfected."
+        description="Decorom — crafting premium custom nameplates in Ahmedabad since 2019. Handcrafted with acrylic, wood, steel, and laser-cut finishes. Your home's first impression, perfected."
         keywords="About Decorom, Custom Nameplates Ahmedabad, Nameplate Maker Gujarat, Handcrafted Nameplates"
       />
       <section className="bg-decorom-alabaster min-h-screen py-12">
@@ -36,7 +36,7 @@ const AboutUs = () => {
                 Welcome to Decorom
               </h2>
               <p className="text-gray-600 leading-relaxed mb-4 text-justify">
-                Nestled in the heart of Ahmedabad, Decorom stands as a beacon of elegance and innovation in the home décor industry. With a remarkable five-year track record, we have redefined the art of custom nameplates — cementing our status as a trusted local favourite.
+                Nestled in the heart of Ahmedabad, Decorom stands as a beacon of elegance and innovation in the home décor industry. Crafting bespoke entrance decor since 2019, we have redefined the art of custom nameplates — cementing our status as a trusted local favourite.
               </p>
               <p className="text-gray-600 leading-relaxed mb-4 text-justify">
                 We specialise in creating bespoke solutions that reflect your personal style and enhance the aesthetic appeal of your space. Whether you're looking to personalise your home with a custom nameplate or add a touch of sophistication with unique décor items, Decorom delivers unmatched quality and craftsmanship.

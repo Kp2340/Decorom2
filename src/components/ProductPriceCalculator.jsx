@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { calculateFinalPrice } from "../utils/pricingUtils";
 import { isFixedPrice, parseDefaultSize as parseSize } from "../utils/productUtils";
+import { BEST_SELLER_IDS } from "../config/bestSellers";
 
 /**
  * ProductPriceCalculator
@@ -18,6 +19,7 @@ import { isFixedPrice, parseDefaultSize as parseSize } from "../utils/productUti
 const ProductPriceCalculator = ({ product, onChange, externalDimensions = null }) => {
   const { basePrice = 0, defaultSize, material = "" } = product || {};
   const fixed = isFixedPrice(product);
+  const isBestSeller = BEST_SELLER_IDS.includes(product?.id);
 
   const defaultDims = useMemo(() => parseSize(defaultSize), [defaultSize]);
 
@@ -112,12 +114,14 @@ const ProductPriceCalculator = ({ product, onChange, externalDimensions = null }
   if (fixed) {
     return (
       <div className="bg-decorom-alabaster p-4 rounded-xl border border-decorom-border mt-4">
-        <h4 className="text-base font-bold mb-3 text-decorom-obsidian">Best Seller — Fixed Price</h4>
+        <h4 className="text-base font-bold mb-3 text-decorom-obsidian">
+          {isBestSeller ? "Best Seller — Fixed Price" : "Fixed Size & Price"}
+        </h4>
 
         <div className="flex items-center justify-between rounded-lg border border-decorom-border bg-white px-3 py-2">
-          <span className="text-sm font-medium text-decorom-stone">Size</span>
+          <span className="text-sm font-medium text-decorom-stone">Size (Width × Height)</span>
           <span className="text-sm font-bold text-decorom-obsidian">
-            {defaultDims.height || "?"}" × {defaultDims.width || "?"}"
+            {defaultDims.width || "?"}" × {defaultDims.height || "?"}"
           </span>
         </div>
 
@@ -143,19 +147,6 @@ const ProductPriceCalculator = ({ product, onChange, externalDimensions = null }
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
           <label className="block text-xs font-semibold text-decorom-obsidian mb-1">
-            Height (inch)
-          </label>
-          <input
-            type="number"
-            min="1"
-            max="96"
-            value={height}
-            onChange={(e) => setHeight(e.target.value)}
-            className="w-full border rounded-lg px-3 py-2 border-decorom-input-border/60 focus:outline-none focus:ring-2 focus:ring-decorom-gold focus:border-decorom-obsidian text-sm text-decorom-obsidian bg-white transition-all"
-          />
-        </div>
-        <div>
-          <label className="block text-xs font-semibold text-decorom-obsidian mb-1">
             Width (inch)
           </label>
           <input
@@ -164,6 +155,19 @@ const ProductPriceCalculator = ({ product, onChange, externalDimensions = null }
             max="96"
             value={width}
             onChange={(e) => setWidth(e.target.value)}
+            className="w-full border rounded-lg px-3 py-2 border-decorom-input-border/60 focus:outline-none focus:ring-2 focus:ring-decorom-gold focus:border-decorom-obsidian text-sm text-decorom-obsidian bg-white transition-all"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-decorom-obsidian mb-1">
+            Height (inch)
+          </label>
+          <input
+            type="number"
+            min="1"
+            max="96"
+            value={height}
+            onChange={(e) => setHeight(e.target.value)}
             className="w-full border rounded-lg px-3 py-2 border-decorom-input-border/60 focus:outline-none focus:ring-2 focus:ring-decorom-gold focus:border-decorom-obsidian text-sm text-decorom-obsidian bg-white transition-all"
           />
         </div>

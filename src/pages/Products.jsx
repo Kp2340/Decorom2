@@ -58,7 +58,7 @@ const Products = () => {
     <div className="min-h-screen bg-white pb-16">
       <SEO
         title="Custom Designer Nameplates in Ahmedabad | All Materials & Styles"
-        description="Explore 60+ designer door nameplates in Ahmedabad. Handcrafted acrylic, teak wood, SS 304, MS laser cut & resin nameplates starting at ₹799 with free delivery across India."
+        description="Explore 60+ designer door nameplates in Ahmedabad. Handcrafted acrylic, teak wood, SS 304, MS laser cut & resin nameplates starting at ₹999 with free delivery across India."
         keywords="designer nameplates ahmedabad, custom door nameplates, acrylic nameplates, wooden name plates, metal name plates online"
         url="https://www.decorom.in/products"
       />
@@ -68,7 +68,7 @@ const Products = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-2 md:mb-4">Our Masterpieces</h1>
           <p className="text-gray-300 max-w-2xl mx-auto text-sm md:text-lg">
-            Premium nameplates across 5 material categories - handcrafted in Ahmedabad.
+            Premium nameplates across 6 material categories - handcrafted in Ahmedabad.
           </p>
         </div>
       </div>

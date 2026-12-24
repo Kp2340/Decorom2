@@ -34,7 +34,7 @@ const TRUST_BADGES = [
   {
     icon: Gift,
     title: "First Order Offer",
-    desc: "Use Code: FIRST500",
+    desc: "Use Code: NEW500",
     tag: "Special Saving",
   },
 ];

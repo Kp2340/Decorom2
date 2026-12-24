@@ -13,7 +13,7 @@ const MATERIALS = [
   {
     name: "Acrylic Nameplates",
     slug: "acrylic",
-    starting: "From ₹799",
+    starting: "From ₹999",
     bestFor: "Apartments, main doors, UV-printed & 3D embossed glossy plates",
     weather: "100% waterproof & UV-resistant",
   },
@@ -81,7 +81,7 @@ const FAQS = [
   },
   {
     q: "How much does a custom house name plate cost in Ahmedabad?",
-    a: "Acrylic door nameplates start at ₹799 and handcrafted wooden nameplates start at ₹999. Larger bungalow, LED backlit, SS 304, ACP, and resin plates are priced transparently by size and material.",
+    a: "Acrylic and handcrafted wooden door nameplates start at ₹999. Larger bungalow, LED backlit, SS 304, ACP, and resin plates are priced transparently by size and material.",
   },
   {
     q: "Can I order a nameplate in Gujarati or Hindi fonts?",

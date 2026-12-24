@@ -46,6 +46,44 @@ const resolveProductCategory = (rawMaterial = "") => {
   return matched ? CATEGORIES.find((c) => c.id === matched.id) : null;
 };
 
+const stripMarkdown = (text = "") =>
+  text
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const renderInlineBold = (line, keyPrefix) =>
+  line.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={`${keyPrefix}-${idx}`} className="font-semibold text-decorom-obsidian">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+
+const renderProductDescription = (text = "") => {
+  const blocks = String(text).split(/\r?\n+/).filter((l) => l.trim().length > 0);
+  return blocks.map((rawLine, idx) => {
+    const line = rawLine.trim();
+    const headingMatch = line.match(/^#{1,6}\s+(.*)$/);
+    if (headingMatch) {
+      return (
+        <h3 key={idx} className="text-base font-bold text-decorom-obsidian pt-2">
+          {renderInlineBold(headingMatch[1], `h-${idx}`)}
+        </h3>
+      );
+    }
+    return (
+      <p key={idx} className="text-decorom-stone text-sm sm:text-base leading-relaxed">
+        {renderInlineBold(line, `p-${idx}`)}
+      </p>
+    );
+  });
+};
+
 const ProductDetails = () => {
   const { productId } = useParams();
   const navigate = useNavigate();
@@ -245,8 +283,9 @@ const ProductDetails = () => {
 
   const productUrl = `https://www.decorom.in/products/${product.id}`;
   const highCtrTitle = `${product.name} | Custom Door Nameplate in Ahmedabad`;
-  const highCtrDesc = product.description 
-    ? `${product.description.slice(0, 140)}... Handcrafted in Ahmedabad with free doorstep delivery across India.`
+  const cleanMetaDesc = stripMarkdown(product.description || "");
+  const highCtrDesc = cleanMetaDesc
+    ? `${cleanMetaDesc.slice(0, 140)}... Handcrafted in Ahmedabad with free doorstep delivery across India.`
     : `Buy ${product.name} online at Decorom. Custom handcrafted designer nameplate with weather-resistant finish. Fast delivery in Ahmedabad & India.`;
 
   const productCategory = resolveProductCategory(product.material || "");
@@ -339,32 +378,26 @@ const ProductDetails = () => {
             {product.name}
           </h1>
 
-          {/* Google rating badge — links to Maps so customers can verify */}
+          {/* Store-level Google reviews link — links directly to Google Maps listing */}
           <a
             href={GOOGLE_MAPS_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mb-4 group"
-            aria-label="See reviews on Google"
+            className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-decorom-alabaster border border-decorom-border hover:border-decorom-bronze transition-colors group"
+            aria-label="Read verified Decorom store reviews on Google"
           >
-            <span className="font-bold text-decorom-obsidian text-sm">4.8</span>
-            <div className="flex gap-0.5 text-decorom-star">
-              {[1,2,3,4,5].map((s) => (
-                <svg key={s} className="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-              ))}
-            </div>
-            <span className="text-sm text-slate-500">· 3 reviews on</span>
-            <svg viewBox="0 0 24 24" className="w-10 h-4" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
               <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
               <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" />
               <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
             </svg>
+            <span className="text-xs font-semibold text-decorom-obsidian group-hover:text-decorom-bronze transition-colors">
+              See Decorom Store Reviews on Google →
+            </span>
           </a>
 
-          <p className="text-decorom-stone text-sm sm:text-base mb-6 leading-relaxed">{product.description}</p>
+          <div className="mb-6 space-y-2">{renderProductDescription(product.description)}</div>
 
           <div className="mb-6 space-y-2 text-sm sm:text-base">
             <p className="text-decorom-obsidian">
@@ -439,7 +472,27 @@ const ProductDetails = () => {
           </div>
 
           {/* Dedicated Visual Trust Banner near primary CTA */}
-          <TrustBadges variant="compact" className="mb-6" />
+          <TrustBadges variant="compact" className="mb-4" />
+
+          {/* What's in the Box & Free WhatsApp Design Proof Reassurance */}
+          <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="rounded-xl bg-decorom-alabaster border border-decorom-border p-3.5">
+              <p className="text-xs font-bold uppercase tracking-wide text-decorom-obsidian mb-1">
+                What&apos;s in the Box
+              </p>
+              <p className="text-xs text-decorom-stone leading-relaxed">
+                Custom nameplate, mounting screws, bolts &amp; <em>farmo</em> alignment template for easy drilling.
+              </p>
+            </div>
+            <div className="rounded-xl bg-decorom-linen border border-decorom-border p-3.5">
+              <p className="text-xs font-bold uppercase tracking-wide text-decorom-bronze mb-1">
+                Free WhatsApp Design Proof Before Cutting
+              </p>
+              <p className="text-xs text-decorom-stone leading-relaxed">
+                We share your final layout mockup on WhatsApp for approval before fabrication begins.
+              </p>
+            </div>
+          </div>
 
           <div className="flex flex-col gap-3">
             {dimensionError && (

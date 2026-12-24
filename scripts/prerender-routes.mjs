@@ -196,9 +196,9 @@ async function prerender() {
     },
     {
       route: "/best-sellers",
-      title: "Best Selling House Name Plates in Ahmedabad | From ₹799 | Decorom",
+      title: "Best Selling House Name Plates in Ahmedabad | From ₹999 | Decorom",
       description:
-        "Shop Decorom's most-loved custom house & door name plates in Ahmedabad starting at ₹799. Acrylic, wooden, MS, SS 304 & LED designs with free delivery across India.",
+        "Shop Decorom's most-loved custom house & door name plates in Ahmedabad starting at ₹999. Acrylic, wooden, MS, SS 304 & LED designs with free delivery across India.",
       heading: "Best Selling Nameplates",
       summary:
         "Our most popular ready-to-order home and office nameplate designs crafted in Ahmedabad.",

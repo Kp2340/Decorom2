@@ -75,6 +75,18 @@
         "handcrafted epoxy resin nameplate",
         "geode crystal design resin board"
       ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:decorom:studio:ahmedabad",
+      "displayName": "Custom Name Plate in Ahmedabad",
+      "type": "application/json",
+      "url": "https://www.decorom.in/name-plate-ahmedabad",
+      "representativeQueries": [
+        "custom name plate in ahmedabad",
+        "name plate maker ghatlodiya ahmedabad",
+        "house name plate shop ahmedabad"
+      ]
     }
   ]
 }

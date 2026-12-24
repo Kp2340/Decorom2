@@ -54,7 +54,7 @@
       "displayName": "SS 304 Stainless Steel Nameplates",
       "type": "application/ai-catalog+json",
       "url": "https://www.decorom.in/category/stainless-steel",
-      "description": "High-grade SS 304 architectural stainless steel with lifetime rustproof guarantee.",
+      "description": "High-grade SS 304 architectural stainless steel designed for long-lasting corrosion resistance.",
       "representativeQueries": [
         "ss 304 stainless steel nameplate",
         "gold pvd titanium coated nameplate",
@@ -71,6 +71,18 @@
         "resin nameplate with ocean waves",
         "handcrafted epoxy resin nameplate",
         "geode crystal design resin board"
+      ]
+    },
+    {
+      "identifier": "urn:air:decorom:studio:ahmedabad",
+      "displayName": "Custom Name Plate in Ahmedabad",
+      "type": "application/ai-catalog+json",
+      "url": "https://www.decorom.in/name-plate-ahmedabad",
+      "description": "Decorom's Ahmedabad nameplate studio guide covering materials, starting prices from ₹999, local areas served, and installation kit (screws, bolts & farmo template).",
+      "representativeQueries": [
+        "custom name plate in ahmedabad",
+        "name plate maker ghatlodiya ahmedabad",
+        "house name plate shop ahmedabad"
       ]
     }
   ]

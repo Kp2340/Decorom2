@@ -83,7 +83,7 @@ export const CATEGORY_SEO_DATA = {
     ]
   },
   acrylic: {
-    title: "Acrylic Name Plate in Ahmedabad | 3D & LED From ₹799",
+    title: "Acrylic Name Plate in Ahmedabad | 3D & LED From ₹999",
     description: "Shop waterproof 3D acrylic, clear perspex & golden letter door name plates in Ahmedabad. Custom LED backlit designs for homes & flats with free India delivery.",
     keywords: "acrylic name plate ahmedabad, acrylic name plate maker near me, 3d acrylic name plate, perspex name plates, acrylic golden letters, acrylic door name plate, clear acrylic name plate",
     faqs: [
@@ -131,9 +131,9 @@ export const CATEGORY_SEO_DATA = {
     ]
   },
   resin: {
-    title: "Resin Art Nameplates & Clear UV Resin Crafts in Ahmedabad | Decorom",
-    description: "Handcrafted resin art nameplates, custom epoxy entrance plates, and high-strength crystal clear 395nm UV resin glue craft designs made in Ahmedabad.",
-    keywords: "resin name plate maker near me, resin art nameplate ahmedabad, custom resin door plate, decorom clear strong uv resin glue 5 seconds set wavelength, uv resin glue 395 nm, ocean resin nameplate",
+    title: "Resin Art Nameplates in Ahmedabad | Custom Epoxy Door Plates",
+    description: "Handcrafted resin art nameplates and custom epoxy entrance door plates made in Ahmedabad. Floral, marble swirl & ocean wave designs with free delivery across India.",
+    keywords: "resin name plate maker near me, resin art nameplate ahmedabad, custom resin door plate, epoxy resin name plate, ocean resin nameplate",
     faqs: [
       { q: "What is a Resin Art nameplate?", a: "Resin nameplates are handcrafted artistic door plates created using crystal-clear epoxy resin infused with real pressed flowers, metallic gold/copper flakes, alcohol inks, marble swirls, or geode stone textures." },
       { q: "Are resin nameplates glass-like and fragile?", a: "Resin has a high-gloss, glass-like reflection, but unlike glass, it is highly durable, shatterproof, and impact-resistant." },
