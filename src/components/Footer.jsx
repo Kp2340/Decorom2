@@ -34,11 +34,11 @@ const Footer = () => (
       <div className="col-span-2 md:col-span-3 lg:col-span-1 space-y-3">
         <Link to="/" className="inline-block" aria-label="Decorom Home footer">
           <img
-            src="/logo/logo.png"
+            src="/logo/decorom-email.png"
             alt="Decorom"
-            width="60"
-            height="36"
-            className="h-9 w-auto brightness-0 invert drop-shadow-xs shrink-0"
+            width="80"
+            height="42"
+            className="h-10 w-auto rounded-md drop-shadow-xs shrink-0"
           />
         </Link>
         <p className="text-xs text-slate-400 leading-relaxed max-w-xs">

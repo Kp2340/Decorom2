@@ -836,7 +836,7 @@ const Checkout = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-8 bg-white text-[#E59500] border border-[#E59500] hover:bg-[#E59500] hover:text-white font-bold py-4 rounded-xl shadow-md transition-all duration-300 active:scale-95 text-base tracking-wide uppercase disabled:opacity-50 cursor-pointer"
+              className="w-full mt-8 bg-[#FFC841] hover:bg-[#e6b332] text-slate-900 border border-[#FFC841] font-bold py-4 rounded-xl shadow-md transition-all duration-300 active:scale-95 text-base tracking-wide uppercase disabled:opacity-50 cursor-pointer"
             >
               {loading ? "Processing..." : "Checkout →"}
             </button>
