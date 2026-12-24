@@ -35,7 +35,7 @@ const SEO = ({ title, description, keywords, image, url, noindex = false }) => {
       <meta name="keywords" content={keywords || defaultKeywords} />
       <link rel="canonical" href={canonicalUrl} />
 
-      {noindex && <meta name="robots" content="noindex, follow" />}
+      <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
 
       {/* Local SEO for Ahmedabad / Gujarat */}
       <meta name="geo.region" content="IN-GJ" />
