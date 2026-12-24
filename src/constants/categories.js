@@ -70,9 +70,9 @@ export const CATEGORIES = [
 
 export const CATEGORY_SEO_DATA = {
   wooden: {
-    title: "Custom Wooden Nameplates in Ahmedabad | From ₹999",
-    description: "Shop handcrafted wooden nameplates for home entrance. Teak wood & MDF designs with weather-resistant polish. Free delivery in Ahmedabad & India.",
-    keywords: "wooden name plate maker near me, custom wooden nameplate ahmedabad, teak wood door name plate, door name plate near me, wooden name plate shop near me",
+    title: "Custom Wooden Name Plate in Ahmedabad | From ₹999",
+    description: "Engraved, carved & round wooden name plates for home and house entrances in Ahmedabad. Teak & MDF designs in English, Hindi & Gujarati with free delivery.",
+    keywords: "wooden name plate maker near me, custom wooden nameplate ahmedabad, teak wood door name plate, wooden name plate for home, customized wooden name plates, wooden engraved name plates, round wooden plate, wooden name plate ahmedabad",
     faqs: [
       { q: "Are wooden nameplates waterproof and suitable for outdoor entrance doors?", a: "Yes! Decorom wooden nameplates are treated with multi-layer exterior marine PU (polyurethane) coating and termite-resistant sealant, making them weather-resistant for outdoor covered entrances and main doors." },
       { q: "What types of wood materials are used in Decorom wooden nameplates?", a: "We craft nameplates using premium Teak wood, Mango wood, Steam Beech, and high-density moisture-resistant HDMR/MDF for crisp laser cutting and rich grain finishes." },
@@ -83,9 +83,9 @@ export const CATEGORY_SEO_DATA = {
     ]
   },
   acrylic: {
-    title: "3D Acrylic Name Plates Online | Waterproof Door Plates",
-    description: "Buy premium 3D glossy acrylic nameplates in Ahmedabad. UV-printed, 100% waterproof & durable for apartments and villas starting at ₹799.",
-    keywords: "acrylic name plate maker near me, 3d acrylic name plate, outdoor acrylic nameplate ahmedabad, door name plate near me, custom acrylic door plate",
+    title: "Acrylic Name Plate in Ahmedabad | 3D & LED From ₹799",
+    description: "Shop waterproof 3D acrylic, clear perspex & golden letter door name plates in Ahmedabad. Custom LED backlit designs for homes & flats with free India delivery.",
+    keywords: "acrylic name plate ahmedabad, acrylic name plate maker near me, 3d acrylic name plate, perspex name plates, acrylic golden letters, acrylic door name plate, clear acrylic name plate",
     faqs: [
       { q: "How durable are 3D acrylic nameplates for outdoor use?", a: "3D acrylic nameplates are 100% waterproof, rustproof, and UV-resistant. High-cast acrylic does not yellow or warp in sunlight, ensuring 7–10+ years of pristine outdoor durability." },
       { q: "What is the difference between flat printed acrylic and 3D embossed acrylic nameplates?", a: "Flat acrylic nameplates feature direct UV flatbed printed text, whereas 3D embossed acrylic nameplates feature laser-cut raised letters (acrylic or metallic gold/silver) glued onto a solid acrylic base for a premium tactile depth." },
@@ -107,9 +107,9 @@ export const CATEGORY_SEO_DATA = {
     ]
   },
   "mild-steel": {
-    title: "Laser Cut Mild Steel Nameplates | Modern Metal Decor",
-    description: "Precision laser-cut mild steel nameplates with powder coating. Modern minimalist designs for home & office entrance in Ahmedabad.",
-    keywords: "metal name plate maker near me, laser cut name plate ahmedabad, mild steel nameplate, ms metal nameplate",
+    title: "MS Name Plate Design in Ahmedabad | Laser Cut Metal",
+    description: "Custom laser-cut Mild Steel (MS) name plate designs with anti-rust powder coating for homes, villas & gates in Ahmedabad. Free delivery across India.",
+    keywords: "ms name plate design, ms name plate, ms name plate ahmedabad, metal name plate maker near me, laser cut name plate ahmedabad, mild steel nameplate",
     faqs: [
       { q: "What is a laser-cut Mild Steel (MS) nameplate?", a: "Mild Steel nameplates are crafted from heavy-gauge solid steel sheets precision laser-cut with intricate calligraphy, house numbers, or tree/family motifs for a modern architectural entrance." },
       { q: "Is powder-coated mild steel rust-resistant for outdoor gates?", a: "Yes! Decorom MS nameplates undergo a 7-tank anti-corrosion chemical treatment followed by industrial-grade thermal powder coating, rendering them rust-resistant and weatherproof." },

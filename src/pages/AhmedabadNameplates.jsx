@@ -56,7 +56,10 @@ const MATERIALS = [
 
 const AREAS_SERVED = [
   "Ghatlodiya",
+  "Ghatlodia",
   "Nirnay Nagar",
+  "Shastri Nagar",
+  "Karmachari Nagar",
   "Satellite",
   "Prahlad Nagar",
   "Bodakdev",
@@ -132,7 +135,7 @@ const AhmedabadNameplates = () => {
             Custom Name Plate in Ahmedabad
           </h1>
           <p className="text-slate-200 text-base sm:text-lg max-w-3xl mb-7 leading-relaxed">
-            Handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin door nameplates made in Ghatlodiya, Ahmedabad — delivered free across India with <strong>screws, bolts &amp; farmo</strong> (character placement mounting template) included.
+            Handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin door nameplates for homes, villas, and society entrances — made in Ghatlodia, Ahmedabad in <strong>English, Hindi &amp; Gujarati fonts</strong>, delivered free across India with <strong>screws, bolts &amp; farmo</strong> (character placement mounting template) included.
           </p>
           <div className="flex flex-wrap gap-3">
             <a
