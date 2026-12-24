@@ -82,17 +82,17 @@ const MiniCartDrawer = () => {
               {/* Mobile Back Arrow */}
               <button
                 onClick={closeDrawer}
-                className="p-1.5 -ml-1.5 rounded-full hover:bg-slate-100 text-[#2C3E50] transition-colors cursor-pointer sm:hidden"
+                className="p-1.5 -ml-1.5 rounded-full hover:bg-decorom-linen text-decorom-obsidian transition-colors cursor-pointer sm:hidden"
                 aria-label="Go back"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <div>
-                <h2 className="text-lg font-bold text-[#2C3E50] flex items-center gap-2">
-                  <ShoppingBag className="w-5 h-5 text-[#E59500]" />
+                <h2 className="text-lg font-bold text-decorom-obsidian flex items-center gap-2">
+                  <ShoppingBag className="w-5 h-5 text-decorom-bronze" />
                   Saved Designs
                 </h2>
-                <p className="text-xs text-[#334155]">
+                <p className="text-xs text-decorom-stone">
                   {count === 0 ? "No designs saved yet" : `${count} item${count > 1 ? "s" : ""} ready for checkout`}
                 </p>
               </div>
@@ -101,7 +101,7 @@ const MiniCartDrawer = () => {
             {/* Close Button */}
             <button
               onClick={closeDrawer}
-              className="p-2 rounded-full hover:bg-slate-100 text-[#334155] hover:text-[#2C3E50] transition-colors cursor-pointer"
+              className="p-2 rounded-full hover:bg-decorom-linen text-decorom-stone hover:text-decorom-obsidian transition-colors cursor-pointer"
               aria-label="Close cart drawer"
             >
               <X className="w-5 h-5" />
@@ -112,18 +112,18 @@ const MiniCartDrawer = () => {
           <div className="flex-1 overflow-y-auto px-5 py-4 divide-y divide-slate-100">
             {count === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center px-4 py-12">
-                <div className="w-16 h-16 rounded-full bg-[#FFFDD0] flex items-center justify-center text-[#E59500] mb-4">
+                <div className="w-16 h-16 rounded-full bg-decorom-linen flex items-center justify-center text-decorom-bronze mb-4">
                   <Sparkles className="w-8 h-8" />
                 </div>
-                <h3 className="text-base font-semibold text-[#2C3E50] mb-1">
+                <h3 className="text-base font-semibold text-decorom-obsidian mb-1">
                   Your Design Tray is Empty
                 </h3>
-                <p className="text-xs text-[#334155] max-w-xs mb-6">
+                <p className="text-xs text-decorom-stone max-w-xs mb-6">
                   Explore our handcrafted custom nameplates and save your favorite styles to review or order.
                 </p>
                 <button
                   onClick={handleExploreProducts}
-                  className="w-full py-3 px-6 rounded-lg bg-white text-[#E59500] border border-[#E59500] hover:bg-[#E59500] hover:text-white font-medium text-sm transition-all duration-300 shadow-sm cursor-pointer"
+                  className="w-full py-3 px-6 rounded-lg bg-decorom-gold hover:bg-decorom-gold-hover text-decorom-obsidian border border-decorom-gold font-semibold text-sm transition-all duration-300 shadow-sm cursor-pointer"
                 >
                   Explore Nameplates
                 </button>
@@ -148,15 +148,15 @@ const MiniCartDrawer = () => {
 
                     {/* Details */}
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-sm font-semibold text-[#2C3E50] truncate group-hover:text-[#E59500] transition-colors">
+                      <h4 className="text-sm font-semibold text-decorom-obsidian truncate group-hover:text-decorom-bronze transition-colors">
                         {item.name}
                       </h4>
-                      <div className="text-xs text-[#334155] mt-0.5 space-x-2">
+                      <div className="text-xs text-decorom-stone mt-0.5 space-x-2">
                         {item.material && <span>{item.material}</span>}
                         {item.defaultSize && <span>• {item.defaultSize}"</span>}
                       </div>
                       <div className="mt-1.5 flex items-baseline gap-2">
-                        <span className="text-base font-bold text-[#2C3E50]">
+                        <span className="text-base font-bold text-decorom-obsidian">
                           ₹{price.toLocaleString("en-IN")}
                         </span>
                       </div>
@@ -165,7 +165,7 @@ const MiniCartDrawer = () => {
                       <div className="mt-3 flex items-center gap-2">
                         <button
                           onClick={() => handleCheckoutItem(item)}
-                          className="flex-1 py-1.5 px-3 rounded-md bg-white text-[#E59500] border border-[#E59500] hover:bg-[#E59500] hover:text-white text-xs font-semibold tracking-wide transition-all duration-300 shadow-xs cursor-pointer"
+                          className="flex-1 py-1.5 px-3 rounded-md bg-white text-decorom-bronze border border-decorom-gold hover:bg-decorom-gold hover:text-decorom-obsidian text-xs font-semibold tracking-wide transition-all duration-300 shadow-xs cursor-pointer"
                         >
                           Order Now
                         </button>
@@ -188,9 +188,9 @@ const MiniCartDrawer = () => {
           {/* Footer Bar when items exist */}
           {count > 0 && (
             <div className="px-5 py-4 border-t border-slate-200 bg-slate-50">
-              <div className="flex items-center justify-between text-xs text-[#334155] mb-2">
+              <div className="flex items-center justify-between text-xs text-decorom-stone mb-2">
                 <span>Free delivery on orders above ₹2,000</span>
-                <span className="font-semibold text-emerald-700">7-Day Delivery</span>
+                <span className="font-semibold text-decorom-success">7-Day Delivery</span>
               </div>
               <p className="text-[11px] text-slate-400 text-center">
                 Each custom nameplate is made-to-order with dedicated design confirmation before production.

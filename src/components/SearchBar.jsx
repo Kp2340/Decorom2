@@ -93,20 +93,20 @@ const SearchBar = ({ headerBtnClass }) => {
       <div
         className={`flex items-center transition-all duration-300 ease-out overflow-hidden ${
           isOpen
-            ? "w-44 sm:w-[250px] md:w-[250px] max-w-[250px] h-8 rounded-full bg-white text-[#2C3E50] border border-slate-200/90 shadow-md px-2.5 gap-2"
+            ? "w-44 sm:w-[250px] md:w-[250px] max-w-[250px] h-8 rounded-full bg-white text-decorom-obsidian border border-decorom-border shadow-md px-2.5 gap-2"
             : "w-8 h-8 rounded-full bg-transparent"
         }`}
       >
         {isOpen ? (
           <>
-            <Search className="w-4 h-4 text-[#E59500] shrink-0" />
+            <Search className="w-4 h-4 text-decorom-bronze shrink-0" />
             <input
               ref={inputRef}
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && goToResults()}
-              className="w-full bg-transparent text-xs sm:text-sm text-[#2C3E50] outline-none"
+              className="w-full bg-transparent text-xs sm:text-sm text-decorom-obsidian outline-none"
               aria-label="Search nameplates"
             />
             {query.length > 0 && (
@@ -117,7 +117,7 @@ const SearchBar = ({ headerBtnClass }) => {
                   inputRef.current?.focus();
                 }}
                 aria-label="Clear search text"
-                className="p-1 rounded-full text-slate-400 hover:text-[#2C3E50] hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+                className="p-1 rounded-full text-slate-400 hover:text-decorom-obsidian hover:bg-decorom-linen transition-colors cursor-pointer shrink-0"
                 title="Clear text"
               >
                 <X className="w-3.5 h-3.5" />
@@ -161,12 +161,12 @@ const SearchBar = ({ headerBtnClass }) => {
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-[#2C3E50] truncate group-hover:text-[#E59500] transition-colors">
+                          <p className="text-xs font-semibold text-decorom-obsidian truncate group-hover:text-decorom-bronze transition-colors">
                             {product.name}
                           </p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-[11px] text-decorom-stone">
                             {product.material} ·{" "}
-                            <span className="font-bold text-[#E59500]">
+                            <span className="font-bold text-decorom-bronze">
                               ₹{(product.basePrice || 0).toLocaleString("en-IN")}
                             </span>
                           </p>
@@ -178,7 +178,7 @@ const SearchBar = ({ headerBtnClass }) => {
                 <div className="pt-2 pb-1">
                   <button
                     onClick={goToResults}
-                    className="w-full text-center text-xs font-bold text-[#E59500] hover:text-[#CC8400] transition-colors cursor-pointer block py-1"
+                    className="w-full text-center text-xs font-bold text-decorom-bronze hover:text-decorom-led-text transition-colors cursor-pointer block py-1"
                   >
                     See all results for "{query}" →
                   </button>

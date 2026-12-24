@@ -50,7 +50,7 @@ const queryClient = new QueryClient({
 
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center bg-white">
-    <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-[#E59500]" />
+    <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-decorom-bronze" />
   </div>
 );
 

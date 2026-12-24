@@ -44,23 +44,23 @@ const Header = () => {
   const desktopLinkClass = ({ isActive }) =>
     `py-1 px-2.5 text-sm font-medium transition-colors duration-200 whitespace-nowrap ${
       isActive
-        ? "text-[#E59500] font-semibold"
+        ? "text-decorom-gold font-semibold"
         : isTransparent
-        ? "text-white hover:text-[#E59500]"
-        : "text-slate-200 hover:text-[#E59500]"
+        ? "text-white hover:text-decorom-gold"
+        : "text-slate-200 hover:text-decorom-gold"
     }`;
 
   const mobileLinkClass = ({ isActive }) =>
     `block font-semibold text-base transition-colors duration-200 py-2 ${
       isActive
-        ? "text-[#E59500] border-l-2 border-[#E59500] pl-3"
-        : "text-slate-300 hover:text-[#E59500] pl-3"
+        ? "text-decorom-gold border-l-2 border-decorom-gold pl-3"
+        : "text-slate-300 hover:text-decorom-gold pl-3"
     }`;
 
   const headerBtnClass = `w-8 h-8 p-[4px] rounded-[88px] transition-all duration-200 cursor-pointer shadow-xs flex items-center justify-center shrink-0 ${
     isTransparent
-      ? "border border-white/20 bg-white/10 backdrop-blur-md text-white hover:bg-[#E59500] hover:text-white hover:border-[#E59500]"
-      : "border border-transparent bg-white text-[#E59500] hover:bg-[#E59500] hover:text-white"
+      ? "border border-white/20 bg-white/10 backdrop-blur-md text-white hover:bg-decorom-gold hover:text-decorom-obsidian hover:border-decorom-gold"
+      : "border border-transparent bg-white text-decorom-bronze hover:bg-decorom-gold hover:text-decorom-obsidian"
   }`;
 
   return (
@@ -70,7 +70,7 @@ const Header = () => {
         className={`fixed w-full top-0 z-50 transition-all duration-300 ${
           isTransparent
             ? "bg-transparent"
-            : "bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 shadow-md"
+            : "bg-decorom-obsidian/95 backdrop-blur-md border-b border-decorom-obsidian-hover shadow-md"
         }`}
       >
         <nav className="flex items-center justify-between h-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -145,7 +145,7 @@ const Header = () => {
                       : "opacity-0 invisible -translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0"
                   }`}
                 >
-                  <div className="bg-[#0F172A] border border-slate-700/80 rounded-xl shadow-xl py-2 px-1 min-w-[190px] backdrop-blur-md">
+                  <div className="bg-decorom-obsidian border border-decorom-obsidian-hover rounded-xl shadow-xl py-2 px-1 min-w-[190px] backdrop-blur-md">
                     {CATEGORIES.map((cat) => (
                       <NavLink
                         key={cat.name}
@@ -154,8 +154,8 @@ const Header = () => {
                         className={({ isActive }) =>
                           `block px-3 py-2 text-xs font-medium rounded-lg transition-colors ${
                             isActive
-                              ? "text-[#E59500] bg-white/5 font-semibold"
-                              : "text-slate-300 hover:text-[#E59500] hover:bg-white/5"
+                              ? "text-decorom-gold bg-white/5 font-semibold"
+                              : "text-slate-300 hover:text-decorom-gold hover:bg-white/5"
                           }`
                         }
                       >
@@ -192,7 +192,7 @@ const Header = () => {
             >
               <ShoppingBag className="w-4 h-4" />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[17px] h-4 px-1 flex items-center justify-center rounded-full bg-[#E59500] text-white text-[10px] font-bold leading-none shadow-xs border border-white">
+                <span className="absolute -top-1 -right-1 min-w-[17px] h-4 px-1 flex items-center justify-center rounded-full bg-decorom-gold text-decorom-obsidian text-[10px] font-bold leading-none shadow-xs border border-white">
                   {wishlistCount}
                 </span>
               )}
@@ -214,12 +214,12 @@ const Header = () => {
 
       {/* Mobile/Tablet Menu Panel (Left Slide) */}
       <div
-        className={`fixed top-0 left-0 h-full w-4/5 max-w-xs bg-[#0F172A] border-r border-slate-800 z-50 transform transition-transform duration-300 ease-out shadow-2xl xl:hidden overflow-y-auto ${
+        className={`fixed top-0 left-0 h-full w-4/5 max-w-xs bg-decorom-obsidian border-r border-decorom-obsidian-hover z-50 transform transition-transform duration-300 ease-out shadow-2xl xl:hidden overflow-y-auto ${
           isMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Mobile Logo + Close */}
-        <div className="flex items-center justify-between p-4 border-b border-slate-800">
+        <div className="flex items-center justify-between p-4 border-b border-decorom-obsidian-hover">
           <img
             src="/logo/decorom-email.png"
             alt="Decorom"
@@ -264,8 +264,8 @@ const Header = () => {
                   className={({ isActive }) =>
                     `block text-sm py-1 pl-3 transition-colors ${
                       isActive
-                        ? "text-[#E59500] font-semibold"
-                        : "text-slate-300 hover:text-[#E59500]"
+                        ? "text-decorom-gold font-semibold"
+                        : "text-slate-300 hover:text-decorom-gold"
                     }`
                   }
                 >

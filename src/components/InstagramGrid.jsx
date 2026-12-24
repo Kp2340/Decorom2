@@ -45,7 +45,7 @@ const InstagramGrid = () => {
     <section ref={sectionRef} className="py-12 md:py-16 bg-slate-50/70 overflow-hidden relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-slate-200 before:to-transparent scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 md:mb-10 flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#2C3E50] mb-2">Latest from Instagram</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-decorom-obsidian mb-2">Latest from Instagram</h2>
           <p className="text-gray-500 text-sm md:text-base">Follow us for new designs every week.</p>
         </div>
         <a

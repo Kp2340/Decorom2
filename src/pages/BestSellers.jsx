@@ -63,9 +63,9 @@ const BestSellers = () => {
       />
 
       {/* Page Header */}
-      <div className="bg-slate-50/80 border-b border-slate-200/80 py-10 px-4 text-center">
-        <p className="text-xs font-black text-[#E59500] uppercase tracking-widest mb-2">Customer Favourites</p>
-        <h1 className="text-3xl md:text-4xl font-black text-[#2C3E50] mb-3">Our Best Sellers</h1>
+      <div className="bg-decorom-alabaster border-b border-decorom-border py-10 px-4 text-center">
+        <p className="text-xs font-black text-decorom-bronze uppercase tracking-widest mb-2">Customer Favourites</p>
+        <h1 className="text-3xl md:text-4xl font-black text-decorom-obsidian mb-3">Our Best Sellers</h1>
         <p className="text-gray-500 text-sm max-w-md mx-auto">
           Handpicked by our customers - these are the most loved nameplates at Decorom.
         </p>
@@ -100,30 +100,30 @@ const BestSellers = () => {
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {/* Rank chip */}
-                    <div className="absolute top-2 left-2 w-8 h-8 bg-[#2C3E50]/80 text-white rounded-full flex items-center justify-center text-xs font-black shadow-md">
+                    <div className="absolute top-2 left-2 w-8 h-8 bg-decorom-obsidian/85 text-white rounded-full flex items-center justify-center text-xs font-black shadow-md">
                       #{index + 1}
                     </div>
                     {/* Best seller badge */}
-                    <div className="absolute top-2 right-2 bg-[#E59500] text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wide">
+                    <div className="absolute top-2 right-2 bg-decorom-gold text-decorom-obsidian text-[10px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wide">
                       Best Seller
                     </div>
                   </div>
 
                   {/* Product Info */}
                   <div className="p-3 md:p-4 flex flex-col flex-1">
-                    <h3 className="font-bold text-[#2C3E50] text-sm leading-snug line-clamp-2 min-h-[2.5rem] mb-1 group-hover:text-[#E59500] transition-colors">
+                    <h3 className="font-bold text-decorom-obsidian text-sm leading-snug line-clamp-2 min-h-[2.5rem] mb-1 group-hover:text-decorom-bronze transition-colors">
                       {product.name}
                     </h3>
                     {product.material && (
                       <p className="text-[11px] text-gray-400 font-medium mb-2">{product.material}</p>
                     )}
                     {product.basePrice > 0 && (
-                      <p className="text-[#E59500] font-black text-sm mb-3">
+                      <p className="text-decorom-bronze font-black text-sm mb-3">
                         {isFixedPrice(product) ? "" : "Starting "}₹
                         {product.basePrice.toLocaleString()}
                       </p>
                     )}
-                    <span className="block text-center w-full mt-auto bg-white group-hover:bg-[#E59500] text-[#E59500] group-hover:text-white border border-[#E59500] text-xs font-bold py-2.5 rounded-xl transition-all duration-200 shadow-xs">
+                    <span className="block text-center w-full mt-auto bg-white group-hover:bg-decorom-gold text-decorom-bronze group-hover:text-decorom-obsidian border border-decorom-gold text-xs font-bold py-2.5 rounded-xl transition-all duration-200 shadow-xs">
                       Order Now -&gt;
                     </span>
                   </div>

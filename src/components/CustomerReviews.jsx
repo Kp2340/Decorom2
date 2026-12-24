@@ -15,7 +15,7 @@ const GOOGLE_LOGO = (
 const StarRating = ({ rating, size = "w-4 h-4" }) => (
   <div className="flex gap-0.5">
     {[1, 2, 3, 4, 5].map((star) => (
-      <svg key={star} className={`${size} ${star <= rating ? "text-[#E59500] fill-current" : "text-slate-200"}`} fill="currentColor" viewBox="0 0 20 20">
+      <svg key={star} className={`${size} ${star <= rating ? "text-decorom-star fill-current" : "text-slate-200"}`} fill="currentColor" viewBox="0 0 20 20">
         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
       </svg>
     ))}
@@ -84,8 +84,8 @@ const GOOGLE_RATING = 4.9;
 const GOOGLE_REVIEW_COUNT = 41;
 
 const AVATAR_COLORS = [
-  "bg-[#E59500]", "bg-blue-500", "bg-emerald-500",
-  "bg-amber-500", "bg-violet-500", "bg-rose-500", "bg-cyan-500",
+  "bg-decorom-bronze", "bg-decorom-obsidian", "bg-decorom-success",
+  "bg-decorom-led-text", "bg-decorom-whatsapp", "bg-decorom-stone", "bg-decorom-obsidian-hover",
 ];
 
 const ReviewCard = ({ review, colorClass }) => {
@@ -135,20 +135,20 @@ const CustomerReviews = () => (
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
           <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#2C3E50] flex items-center flex-wrap gap-2">
+            <h2 className="text-2xl md:text-3xl font-bold text-decorom-obsidian flex items-center flex-wrap gap-2">
               Reviews on {GOOGLE_LOGO}
             </h2>
             <div className="flex items-center gap-2 mt-2">
-              <span className="text-2xl font-bold text-[#2C3E50]">{GOOGLE_RATING}</span>
+              <span className="text-2xl font-bold text-decorom-obsidian">{GOOGLE_RATING}</span>
               <StarRating rating={GOOGLE_RATING} size="w-5 h-5" />
-              <span className="text-[#334155] text-sm">· {GOOGLE_REVIEW_COUNT} verified reviews</span>
+              <span className="text-decorom-stone text-sm">· {GOOGLE_REVIEW_COUNT} verified reviews</span>
             </div>
           </div>
           <a
             href={GOOGLE_MAPS_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="self-start sm:self-auto px-5 py-2.5 rounded-full bg-[#0F172A] hover:bg-white text-white hover:text-[#0F172A] border border-[#0F172A] text-sm font-semibold transition-all shadow-xs hover:shadow-md whitespace-nowrap cursor-pointer"
+            className="self-start sm:self-auto px-5 py-2.5 rounded-full bg-decorom-obsidian hover:bg-white text-white hover:text-decorom-obsidian border border-decorom-obsidian text-sm font-semibold transition-all shadow-xs hover:shadow-md whitespace-nowrap cursor-pointer"
           >
             View on Google
           </a>

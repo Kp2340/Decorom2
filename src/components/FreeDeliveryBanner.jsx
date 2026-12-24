@@ -33,17 +33,17 @@ const FreeDeliveryBanner = ({ variant = "strip", className = "" }) => {
 
   return (
     <section
-      className={`border-y border-amber-200/80 bg-[#FFFDD0] py-3 ${className}`}
+      className={`border-y border-decorom-border bg-decorom-linen py-3 ${className}`}
       aria-live="polite"
     >
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 text-center">
-        <Truck className="h-5 w-5 text-[#2C3E50]" aria-hidden="true" />
-        <p className="text-sm font-bold uppercase tracking-wide text-[#2C3E50]">
+        <Truck className="h-5 w-5 text-decorom-obsidian" aria-hidden="true" />
+        <p className="text-sm font-bold uppercase tracking-wide text-decorom-obsidian">
           Free delivery on all best sellers
         </p>
-        <p className="text-xs font-semibold text-[#334155]">
+        <p className="text-xs font-semibold text-decorom-stone">
           Limited time offer ·{" "}
-          <span className="font-mono tabular-nums font-bold text-[#E59500]">{label}</span> left
+          <span className="font-mono tabular-nums font-bold text-decorom-bronze">{label}</span> left
         </p>
       </div>
     </section>

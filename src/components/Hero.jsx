@@ -27,7 +27,7 @@ const Hero = () => (
         {/* Rendered directly without opacity:0 initial delay for instant 0ms LCP paint */}
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-sm">
           Unique Nameplates for{" "}
-          <span className="text-[#FFC841]">Your Dream Home</span>
+          <span className="text-decorom-gold">Your Dream Home</span>
         </h1>
 
         <p className="text-sm sm:text-base md:text-lg text-gray-300 mb-6 sm:mb-8 max-w-xl mx-auto leading-relaxed">
@@ -44,7 +44,7 @@ const Hero = () => (
         >
           <Link
             to="/products"
-            className="px-7 py-3.5 bg-[#FFC841] hover:bg-[#e6b332] text-slate-900 border border-[#FFC841] text-xs sm:text-sm md:text-base font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg shadow-[#FFC841]/25 cursor-pointer inline-flex items-center gap-2"
+            className="px-7 py-3.5 bg-decorom-gold hover:bg-decorom-gold-hover text-decorom-obsidian border border-decorom-gold text-xs sm:text-sm md:text-base font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg shadow-decorom-gold/25 cursor-pointer inline-flex items-center gap-2"
           >
             <span>Explore Collection</span>
             <svg

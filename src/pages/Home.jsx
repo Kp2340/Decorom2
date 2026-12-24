@@ -32,7 +32,7 @@ const Home = () => (
     <div className="bg-white pb-8 flex justify-center">
       <Link
         to="/best-sellers"
-        className="inline-flex items-center gap-2 text-sm font-bold bg-[#0F172A] hover:bg-white text-white hover:text-[#0F172A] border border-[#0F172A] px-7 py-3 rounded-xl transition-all shadow-xs hover:shadow-md cursor-pointer"
+        className="inline-flex items-center gap-2 text-sm font-bold bg-decorom-obsidian hover:bg-white text-white hover:text-decorom-obsidian border border-decorom-obsidian px-7 py-3 rounded-xl transition-all shadow-xs hover:shadow-md cursor-pointer"
       >
         View All Best Sellers →
       </Link>

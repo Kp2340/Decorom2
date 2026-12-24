@@ -30,19 +30,19 @@ const NameplatePreview = memo(
         {/* Preview label & live badge */}
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-cyan-400 ring-2 ring-cyan-400/40 animate-pulse" />
-            <span className="text-xs text-[#2C3E50] font-bold uppercase tracking-wider">
+            <span className="inline-block w-2 h-2 rounded-full bg-decorom-gold ring-2 ring-decorom-gold/40 animate-pulse" />
+            <span className="text-xs text-decorom-obsidian font-bold uppercase tracking-wider">
               Live Craftsmanship Preview
             </span>
           </div>
-          <span className="text-[11px] font-semibold text-[#E59500] bg-[#FFFDD0] px-2 py-0.5 rounded capitalize">
+          <span className="text-[11px] font-semibold text-decorom-bronze bg-decorom-linen px-2 py-0.5 rounded capitalize">
             {materialFinish} Finish
           </span>
         </div>
 
         {/* Aspect ratio container */}
         <div
-          className="relative w-full bg-[#0F172A] rounded-xl overflow-hidden shadow-xl border border-slate-700/50 transition-all"
+          className="relative w-full bg-decorom-obsidian rounded-xl overflow-hidden shadow-xl border border-decorom-obsidian-hover transition-all"
           style={{ aspectRatio: `${aspectRatio}` }}
         >
           <SvgRenderer
@@ -58,7 +58,7 @@ const NameplatePreview = memo(
           {/* Empty state overlay */}
           {!values?.familyName?.trim() && (
             <div className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-2xs">
-              <p className="text-[#FFFDD0] text-xs sm:text-sm font-medium bg-black/60 px-3.5 py-2 rounded-lg border border-white/10 shadow-sm">
+              <p className="text-decorom-linen text-xs sm:text-sm font-medium bg-black/60 px-3.5 py-2 rounded-lg border border-white/10 shadow-sm">
                 Type your family name to see live preview
               </p>
             </div>

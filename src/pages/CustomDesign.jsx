@@ -73,17 +73,17 @@ const CustomDesign = () => {
         url="https://www.decorom.in/custom-design"
       />
       {/* Decorative Background */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-cyan-50/50 skew-x-12 translate-x-1/2 -z-10" />
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-decorom-alabaster skew-x-12 translate-x-1/2 -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 relative">
         <div className="flex flex-col lg:flex-row gap-16 items-center">
           {/* Content Side */}
           <div className="lg:w-1/2 space-y-8">
-            <div className="inline-block px-4 py-2 bg-cyan-50 text-[#E59500] rounded-full text-xs font-black tracking-widest uppercase mb-4 border border-cyan-100">
+            <div className="inline-block px-4 py-2 bg-decorom-linen text-decorom-bronze rounded-full text-xs font-black tracking-widest uppercase mb-4 border border-decorom-border">
               ✨ Bespoke Service
             </div>
-            <h1 className="text-5xl lg:text-7xl font-black text-[#2C3E50] leading-tight">
-              Dream it.<br/>We'll <span className="text-[#E59500]">Build it.</span>
+            <h1 className="text-5xl lg:text-7xl font-black text-decorom-obsidian leading-tight">
+              Dream it.<br/>We'll <span className="text-decorom-bronze">Build it.</span>
             </h1>
             <p className="text-xl text-gray-500 leading-relaxed max-w-lg">
               Can't find a design that fits your home? Share your vision with our master artisans. 
@@ -92,17 +92,17 @@ const CustomDesign = () => {
             
             <div className="flex flex-wrap gap-8 py-8 border-t border-gray-100">
                 <div>
-                    <h4 className="font-black text-[#2C3E50] text-2xl">48h</h4>
+                    <h4 className="font-black text-decorom-obsidian text-2xl">48h</h4>
                     <p className="text-sm text-gray-400">Design Draft</p>
                 </div>
                 <div className="w-px h-12 bg-gray-100"/>
                 <div>
-                    <h4 className="font-black text-[#2C3E50] text-2xl">100%</h4>
+                    <h4 className="font-black text-decorom-obsidian text-2xl">100%</h4>
                     <p className="text-sm text-gray-400">Handcrafted</p>
                 </div>
                 <div className="w-px h-12 bg-gray-100"/>
                 <div>
-                    <h4 className="font-black text-[#2C3E50] text-2xl">Life</h4>
+                    <h4 className="font-black text-decorom-obsidian text-2xl">Life</h4>
                     <p className="text-sm text-gray-400">Time Support</p>
                 </div>
             </div>
@@ -112,8 +112,8 @@ const CustomDesign = () => {
           <div className="lg:w-1/2 w-full max-w-xl">
             <div className="bg-white rounded-[40px] shadow-2xl shadow-gray-100 p-10 border border-gray-50 relative">
               
-              <h2 className="text-2xl font-black text-[#2C3E50] mb-8 flex items-center gap-3">
-                <span className="w-8 h-8 bg-[#E59500] text-white rounded-lg flex items-center justify-center text-sm">✦</span>
+              <h2 className="text-2xl font-black text-decorom-obsidian mb-8 flex items-center gap-3">
+                <span className="w-8 h-8 bg-decorom-gold text-decorom-obsidian rounded-lg flex items-center justify-center text-sm">✦</span>
                 Start Your Design
               </h2>
 
@@ -125,7 +125,7 @@ const CustomDesign = () => {
                       id="fullName"
                       required
                       type="text"
-                      className="w-full px-5 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-[#E59500] transition-all font-bold text-gray-700"
+                      className="w-full px-5 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-decorom-gold transition-all font-bold text-gray-700"
                       value={formData.fullName}
                       onChange={(e) => setFormData({...formData, fullName: e.target.value})}
                     />
@@ -136,7 +136,7 @@ const CustomDesign = () => {
                       id="phone"
                       required
                       type="tel"
-                      className="w-full px-5 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-[#E59500] transition-all font-bold text-gray-700"
+                      className="w-full px-5 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-decorom-gold transition-all font-bold text-gray-700"
                       value={formData.phone}
                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
                     />
@@ -149,7 +149,7 @@ const CustomDesign = () => {
                     <input
                       id="email"
                       type="email"
-                      className="w-full px-5 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-[#E59500] transition-all font-bold text-gray-700"
+                      className="w-full px-5 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-decorom-gold transition-all font-bold text-gray-700"
                       value={formData.email}
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
                     />
@@ -160,7 +160,7 @@ const CustomDesign = () => {
                       id="city"
                       required
                       type="text"
-                      className="w-full px-5 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-[#E59500] transition-all font-bold text-gray-700"
+                      className="w-full px-5 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-decorom-gold transition-all font-bold text-gray-700"
                       value={formData.city}
                       onChange={(e) => setFormData({...formData, city: e.target.value})}
                     />
@@ -173,7 +173,7 @@ const CustomDesign = () => {
                     id="description"
                     required
                     rows="4"
-                    className="w-full px-5 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-[#E59500] transition-all font-bold text-gray-700 resize-none"
+                    className="w-full px-5 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-decorom-gold transition-all font-bold text-gray-700 resize-none"
                     value={formData.description}
                     onChange={(e) => setFormData({...formData, description: e.target.value})}
                   />
@@ -204,7 +204,7 @@ const CustomDesign = () => {
                   ) : (
                     <label
                       htmlFor="referenceImage"
-                      className="flex items-center justify-center gap-2 w-full px-5 py-4 bg-gray-50 border-2 border-dashed border-gray-200 hover:border-[#E59500] rounded-2xl cursor-pointer transition-colors text-sm font-bold text-gray-500"
+                      className="flex items-center justify-center gap-2 w-full px-5 py-4 bg-gray-50 border-2 border-dashed border-gray-200 hover:border-decorom-bronze rounded-2xl cursor-pointer transition-colors text-sm font-bold text-gray-500"
                     >
                       <span>Upload a reference photo (JPG, PNG, WEBP)</span>
                       <input
@@ -223,7 +223,7 @@ const CustomDesign = () => {
                 <button
                   disabled={submitting}
                   type="submit"
-                  className="w-full bg-white hover:bg-[#E59500] text-[#E59500] hover:text-white border border-[#E59500] font-black py-5 rounded-2xl transition-all duration-200 shadow-md active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3 group cursor-pointer"
+                  className="w-full bg-white hover:bg-decorom-gold text-decorom-bronze hover:text-decorom-obsidian border border-decorom-gold font-black py-5 rounded-2xl transition-all duration-200 shadow-md active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3 group cursor-pointer"
                 >
                   {submitting ? "SUBMITTING..." : "INITIATE CUSTOM DESIGN"}
                   <span className="group-hover:translate-x-1 transition-transform">→</span>

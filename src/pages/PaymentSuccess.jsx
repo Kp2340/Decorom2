@@ -89,7 +89,7 @@ const PaymentSuccess = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-600 via-blue-600 to-indigo-700 font-sans">
+      <div className="min-h-screen flex items-center justify-center bg-decorom-obsidian font-sans">
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-white"></div>
           <p className="mt-4 text-white text-xl font-semibold outline-none ring-0 border-none">
@@ -170,7 +170,7 @@ const PaymentSuccess = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-600 via-blue-600 to-indigo-700 py-12 px-4 font-sans">
+    <div className="min-h-screen bg-decorom-alabaster py-12 px-4 font-sans">
       <div className="max-w-3xl mx-auto">
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-500 border-t-8 border-green-500">
           {/* Success Banner */}
@@ -251,8 +251,8 @@ const PaymentSuccess = () => {
 
             {/* Order Details Grid */}
             <div className="mb-10">
-              <h3 className="text-xl font-black text-[#2C3E50] mb-6 flex items-center gap-2">
-                <span className="w-1.5 h-6 bg-[#E59500] rounded-full"></span> Order Summary
+              <h3 className="text-xl font-black text-decorom-obsidian mb-6 flex items-center gap-2">
+                <span className="w-1.5 h-6 bg-decorom-gold rounded-full"></span> Order Summary
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
@@ -280,7 +280,7 @@ const PaymentSuccess = () => {
             <div className="flex flex-col sm:flex-row gap-4">
               <button
                 onClick={() => navigate(`/track/${orderData?.orderId}`)}
-                className="flex-2 bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-black py-4 px-8 rounded-2xl shadow-xl shadow-blue-100 active:scale-95 transition-all"
+                className="flex-2 bg-decorom-obsidian hover:bg-decorom-obsidian-hover text-white font-black py-4 px-8 rounded-2xl shadow-xl active:scale-95 transition-all cursor-pointer"
               >
                 Track Status Page
               </button>

@@ -271,11 +271,11 @@ const ProductDetails = () => {
         aria-label="Breadcrumb"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-1.5 text-xs sm:text-sm text-slate-500">
-          <Link to="/" className="hover:text-[#E59500] transition-colors">Home</Link>
+          <Link to="/" className="hover:text-decorom-bronze transition-colors">Home</Link>
           <span>/</span>
-          <Link to="/products" className="hover:text-[#E59500] transition-colors">Products</Link>
+          <Link to="/products" className="hover:text-decorom-bronze transition-colors">Products</Link>
           <span>/</span>
-          <span className="text-[#2C3E50] font-medium truncate max-w-[200px] sm:max-w-xs">{product.name}</span>
+          <span className="text-decorom-obsidian font-medium truncate max-w-[200px] sm:max-w-xs">{product.name}</span>
         </div>
       </nav>
 
@@ -315,7 +315,7 @@ const ProductDetails = () => {
           </div>
 
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#2C3E50] mb-2 leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-decorom-obsidian mb-2 leading-tight">
             {product.name}
           </h1>
 
@@ -327,8 +327,8 @@ const ProductDetails = () => {
             className="inline-flex items-center gap-2 mb-4 group"
             aria-label="See reviews on Google"
           >
-            <span className="font-bold text-[#2C3E50] text-sm">4.8</span>
-            <div className="flex gap-0.5 text-[#E59500]">
+            <span className="font-bold text-decorom-obsidian text-sm">4.8</span>
+            <div className="flex gap-0.5 text-decorom-star">
               {[1,2,3,4,5].map((s) => (
                 <svg key={s} className="w-4 h-4 fill-current" viewBox="0 0 20 20">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -344,17 +344,17 @@ const ProductDetails = () => {
             </svg>
           </a>
 
-          <p className="text-[#334155] text-sm sm:text-base mb-6 leading-relaxed">{product.description}</p>
+          <p className="text-decorom-stone text-sm sm:text-base mb-6 leading-relaxed">{product.description}</p>
 
           <div className="mb-6 space-y-2 text-sm sm:text-base">
-            <p className="text-[#2C3E50]">
+            <p className="text-decorom-obsidian">
               <span className="font-semibold text-slate-500">Material:</span>{" "}
               {product.material}
             </p>
-            <p className="text-[#2C3E50]">
+            <p className="text-decorom-obsidian">
               <span className="font-semibold text-slate-500">Shape:</span> {product.shape}
             </p>
-            <p className="text-[#2C3E50]">
+            <p className="text-decorom-obsidian">
               <span className="font-semibold text-slate-500">
                 {fixedPriceProduct ? "Size:" : "Default Size:"}
               </span>{" "}
@@ -364,7 +364,7 @@ const ProductDetails = () => {
               <span className="text-slate-500 text-xs font-medium">
                 {fixedPriceProduct ? "Price" : "Estimated Price"}
               </span>
-              <p className="text-3xl font-bold text-[#2C3E50]">
+              <p className="text-3xl font-bold text-decorom-obsidian">
                 ₹{getDisplayPrice(
                   product,
                   config && config.isValid ? config.price : 0,
@@ -401,7 +401,7 @@ const ProductDetails = () => {
                       setShareCopied(true);
                       setTimeout(() => setShareCopied(false), 2000);
                     }}
-                    className="text-sm font-semibold text-[#E59500] hover:text-[#CC8400] inline-flex items-center gap-1.5 cursor-pointer"
+                    className="text-sm font-semibold text-decorom-bronze hover:text-decorom-led-text inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     {shareCopied ? "Link copied!" : "🔗 Copy link to this design"}
                   </button>
@@ -429,13 +429,13 @@ const ProductDetails = () => {
             )}
             <button
               onClick={handleBuyNow}
-              className="w-full bg-white hover:bg-[#E59500] text-[#E59500] hover:text-white border border-[#E59500] font-bold py-4 px-6 rounded-xl shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 text-base cursor-pointer"
+              className="w-full bg-white hover:bg-decorom-gold text-decorom-bronze hover:text-decorom-obsidian border border-decorom-gold font-bold py-4 px-6 rounded-xl shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 text-base cursor-pointer"
             >
               Order Now
             </button>
             <button
               onClick={handleWhatsAppCustomize}
-              className="group w-full bg-[#0F172A] hover:bg-white text-white hover:text-[#0F172A] border border-[#0F172A] font-bold py-4 px-6 rounded-xl shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer"
+              className="group w-full bg-decorom-obsidian hover:bg-white text-white hover:text-decorom-obsidian border border-decorom-obsidian font-bold py-4 px-6 rounded-xl shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer"
             >
               <WhatsAppIcon />
               <span>Customize on WhatsApp</span>
@@ -447,7 +447,7 @@ const ProductDetails = () => {
       {/* You may also like — same material, excludes this product */}
       {relatedProducts.length > 0 && (
         <div className="mt-14 md:mt-20 border-t border-slate-200/80 pt-10">
-          <h2 className="text-xl md:text-2xl font-bold text-[#2C3E50] mb-6">You May Also Like</h2>
+          <h2 className="text-xl md:text-2xl font-bold text-decorom-obsidian mb-6">You May Also Like</h2>
           <div className="grid auto-cols-[44vw] grid-flow-col gap-3 overflow-x-auto pb-2 scrollbar-hide sm:grid-flow-row sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible">
             {relatedProducts.slice(0, 4).map((related) => (
               <ProductCard
@@ -471,18 +471,18 @@ const ProductDetails = () => {
         <div className="flex items-center gap-3">
         <div className="flex flex-col leading-tight">
           <span className="text-[10px] text-slate-400 uppercase font-semibold">Total</span>
-          <span className="text-lg font-bold text-[#2C3E50]">₹{displayPrice.toLocaleString("en-IN")}</span>
+          <span className="text-lg font-bold text-decorom-obsidian">₹{displayPrice.toLocaleString("en-IN")}</span>
         </div>
         <button
           onClick={handleBuyNow}
-          className="flex-1 bg-white hover:bg-[#E59500] text-[#E59500] hover:text-white border border-[#E59500] font-bold py-3 rounded-xl active:scale-95 transition-all text-sm cursor-pointer shadow-xs"
+          className="flex-1 bg-white hover:bg-decorom-gold text-decorom-bronze hover:text-decorom-obsidian border border-decorom-gold font-bold py-3 rounded-xl active:scale-95 transition-all text-sm cursor-pointer shadow-xs"
         >
           Order Now
         </button>
         <button
           onClick={handleWhatsAppCustomize}
           aria-label="Customize on WhatsApp"
-          className="p-3 bg-[#0F172A] hover:bg-white text-white hover:text-[#0F172A] border border-[#0F172A] rounded-xl active:scale-95 transition-all duration-300 transform hover:scale-105 shadow-sm cursor-pointer group"
+          className="p-3 bg-decorom-obsidian hover:bg-white text-white hover:text-decorom-obsidian border border-decorom-obsidian rounded-xl active:scale-95 transition-all duration-300 transform hover:scale-105 shadow-sm cursor-pointer group"
         >
           <WhatsAppIcon />
         </button>

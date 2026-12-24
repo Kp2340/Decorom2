@@ -126,9 +126,9 @@ const AhmedabadNameplates = () => {
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
-      <section className="bg-[#1F2937] text-white py-14 px-4 sm:px-6 lg:px-8">
+      <section className="bg-decorom-obsidian text-white py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
-          <p className="text-[#F5B041] font-semibold uppercase tracking-widest text-xs mb-3">
+          <p className="text-decorom-gold font-semibold uppercase tracking-widest text-xs mb-3">
             Ahmedabad Nameplate Studio
           </p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">
@@ -144,7 +144,7 @@ const AhmedabadNameplates = () => {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl bg-[#25D366] px-6 py-3 text-sm font-bold text-slate-950 hover:opacity-95 transition"
+              className="inline-flex items-center justify-center rounded-xl bg-decorom-whatsapp px-6 py-3 text-sm font-bold text-white hover:opacity-95 transition"
             >
               WhatsApp for Design &amp; Price
             </a>
@@ -180,7 +180,7 @@ const AhmedabadNameplates = () => {
                     <td className="px-4 py-3 font-semibold">
                       <Link
                         to={`/category/${mat.slug}`}
-                        className="text-slate-900 underline decoration-[#E59500] underline-offset-4 hover:text-[#B45309]"
+                        className="text-decorom-obsidian underline decoration-decorom-gold underline-offset-4 hover:text-decorom-bronze"
                       >
                         {mat.name}
                       </Link>
@@ -204,7 +204,7 @@ const AhmedabadNameplates = () => {
                 <Link
                   key={cat.id}
                   to={`/category/${slug}`}
-                  className="group flex items-center gap-3 rounded-2xl border border-slate-200 p-3 hover:border-[#E59500] transition"
+                  className="group flex items-center gap-3 rounded-2xl border border-decorom-border p-3 hover:border-decorom-bronze transition"
                 >
                   {cat.images?.[0] && (
                     <img
@@ -214,7 +214,7 @@ const AhmedabadNameplates = () => {
                       loading="lazy"
                     />
                   )}
-                  <span className="font-semibold text-sm group-hover:text-[#B45309]">
+                  <span className="font-semibold text-sm group-hover:text-decorom-bronze">
                     {cat.name} Nameplates
                   </span>
                 </Link>
@@ -232,7 +232,7 @@ const AhmedabadNameplates = () => {
               href={GOOGLE_MAPS_REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block text-sm font-semibold text-[#B45309] underline"
+              className="inline-block text-sm font-semibold text-decorom-bronze underline"
             >
               Open in Google Maps &amp; Reviews &rarr;
             </a>

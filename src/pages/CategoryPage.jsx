@@ -231,8 +231,8 @@ const CategoryPage = () => {
                 to={`/category/${slugify(cat.name)}`}
                 className={`px-6 py-2 rounded-full font-semibold transition-all ${
                   materialName === slugify(cat.name)
-                    ? "bg-[#E59500] text-white shadow-md shadow-amber-600/20"
-                    : "bg-white text-gray-600 hover:bg-[#0F172A] hover:text-white"
+                    ? "bg-decorom-gold text-decorom-obsidian shadow-md shadow-decorom-gold/20"
+                    : "bg-white text-decorom-stone hover:bg-decorom-obsidian hover:text-white"
                 }`}
               >
                 {cat.name}
@@ -244,7 +244,7 @@ const CategoryPage = () => {
 
       <div className="container mx-auto px-4 py-12">
         <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-[#2C3E50] mb-2">
+          <h1 className="text-3xl md:text-4xl font-bold text-decorom-obsidian mb-2">
             {currentCategory.name} Nameplates
           </h1>
           <p className="text-gray-500">
@@ -268,7 +268,7 @@ const CategoryPage = () => {
                 value={minPrice}
                 onChange={(e) => handleMinPriceChange(e.target.value)}
                 placeholder="0"
-                className="w-24 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#E59500]"
+                className="w-24 px-3 py-2 border border-decorom-input-border/60 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-decorom-gold"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -279,7 +279,7 @@ const CategoryPage = () => {
                 value={maxPrice}
                 onChange={(e) => handleMaxPriceChange(e.target.value)}
                 placeholder="Any"
-                className="w-24 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#E59500]"
+                className="w-24 px-3 py-2 border border-decorom-input-border/60 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-decorom-gold"
               />
             </div>
             <label className="flex items-center gap-2 cursor-pointer select-none">
@@ -287,7 +287,7 @@ const CategoryPage = () => {
                 type="checkbox"
                 checked={ledOnly}
                 onChange={(e) => handleLedOnlyChange(e.target.checked)}
-                className="w-4 h-4 rounded text-[#E59500] focus:ring-[#E59500]"
+                className="w-4 h-4 rounded text-decorom-bronze accent-decorom-bronze focus:ring-decorom-gold"
               />
               <span className="text-sm text-gray-700 font-medium">LED available only</span>
             </label>
@@ -316,8 +316,8 @@ const CategoryPage = () => {
             {hasMore && (
               <div ref={sentinelRef} className="w-full flex flex-col items-center justify-center my-8 min-h-[48px]">
                 {loadingMore && (
-                  <div className="flex items-center gap-2.5 text-sm text-[#E59500] font-semibold bg-amber-50/80 px-5 py-2.5 rounded-full border border-amber-200/60 shadow-xs">
-                    <div className="animate-spin rounded-full h-4 w-4 border-2 border-[#E59500] border-t-transparent" />
+                  <div className="flex items-center gap-2.5 text-sm text-decorom-bronze font-semibold bg-decorom-linen px-5 py-2.5 rounded-full border border-decorom-border shadow-xs">
+                    <div className="animate-spin rounded-full h-4 w-4 border-2 border-decorom-bronze border-t-transparent" />
                     <span>Loading more designs...</span>
                   </div>
                 )}
@@ -329,13 +329,13 @@ const CategoryPage = () => {
         {/* On-Page FAQ Section for AEO (Answer Engine Optimization) */}
         {seoConfig.faqs && seoConfig.faqs.length > 0 && (
           <div className="mt-16 pt-10 border-t border-gray-200">
-            <h2 className="text-2xl font-bold text-[#2C3E50] mb-6">
+            <h2 className="text-2xl font-bold text-decorom-obsidian mb-6">
               Frequently Asked Questions — {currentCategory.name} Nameplates
             </h2>
             <div className="space-y-4 max-w-4xl">
               {seoConfig.faqs.map((faq, index) => (
-                <div key={index} className="bg-[#FFFDD0]/40 p-5 rounded-2xl border border-amber-100">
-                  <h3 className="font-semibold text-[#2C3E50] text-lg mb-2">{faq.q}</h3>
+                <div key={index} className="bg-decorom-alabaster p-5 rounded-2xl border border-decorom-border">
+                  <h3 className="font-semibold text-decorom-obsidian text-lg mb-2">{faq.q}</h3>
                   <p className="text-gray-700 text-sm leading-relaxed">{faq.a}</p>
                 </div>
               ))}

@@ -61,7 +61,7 @@ const ProductCard = memo(({ product, onClick }) => {
 
   return (
     <div
-      className="bg-white rounded-xl shadow-xs border border-slate-200 product-card-lift overflow-hidden flex flex-col cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#E59500] h-full"
+      className="bg-white rounded-xl shadow-xs border border-decorom-border product-card-lift overflow-hidden flex flex-col cursor-pointer group focus:outline-none focus:ring-2 focus:ring-decorom-gold h-full"
       onClick={() => onClick(product)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -100,13 +100,13 @@ const ProductCard = memo(({ product, onClick }) => {
         {(isBestSeller || isLed) && (
           <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1">
             {isBestSeller && (
-              <span className="px-2 py-0.5 rounded-md bg-[#E59500] text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">
+              <span className="px-2 py-0.5 rounded-md bg-decorom-gold text-decorom-obsidian text-[10px] font-bold uppercase tracking-wider shadow-xs">
                 Best Seller
               </span>
             )}
             {isLed && (
-              <span className="px-2 py-0.5 rounded-md bg-cyan-950/90 text-cyan-200 border border-cyan-400/30 text-[10px] font-bold uppercase tracking-wider shadow-xs flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+              <span className="px-2 py-0.5 rounded-md bg-decorom-led-bg text-decorom-led-text border border-decorom-border text-[10px] font-bold uppercase tracking-wider shadow-xs flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-decorom-led-text animate-pulse" />
                 LED Backlit
               </span>
             )}
@@ -120,10 +120,10 @@ const ProductCard = memo(({ product, onClick }) => {
           }}
           aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={wishlisted}
-          className="absolute top-2.5 right-2.5 z-10 p-2 rounded-full bg-white/95 backdrop-blur-xs shadow-xs hover:bg-white text-slate-400 hover:text-[#E59500] transition-colors cursor-pointer"
+          className="absolute top-2.5 right-2.5 z-10 p-2 rounded-full bg-white/95 backdrop-blur-xs shadow-xs hover:bg-white text-slate-400 hover:text-decorom-bronze transition-colors cursor-pointer"
         >
           <Heart
-            className={`w-4 h-4 transition-colors ${wishlisted ? "fill-[#E59500] text-[#E59500]" : "currentColor"}`}
+            className={`w-4 h-4 transition-colors ${wishlisted ? "fill-decorom-gold text-decorom-bronze" : "currentColor"}`}
           />
         </button>
       </div>
@@ -132,13 +132,13 @@ const ProductCard = memo(({ product, onClick }) => {
       <div className="p-3.5 sm:p-4 flex flex-col flex-1 gap-1.5">
         {/* Dominant Price at Top */}
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-xl sm:text-2xl font-bold text-[#2C3E50] tracking-tight">
+          <span className="text-xl sm:text-2xl font-bold text-decorom-obsidian tracking-tight">
             ₹{displayPrice.toLocaleString("en-IN")}
           </span>
         </div>
 
         {/* Product Name */}
-        <h3 className="text-sm sm:text-base font-semibold text-[#2C3E50] leading-snug line-clamp-2 min-h-[2.5rem] group-hover:text-[#E59500] transition-colors">
+        <h3 className="text-sm sm:text-base font-semibold text-decorom-obsidian leading-snug line-clamp-2 min-h-[2.5rem] group-hover:text-decorom-bronze transition-colors">
           <Link
             to={`/products/${product.id}`}
             onClick={(e) => {
@@ -153,7 +153,7 @@ const ProductCard = memo(({ product, onClick }) => {
         </h3>
 
         {/* Specs/Customization Type */}
-        <div className="text-xs text-[#334155] space-y-0.5 flex-1">
+        <div className="text-xs text-decorom-stone space-y-0.5 flex-1">
           {product.material && <p className="truncate"><span className="text-slate-400">Material:</span> {product.material}</p>}
           {(product.defaultSize || product.size) && (
             <p className="truncate"><span className="text-slate-400">Size:</span> {product.defaultSize || product.size}"</p>
@@ -166,7 +166,7 @@ const ProductCard = memo(({ product, onClick }) => {
             e.stopPropagation();
             onClick(product);
           }}
-          className="mt-auto pt-2 w-full bg-white hover:bg-[#E59500] text-[#E59500] hover:text-white border border-[#E59500] font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-lg shadow-xs transition-all duration-200 text-center cursor-pointer"
+          className="mt-auto pt-2 w-full bg-white hover:bg-decorom-gold text-decorom-bronze hover:text-decorom-obsidian border border-decorom-gold font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-lg shadow-xs transition-all duration-200 text-center cursor-pointer"
         >
           Order Now
         </button>

@@ -104,11 +104,11 @@ const PromoCard = ({ code, appliedCode, applying, onApply, onRemove, expiredCode
             <button
               onClick={() => onApply(code)}
               disabled={isApplying}
-              className="bg-[#E59500] hover:bg-[#CC8400] text-white text-xs font-black px-3 py-2 rounded-xl transition-all active:scale-95 disabled:opacity-60 flex items-center gap-1.5 shadow-sm"
+              className="bg-decorom-gold hover:bg-decorom-gold-hover text-decorom-obsidian text-xs font-black px-3 py-2 rounded-xl transition-all active:scale-95 disabled:opacity-60 flex items-center gap-1.5 shadow-sm cursor-pointer"
             >
               {isApplying ? (
                 <span className="flex items-center gap-1">
-                  <span className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span className="w-3 h-3 border-2 border-decorom-obsidian border-t-transparent rounded-full animate-spin" />
                   Applying
                 </span>
               ) : (
@@ -192,7 +192,7 @@ const PromoSection = ({ basePrice, appliedCode, discountInfo, onApply, onRemove 
   return (
     <div className="space-y-3">
       <h3 className="text-sm font-black text-gray-700 uppercase tracking-widest flex items-center gap-2">
-        <span className="w-5 h-5 bg-[#FFFDD0] text-[#E59500] font-bold rounded-full flex items-center justify-center text-xs">%</span>
+        <span className="w-5 h-5 bg-decorom-linen text-decorom-bronze font-bold rounded-full flex items-center justify-center text-xs">%</span>
         Available Offers
       </h3>
 
@@ -236,13 +236,13 @@ const PromoSection = ({ basePrice, appliedCode, discountInfo, onApply, onRemove 
               onChange={(e) => { setManualCode(e.target.value.toUpperCase()); setManualError(""); }}
               onKeyDown={(e) => e.key === "Enter" && handleManualApply()}
               placeholder="Enter promo code"
-              className="flex-1 border-2 border-gray-100 rounded-xl px-3 py-2.5 text-sm font-mono font-bold uppercase focus:border-[#E59500] focus:ring-1 focus:ring-[#E59500] outline-none transition-all tracking-widest"
+              className="flex-1 border-2 border-decorom-border rounded-xl px-3 py-2.5 text-sm font-mono font-bold uppercase focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold outline-none transition-all tracking-widest"
               maxLength={20}
             />
             <button
               onClick={handleManualApply}
               disabled={!manualCode.trim() || applying === "manual"}
-              className="bg-[#2C3E50] hover:bg-[#1E2B37] text-white text-xs font-black px-4 py-2 rounded-xl transition-all active:scale-95 disabled:opacity-40"
+              className="bg-decorom-obsidian hover:bg-decorom-obsidian-hover text-white text-xs font-black px-4 py-2 rounded-xl transition-all active:scale-95 disabled:opacity-40 cursor-pointer"
             >
               {applying === "manual" ? "..." : "Apply"}
             </button>
