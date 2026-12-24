@@ -1,6 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { toImageUrls } from "../utils/imageUtils";
+import { isFixedPrice } from "../utils/productUtils";
 
 /**
  * FAQPage JSON-LD schema for AEO (Answer Engine Optimization)
@@ -89,7 +90,7 @@ export const ProductStructuredData = ({ product }) => {
               "@type": "OfferShippingDetails",
               "shippingRate": {
                 "@type": "MonetaryAmount",
-                "value": "0",
+                "value": isFixedPrice(product) || price >= 2000 ? "0" : "150",
                 "currency": "INR",
               },
               "shippingDestination": {
@@ -100,13 +101,13 @@ export const ProductStructuredData = ({ product }) => {
                 "@type": "ShippingDeliveryTime",
                 "handlingTime": {
                   "@type": "QuantitativeValue",
-                  "minValue": 1,
+                  "minValue": 2,
                   "maxValue": 3,
                   "unitCode": "DAY",
                 },
                 "transitTime": {
                   "@type": "QuantitativeValue",
-                  "minValue": 3,
+                  "minValue": 4,
                   "maxValue": 6,
                   "unitCode": "DAY",
                 },
@@ -116,7 +117,7 @@ export const ProductStructuredData = ({ product }) => {
               "@type": "MerchantReturnPolicy",
               "applicableCountry": "IN",
               "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-              "merchantReturnDays": 7,
+              "merchantReturnDays": 2,
               "returnMethod": "https://schema.org/ReturnByMail",
               "returnFees": "https://schema.org/FreeReturn",
             },

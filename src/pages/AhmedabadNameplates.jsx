@@ -56,7 +56,6 @@ const MATERIALS = [
 
 const AREAS_SERVED = [
   "Ghatlodiya",
-  "Ghatlodia",
   "Nirnay Nagar",
   "Shastri Nagar",
   "Karmachari Nagar",

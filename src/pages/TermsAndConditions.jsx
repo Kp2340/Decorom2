@@ -1,5 +1,6 @@
 import React from "react";
 import SEO from "../components/SEO";
+import { CONTACT_EMAIL } from "../constants/contact";
 
 const TermsAndConditions = () => {
   return (
@@ -59,8 +60,8 @@ const TermsAndConditions = () => {
             <h2 className="text-lg font-bold mb-3 text-gray-900">6. Contact Information</h2>
             <p>
               For questions regarding these Terms & Conditions, please email us at{" "}
-              <a href="mailto:decorom213@gmail.com" className="text-decorom-bronze font-medium hover:underline">
-                decorom213@gmail.com
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-decorom-bronze font-medium hover:underline">
+                {CONTACT_EMAIL}
               </a>.
             </p>
           </section>

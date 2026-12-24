@@ -1,12 +1,13 @@
 import React from "react";
 import SEO from "../components/SEO";
+import { CONTACT_EMAIL, CONTACT_WHATSAPP_URL } from "../constants/contact";
 
 const ShippingPolicy = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
       <SEO
         title="Shipping & Delivery Policy"
-        description="Learn about Decorom's 2-3 business day order processing, 5-7 day doorstep delivery timeline across Gujarat, secure multi-layer packaging, and pan-India shipping."
+        description="Free delivery on fixed-price designs & orders above ₹2,000 (₹150 flat below ₹2,000), 2-3 business day dispatch, pan-India shipping, and 48-hour transit-damage replacement."
         keywords="decorom shipping policy, nameplate delivery timeline ahmedabad, order processing decorom"
         url="https://www.decorom.in/shipping-policy"
       />
@@ -30,12 +31,11 @@ const ShippingPolicy = () => {
             2. Shipping Rates & Delivery Estimates
           </h2>
           <p>
-            Shipping charges for your order will be calculated and displayed at
-            checkout.
+            <strong>Free delivery on fixed-price designs &amp; orders above ₹2,000</strong>; ₹150 flat shipping applies on custom-sized orders below ₹2,000.
           </p>
           <p className="mt-2">
             <strong>
-              Delivery timeline: Standard 5-7 days across Gujarat.
+              Delivery timeline: Next-day delivery in Ahmedabad; standard 4–6 business days across Gujarat &amp; pan-India.
             </strong>
           </p>
         </section>
@@ -52,12 +52,27 @@ const ShippingPolicy = () => {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold mb-3 text-black">4. Damages</h2>
+          <h2 className="text-xl font-semibold mb-3 text-black">
+            4. 48-Hour Transit-Damage Replacement Guarantee
+          </h2>
           <p>
-            Decorom is not liable for any products damaged or lost during
-            shipping. If you received your order damaged, please contact the
-            shipment carrier to file a claim. Please save all packaging
-            materials and damaged goods before filing a claim.
+            Every Decorom nameplate is packed in shockproof multi-layer thermocol and corrugated protection. In the rare case of transit damage, send photo or video proof within <strong>48 hours of delivery</strong> via{" "}
+            <a
+              href={CONTACT_WHATSAPP_URL("Hello Decorom! My order arrived with transit damage.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-decorom-bronze font-medium hover:underline"
+            >
+              WhatsApp
+            </a>{" "}
+            or{" "}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="text-decorom-bronze font-medium hover:underline"
+            >
+              {CONTACT_EMAIL}
+            </a>{" "}
+            for a <strong>free replacement</strong>.
           </p>
         </section>
       </div>

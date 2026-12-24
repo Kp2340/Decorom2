@@ -1,20 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 // `motion` is used only as JSX tag names (<motion.div>, <motion.p>, ...) — no-unused-vars
 // can't see that without eslint-plugin-react.
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
 import { PROMO_CODES } from "../config/promos";
-import { getVisiblePromos, getCountdownTarget } from "../utils/promoUtils";
+import { getVisiblePromos } from "../utils/promoUtils";
 import { validatePromoCode } from "../api/promos.api";
-
-function formatCountdown(ms) {
-  if (ms <= 0) return "00:00:00";
-  const total = Math.floor(ms / 1000);
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = total % 60;
-  return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
-}
 
 const badgeClasses = {
   green: "bg-green-100 text-green-700 border-green-200",
@@ -22,24 +13,11 @@ const badgeClasses = {
   orange: "bg-orange-100 text-orange-700 border-orange-200",
 };
 
-const PromoCard = ({ code, appliedCode, applying, onApply, onRemove, expiredCodes }) => {
+const PromoCard = ({ code, appliedCode, applying, onApply, onRemove }) => {
   const promo = PROMO_CODES[code];
-  const [timeLeft, setTimeLeft] = useState(null);
   const isApplied = appliedCode === code;
   const isOtherApplied = appliedCode && appliedCode !== code;
   const isApplying = applying === code;
-  const isExpired = expiredCodes.includes(code);
-
-  useEffect(() => {
-    const target = getCountdownTarget(code);
-    if (!target) return;
-    const tick = () => setTimeLeft(Math.max(0, target.getTime() - Date.now()));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, [code]);
-
-  if (isExpired) return null;
 
   return (
     <motion.div
@@ -68,12 +46,6 @@ const PromoCard = ({ code, appliedCode, applying, onApply, onRemove, expiredCode
               </span>
             </div>
             <p className="text-xs text-gray-500 leading-snug">{promo.description}</p>
-            {timeLeft !== null && (
-              <div className="mt-1.5 flex items-center gap-1.5">
-                <span className="text-[10px] text-gray-400 font-medium">⏰ Expires in:</span>
-                <span className="text-[11px] font-black text-rose-500 font-mono">{formatCountdown(timeLeft)}</span>
-              </div>
-            )}
             {promo.minOrderAmount > 0 && !isApplied && (
               <p className="text-[10px] text-amber-600 font-semibold mt-1">
                 Min. order: ₹{promo.minOrderAmount.toLocaleString()}
@@ -127,26 +99,7 @@ const PromoSection = ({ basePrice, appliedCode, discountInfo, onApply, onRemove 
   const [manualError, setManualError] = useState("");
   const [applying, setApplying] = useState(null);
   const [cardErrors, setCardErrors] = useState({});
-  const [expiredCodes, setExpiredCodes] = useState([]);
   const visiblePromos = getVisiblePromos();
-
-  // Track expired timers so we hide the card when countdown hits 0
-  useEffect(() => {
-    const id = setInterval(() => {
-      const nowExpired = visiblePromos.filter((code) => {
-        const target = getCountdownTarget(code);
-        return target && new Date() >= target;
-      });
-      if (nowExpired.length > 0) {
-        setExpiredCodes((prev) => [...new Set([...prev, ...nowExpired])]);
-        // If currently applied code just expired, remove it
-        if (appliedCode && nowExpired.includes(appliedCode)) {
-          onRemove();
-        }
-      }
-    }, 5000);
-    return () => clearInterval(id);
-  }, [visiblePromos, appliedCode, onRemove]);
 
   const handleApply = async (code) => {
     setApplying(code);
@@ -207,7 +160,6 @@ const PromoSection = ({ basePrice, appliedCode, discountInfo, onApply, onRemove 
               applying={applying}
               onApply={handleApply}
               onRemove={onRemove}
-              expiredCodes={expiredCodes}
             />
             <AnimatePresence>
               {cardErrors[code] && (
