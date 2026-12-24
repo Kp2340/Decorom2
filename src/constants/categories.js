@@ -103,7 +103,7 @@ export const CATEGORY_SEO_DATA = {
       { q: "What textures and finishes are available in ACP nameplates?", a: "ACP nameplates come in natural wood grain textures (Teak, Walnut, Rosewood), brushed metallic gold/silver, matte black, marble gloss, and mirror finishes." },
       { q: "Will the ACP color fade in rain or harsh sunlight?", a: "No. Our ACP sheets feature high-performance PVDF/PE exterior coating that withstands extreme Indian weather conditions without fading, rusting, or peeling." },
       { q: "Can ACP nameplates be combined with 3D acrylic or metal lettering?", a: "Yes! A popular combination is a textured wooden ACP base panel layered with raised 3D acrylic or golden stainless steel letters for an architectural luxury finish." },
-      { q: "What is the expected lifespan and warranty of an ACP nameplate?", a: "ACP nameplates have an outdoor lifespan of 10–15+ years. Decorom provides a 1-year product warranty against manufacturing defects and fading." }
+      { q: "What is the expected lifespan of an ACP nameplate?", a: "ACP nameplates have an outdoor lifespan of 10–15+ years. Every Decorom order is also covered by our 48-hour free replacement guarantee if damaged during transit." }
     ]
   },
   "mild-steel": {
