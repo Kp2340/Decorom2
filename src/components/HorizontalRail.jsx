@@ -112,7 +112,7 @@ const HorizontalRail = () => {
                   />
                 </div>
                 <div className="p-3 flex flex-col justify-between flex-1">
-                  <p className="text-sm font-medium text-gray-900 line-clamp-1 group-hover:text-primary transition-colors">
+                  <p className="text-sm font-medium text-gray-900 line-clamp-1 group-hover:text-decorom-bronze transition-colors">
                     {item.name}
                   </p>
                   <p className="text-sm font-bold text-gray-900 mt-1">

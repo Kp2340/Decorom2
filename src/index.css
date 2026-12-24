@@ -26,52 +26,30 @@ html, body {
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
 :root {
+  color-scheme: light;
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  /* Primary Brand Color: Ember / Amber Gold */
-  --color-primary: #E59500;         /* Ember Gold: Primary brand color, main CTAs, active prices, stars */
-  --color-primary-hover: #CC8400;   /* Deep Ember: Primary button hover */
-  --color-surface: #FFFFFF;         /* Pure White: clean background for high product fidelity */
-
-  /* Secondary Color Palette */
-  --color-charcoal: #2C3E50;        /* Charcoal Gray: headings, body structure, luxury contrast */
-  --color-charcoal-dark: #1A252F;   /* Deep Charcoal: dark surface hover & footer */
-  --color-navy: #0F172A;            /* Navy Blue: secondary button hover, dark pills, modal frames */
-  --color-cyan: #0891B2;            /* Cyan / Teal: LED indicators, tech specs, live preview badges */
-  --color-cyan-glow: #06B6D4;       /* Electric Cyan: LED backlight glow & live pulse */
-  --color-cyan-tint: #ECFEFF;       /* Soft Cyan Tint: spec chips, verification tags */
-
-  /* Supporting Luxury Accents */
-  --color-cream: #FFFDD0;           /* Soft Cream: trust strips, countdown ribbons, footer bg */
-  --color-cream-light: #FFF8E1;     /* Cream Light: skeleton shimmer */
-  --color-text-secondary: #334155;  /* Slate Gray: descriptions, subtitles */
-  --color-border-subtle: #E2E8F0;   /* Subtle Border: clean product cards */
 }
 
 @theme {
-  --color-primary: #E59500;
-  --color-primary-hover: #CC8400;
-  --color-surface: #FFFFFF;
-  --color-charcoal: #2C3E50;
-  --color-charcoal-dark: #1A252F;
-  --color-navy: #0F172A;
-  --color-cyan: #0891B2;
-  --color-cyan-glow: #06B6D4;
-  --color-cyan-tint: #ECFEFF;
-  --color-cream: #FFFDD0;
-  --color-cream-light: #FFF8E1;
-  --color-text-secondary: #334155;
-  --color-border-subtle: #E2E8F0;
-}
-
-/* Nameplate Editor Styles */
-.nameplate-editor {
-  --gold-primary: #E59500;
-  --gold-light: #F5A623;
-  --gold-dark: #B27300;
-  --plate-black: #0F172A;
+  --color-decorom-canvas: #FFFFFF;
+  --color-decorom-alabaster: #FAF8F5;
+  --color-decorom-linen: #F3EFE8;
+  --color-decorom-obsidian: #1C1917;
+  --color-decorom-obsidian-hover: #292524;
+  --color-decorom-stone: #57534E;
+  --color-decorom-border: #E5E0D8;
+  --color-decorom-input-border: #78716C;
+  --color-decorom-gold: #FFC841;
+  --color-decorom-gold-hover: #E6B332;
+  --color-decorom-bronze: #8A5A00;
+  --color-decorom-star: #C47F00;
+  --color-decorom-led-bg: #FEF3C7;
+  --color-decorom-led-text: #78350F;
+  --color-decorom-whatsapp: #075E54;
+  --color-decorom-success: #15803D;
+  --color-decorom-error: #B91C1C;
 }
 
 @layer utilities {
@@ -160,9 +138,9 @@ html, body {
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    #FFFDD0 0%,
-    #FFF8E1 50%,
-    #FFFDD0 100%
+    var(--color-decorom-linen) 0%,
+    var(--color-decorom-alabaster) 50%,
+    var(--color-decorom-linen) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.8s ease-in-out infinite;
@@ -189,5 +167,5 @@ html, body {
 
 .product-card-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 28px -4px rgba(15, 23, 42, 0.12), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 14px 28px -4px rgba(28, 25, 23, 0.12), 0 10px 10px -5px rgba(28, 25, 23, 0.04);
 }
