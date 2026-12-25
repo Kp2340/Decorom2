@@ -52,7 +52,7 @@ export const CURATED_COLLECTIONS = {
     filter: (p) =>
       hasTextMatch(
         p,
-        /\b(ganesha?|ganpati|om|swastik|krishna|swaminarayan|vastu|morpankh|jain|navkar|kalash|trishul|shree)\b/i
+        /\b(ganesha?|ganpati|om|swastik|krishna|swaminarayan|shiv|shiva|mahadev|vastu|morpankh|jain|navkar|kalash|trishul|shree)\b/i
       ),
     vastuTips: [
       {
@@ -103,7 +103,10 @@ export const CURATED_COLLECTIONS = {
       "Explore modern round, circle, and oval custom door nameplates in resin, wood, acrylic, and mild steel. Made in Ahmedabad with free pan-India delivery.",
     seoKeywords:
       "round nameplate, circle door name plate, oval nameplate, circular house name plate",
-    filter: (p) => hasTextMatch(p, /\b(circle|round|oval|circular)\b/i),
+    filter: (p) => {
+      if (p?.name?.toLowerCase().includes("tiger security")) return false;
+      return hasTextMatch(p, /\b(circle|round|oval|circular)\b/i);
+    },
     highlights: [
       "Balanced circular proportions for apartment & villa doors",
       "Available in 12-inch, 15-inch, and 18-inch diameters",
@@ -159,7 +162,7 @@ export const CURATED_COLLECTIONS = {
       if (p?.name?.toLowerCase().includes("tiger security")) return false;
       return hasTextMatch(
         p,
-        /\b(office|corporate|desk|chamber|clinic|advocate|doctor|company|plaque|ss\s*304|stainless\s*steel)\b/i
+        /\b(office|corporate|desk|chamber|clinic|advocate|doctor|company|plaque)\b/i
       );
     },
     highlights: [
