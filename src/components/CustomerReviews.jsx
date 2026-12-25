@@ -81,7 +81,7 @@ const REVIEWS = [...ALL_REVIEWS].sort((a, b) => b.rating - a.rating || a.name.lo
 
 // These reflect the actual Google listing — update when your review count changes
 const GOOGLE_RATING = 4.9;
-const GOOGLE_REVIEW_COUNT = 41;
+const GOOGLE_REVIEW_COUNT = 46;
 
 const AVATAR_COLORS = [
   "bg-decorom-bronze", "bg-decorom-obsidian", "bg-decorom-success",
