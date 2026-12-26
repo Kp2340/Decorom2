@@ -31,7 +31,6 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
     featured: false,
     ledAvailable: false,
     religious: false,
-    rounded: false,
     gujaratiOrHindi: false,
     officeDesk: false,
     editorConfig: "",
@@ -172,7 +171,6 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         featured: Boolean(initialData.featured),
         ledAvailable: Boolean(initialData.ledAvailable ?? initialData.hasLight),
         religious: Boolean(initialData.religious),
-        rounded: Boolean(initialData.rounded),
         gujaratiOrHindi: Boolean(initialData.gujaratiOrHindi),
         officeDesk: Boolean(initialData.officeDesk),
         editorConfig: (() => {
@@ -321,7 +319,6 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
       featured: Boolean(formData.featured),
       ledAvailable: Boolean(formData.ledAvailable),
       religious: Boolean(formData.religious),
-      rounded: Boolean(formData.rounded),
       gujaratiOrHindi: Boolean(formData.gujaratiOrHindi),
       officeDesk: Boolean(formData.officeDesk),
       editorConfig: serializedEditorConfig, // backend expects single JSON string
@@ -495,7 +492,6 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
           {[
             { name: "ledAvailable", label: "LED Available" },
             { name: "religious", label: "Religious / Vastu" },
-            { name: "rounded", label: "Rounded" },
             { name: "gujaratiOrHindi", label: "Gujarati / Hindi" },
             { name: "officeDesk", label: "Office / Desk" },
           ].map((flag) => (
