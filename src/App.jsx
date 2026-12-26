@@ -83,6 +83,30 @@ const App = () => (
                   <Route path="/category/:materialName" element={<CategoryPage />} />
                   <Route path="/products/:productId" element={<ProductDetails />} />
                   <Route
+                    path="/product/add"
+                    element={
+                      <ProtectedRoute>
+                        <AdminDashboard mode="add" />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/products/add"
+                    element={
+                      <ProtectedRoute>
+                        <AdminDashboard mode="add" />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/product/:productId/edit"
+                    element={
+                      <ProtectedRoute>
+                        <AdminDashboard mode="edit" />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
                     path="/products/:productId/edit"
                     element={
                       <ProtectedRoute>

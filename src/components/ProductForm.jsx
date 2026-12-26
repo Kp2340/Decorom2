@@ -29,6 +29,11 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
     // would silently make every newly created product a fixed-price SKU.
     customizable: true,
     featured: false,
+    ledAvailable: false,
+    religious: false,
+    rounded: false,
+    gujaratiOrHindi: false,
+    officeDesk: false,
     editorConfig: "",
   });
   const [images, setImages] = useState([]); // File objects
@@ -165,6 +170,11 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         defaultSize: initialData.defaultSize || "",
         customizable: Boolean(initialData.customizable),
         featured: Boolean(initialData.featured),
+        ledAvailable: Boolean(initialData.ledAvailable ?? initialData.hasLight),
+        religious: Boolean(initialData.religious),
+        rounded: Boolean(initialData.rounded),
+        gujaratiOrHindi: Boolean(initialData.gujaratiOrHindi),
+        officeDesk: Boolean(initialData.officeDesk),
         editorConfig: (() => {
           const parsed = unwrapEditorConfig(initialData.editorConfig);
           return parsed ? JSON.stringify(parsed, null, 2) : "";
@@ -309,6 +319,11 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
       ...(formData.defaultSize ? { defaultSize: formData.defaultSize } : {}),
       customizable: Boolean(formData.customizable),
       featured: Boolean(formData.featured),
+      ledAvailable: Boolean(formData.ledAvailable),
+      religious: Boolean(formData.religious),
+      rounded: Boolean(formData.rounded),
+      gujaratiOrHindi: Boolean(formData.gujaratiOrHindi),
+      officeDesk: Boolean(formData.officeDesk),
       editorConfig: serializedEditorConfig, // backend expects single JSON string
       imageOrder: existingImages
         .map((img) => img.id)
@@ -469,6 +484,37 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
               ⭐ Best Seller (Featured)
             </label>
           </div>
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-decorom-border bg-decorom-alabaster p-4">
+        <p className="text-sm font-semibold text-decorom-obsidian mb-3">
+          Collection Flags
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          {[
+            { name: "ledAvailable", label: "LED Available" },
+            { name: "religious", label: "Religious / Vastu" },
+            { name: "rounded", label: "Rounded" },
+            { name: "gujaratiOrHindi", label: "Gujarati / Hindi" },
+            { name: "officeDesk", label: "Office / Desk" },
+          ].map((flag) => (
+            <label
+              key={flag.name}
+              htmlFor={flag.name}
+              className="flex items-center gap-2.5 text-sm font-medium text-decorom-obsidian cursor-pointer select-none"
+            >
+              <input
+                id={flag.name}
+                type="checkbox"
+                name={flag.name}
+                checked={formData[flag.name]}
+                onChange={handleChange}
+                className="h-4 w-4 rounded border-decorom-input-border accent-decorom-gold focus:ring-decorom-gold"
+              />
+              <span>{flag.label}</span>
+            </label>
+          ))}
         </div>
       </div>
 

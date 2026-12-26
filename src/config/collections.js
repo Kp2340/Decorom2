@@ -20,7 +20,7 @@ export const CURATED_COLLECTIONS = {
     seoKeywords:
       "led nameplate, backlit name plate, illuminated door nameplate ahmedabad, warm white led nameplate",
     filter: (p) =>
-      Boolean(p?.hasLight) ||
+      Boolean(p?.ledAvailable || p?.hasLight) ||
       hasTextMatch(p, /\b(led|illuminated|backlit|backlight|warm\s*white)\b/i),
     highlights: [
       "Waterproof 12V LED strips with included power adapter",
@@ -50,6 +50,7 @@ export const CURATED_COLLECTIONS = {
     seoKeywords:
       "vastu nameplate, ganesha nameplate, om swastik door name plate, religious nameplate ahmedabad",
     filter: (p) =>
+      Boolean(p?.religious) ||
       hasTextMatch(
         p,
         /\b(ganesha?|ganpati|om|swastik|krishna|swaminarayan|shiv|shiva|mahadev|vastu|morpankh|jain|navkar|kalash|trishul|shree)\b/i
@@ -105,7 +106,7 @@ export const CURATED_COLLECTIONS = {
       "round nameplate, circle door name plate, oval nameplate, circular house name plate",
     filter: (p) => {
       if (p?.name?.toLowerCase().includes("tiger security")) return false;
-      return hasTextMatch(p, /\b(circle|round|oval|circular)\b/i);
+      return Boolean(p?.rounded) || hasTextMatch(p, /\b(circle|round|oval|circular)\b/i);
     },
     highlights: [
       "Balanced circular proportions for apartment & villa doors",
@@ -131,6 +132,7 @@ export const CURATED_COLLECTIONS = {
     seoKeywords:
       "gujarati nameplate, gujarati font name plate ahmedabad, hindi nameplate, jain navkar nameplate",
     filter: (p) =>
+      Boolean(p?.gujaratiOrHindi) ||
       hasTextMatch(
         p,
         /\b(gujarati|hindi|devanagari|jain|navkar|sanskrit|marathi|regional)\b/i
@@ -160,9 +162,12 @@ export const CURATED_COLLECTIONS = {
       "office nameplate, desk name plate, doctor clinic nameplate, advocate chamber nameplate, ss 304 office signage",
     filter: (p) => {
       if (p?.name?.toLowerCase().includes("tiger security")) return false;
-      return hasTextMatch(
-        p,
-        /\b(office|corporate|desk|chamber|clinic|advocate|doctor|company|plaque)\b/i
+      return (
+        Boolean(p?.officeDesk) ||
+        hasTextMatch(
+          p,
+          /\b(office|corporate|desk|chamber|clinic|advocate|doctor|company|plaque)\b/i
+        )
       );
     },
     highlights: [
