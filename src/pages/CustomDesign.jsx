@@ -2,6 +2,13 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { submitCustomInquiry } from "../api/orders.api";
 import SEO from "../components/SEO";
+import { BEST_SELLER_FALLBACKS } from "../config/bestSellers";
+
+const BG_CAROUSEL_IMAGES = BEST_SELLER_FALLBACKS.slice(0, 6).map((item) => ({
+  id: item.id,
+  src: item.thumbnailUrl.replace("/w_380,", "/w_1200,"),
+  alt: item.name,
+}));
 
 const CustomDesign = () => {
   const navigate = useNavigate();
@@ -16,6 +23,14 @@ const CustomDesign = () => {
   const [previewUrl, setPreviewUrl] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
+  const [activeBgIndex, setActiveBgIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveBgIndex((prev) => (prev + 1) % BG_CAROUSEL_IMAGES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -65,17 +80,31 @@ const CustomDesign = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white font-sans overflow-hidden">
+    <div className="relative min-h-screen bg-decorom-alabaster font-sans overflow-hidden">
       <SEO
         title="Custom Nameplate Design Inquiry"
         description="Request a bespoke designer nameplate tailored to your home entrance. Choose custom dimensions, acrylic, wood, steel, or resin with regional font personalization in Ahmedabad."
         keywords="custom nameplate design ahmedabad, personalized house name plate maker, bespoke entrance nameplate"
         url="https://www.decorom.in/custom-design"
       />
-      {/* Decorative Background */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-decorom-alabaster skew-x-12 translate-x-1/2 -z-10" />
+      {/* Subtle Auto-Fading Nameplate Carousel Background */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        {BG_CAROUSEL_IMAGES.map((img, idx) => (
+          <img
+            key={img.id}
+            src={img.src}
+            alt=""
+            loading={idx === 0 ? "eager" : "lazy"}
+            decoding="async"
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out scale-105 ${
+              idx === activeBgIndex ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-br from-decorom-alabaster/95 via-decorom-alabaster/90 to-decorom-linen/85 backdrop-blur-[2px]" />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 relative">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div className="flex flex-col lg:flex-row gap-16 items-center">
           {/* Content Side */}
           <div className="lg:w-1/2 space-y-8">
@@ -85,32 +114,32 @@ const CustomDesign = () => {
             <h1 className="text-5xl lg:text-7xl font-black text-decorom-obsidian leading-tight">
               Dream it.<br/>We'll <span className="text-decorom-bronze">Build it.</span>
             </h1>
-            <p className="text-xl text-gray-500 leading-relaxed max-w-lg">
+            <p className="text-xl text-decorom-stone leading-relaxed max-w-lg">
               Can't find a design that fits your home? Share your vision with our master artisans. 
               From material selection to custom typography, we'll create a masterpiece just for you.
             </p>
             
-            <div className="flex flex-wrap gap-8 py-8 border-t border-gray-100">
+            <div className="flex flex-wrap gap-8 py-8 border-t border-decorom-border">
                 <div>
                     <h4 className="font-black text-decorom-obsidian text-2xl">48h</h4>
-                    <p className="text-sm text-gray-400">Design Draft</p>
+                    <p className="text-sm text-decorom-stone">Design Draft</p>
                 </div>
-                <div className="w-px h-12 bg-gray-100"/>
+                <div className="w-px h-12 bg-decorom-border"/>
                 <div>
                     <h4 className="font-black text-decorom-obsidian text-2xl">100%</h4>
-                    <p className="text-sm text-gray-400">Handcrafted</p>
+                    <p className="text-sm text-decorom-stone">Handcrafted</p>
                 </div>
-                <div className="w-px h-12 bg-gray-100"/>
+                <div className="w-px h-12 bg-decorom-border"/>
                 <div>
                     <h4 className="font-black text-decorom-obsidian text-2xl">Life</h4>
-                    <p className="text-sm text-gray-400">Time Support</p>
+                    <p className="text-sm text-decorom-stone">Time Support</p>
                 </div>
             </div>
           </div>
 
           {/* Form Side */}
           <div className="lg:w-1/2 w-full max-w-xl">
-            <div className="bg-white rounded-[40px] shadow-2xl shadow-gray-100 p-10 border border-gray-50 relative">
+            <div className="bg-white/95 backdrop-blur-sm rounded-[40px] shadow-2xl shadow-decorom-obsidian/10 p-10 border border-decorom-border relative">
               
               <h2 className="text-2xl font-black text-decorom-obsidian mb-8 flex items-center gap-3">
                 <span className="w-8 h-8 bg-decorom-gold text-decorom-obsidian rounded-lg flex items-center justify-center text-sm">✦</span>
