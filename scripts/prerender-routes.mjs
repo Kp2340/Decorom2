@@ -349,7 +349,7 @@ async function prerender() {
   let count = 0;
 
   // Prerender root / (dist/index.html) preserving baseline LocalBusiness JSON-LD & hero preload
-  const homeBodyHtml = `<main style="padding:2rem;max-width:960px;margin:0 auto"><h1>Unique Nameplates for Your Dream Home</h1><p>Shop handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin designer door nameplates in Ahmedabad, Gujarat with free delivery across India.</p><nav aria-label="Categories"><ul>${categoryLinksHtml}<li><a href="/name-plate-ahmedabad">Custom Name Plate in Ahmedabad</a></li><li><a href="/best-sellers">Best Sellers</a></li><li><a href="/products">All Products</a></li></ul></nav></main>`;
+  const homeBodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><h1>Unique Nameplates for Your Dream Home</h1><p>Shop handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin designer door nameplates in Ahmedabad, Gujarat with free delivery across India.</p><nav aria-label="Categories"><ul>${categoryLinksHtml}<li><a href="/name-plate-ahmedabad">Custom Name Plate in Ahmedabad</a></li><li><a href="/best-sellers">Best Sellers</a></li><li><a href="/products">All Products</a></li></ul></nav></main>`;
   writeRouteHtml(
     template,
     "/",
@@ -377,7 +377,7 @@ async function prerender() {
             .map((p) => `<li><a href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></li>`)
             .join("")}</ul>`
         : "";
-    const bodyHtml = `<main style="padding:2rem;max-width:960px;margin:0 auto"><h1>${escapeHtml(
+    const bodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><h1>${escapeHtml(
       page.heading
     )}</h1><p>${escapeHtml(page.summary)}</p><nav aria-label="Categories"><ul>${categoryLinksHtml}</ul></nav>${linksList}<p><a href="/">Back to Decorom Home</a></p></main>`;
 
@@ -423,7 +423,7 @@ async function prerender() {
       .map((p) => `<li><a href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></li>`)
       .join("");
 
-    const bodyHtml = `<main style="padding:2rem;max-width:960px;margin:0 auto"><h1>${escapeHtml(
+    const bodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><h1>${escapeHtml(
       cat.name
     )} Nameplates</h1><p>${escapeHtml(description)}</p><ul>${productLinks}</ul><nav aria-label="Categories"><ul>${categoryLinksHtml}</ul></nav></main>`;
 
@@ -526,7 +526,7 @@ async function prerender() {
       .map((r) => `<li><a href="/products/${escapeHtml(r.id)}">${escapeHtml(r.name)}</a></li>`)
       .join("");
 
-    const bodyHtml = `<main style="padding:2rem;max-width:960px;margin:0 auto"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products">Products</a>${
+    const bodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products">Products</a>${
       catSlug ? ` / <a href="/category/${escapeHtml(catSlug)}">${escapeHtml(catName)} Nameplates</a>` : ""
     }</nav><h1>${escapeHtml(prod.name)}</h1><img src="${escapeHtml(image)}" alt="${escapeHtml(
       prod.name
