@@ -14,7 +14,9 @@ Disallow: /api/
 Disallow: /*/checkout
 Disallow: /track/
 Disallow: /payment-success
+Disallow: /search
 Disallow: /search?*
+Disallow: /wishlist
 
 # Explicit Sitemap Location
 Sitemap: https://www.decorom.in/sitemap.xml

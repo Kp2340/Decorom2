@@ -9,7 +9,7 @@ import { useNavigate, useParams } from "react-router-dom";
 const AdminDashboard = ({ mode }) => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [view, setView] = useState("list"); // 'list', 'add', 'edit'
+  const [view, setView] = useState(mode === "add" ? "add" : "list"); // 'list', 'add', 'edit'
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [productToDelete, setProductToDelete] = useState(null);
@@ -56,7 +56,13 @@ const AdminDashboard = ({ mode }) => {
         }
       };
       loadProductAction();
+    } else if (mode === "add") {
+      setSelectedProduct(null);
+      setView("add");
+      setLoading(false);
     } else {
+      setSelectedProduct(null);
+      setView("list");
       fetchProducts();
     }
   }, [productId, mode, navigate]);
@@ -65,8 +71,12 @@ const AdminDashboard = ({ mode }) => {
     setActionLoading(true);
     try {
       await createProduct(formData);
-      setView("list");
-      await fetchProducts(); // Refresh list
+      if (mode === "add") {
+        navigate("/admin");
+      } else {
+        setView("list");
+        await fetchProducts(); // Refresh list
+      }
     } catch (err) {
       alert(`Failed to create product: ${err.message}`);
     } finally {
@@ -245,6 +255,8 @@ const AdminDashboard = ({ mode }) => {
                 onClick={() => {
                   if (productId) {
                     navigate(`/products/${productId}`);
+                  } else if (mode === "add") {
+                    navigate("/admin");
                   } else {
                     setView("list");
                   }
@@ -256,11 +268,14 @@ const AdminDashboard = ({ mode }) => {
             </div>
 
             <ProductForm
+              key={selectedProduct?.id ?? "new"}
               initialData={selectedProduct}
               onSubmit={view === "add" ? handleCreate : handleUpdate}
               onCancel={() => {
                 if (productId) {
                   navigate(`/products/${productId}`);
+                } else if (mode === "add") {
+                  navigate("/admin");
                 } else {
                   setView("list");
                 }

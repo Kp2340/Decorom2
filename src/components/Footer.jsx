@@ -27,18 +27,18 @@ const FacebookIcon = ({ className = "w-4 h-4 shrink-0 transition-colors" }) => (
 );
 
 const Footer = () => (
-  <footer className="bg-[#0F172A] text-slate-300 border-t border-slate-800 mt-10 transition-colors duration-200">
+  <footer className="bg-decorom-obsidian text-slate-300 border-t border-decorom-obsidian-hover mt-10 transition-colors duration-200">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-8">
 
       {/* Column 1 — Brand Column (spans 2 on mobile, 3 on md, 1 on lg) */}
       <div className="col-span-2 md:col-span-3 lg:col-span-1 space-y-3">
         <Link to="/" className="inline-block" aria-label="Decorom Home footer">
           <img
-            src="/logo/logo.png"
+            src="/logo/decorom-email.png"
             alt="Decorom"
-            width="60"
-            height="36"
-            className="h-9 w-auto brightness-0 invert drop-shadow-xs shrink-0"
+            width="80"
+            height="42"
+            className="h-10 w-auto rounded-md drop-shadow-xs shrink-0"
           />
         </Link>
         <p className="text-xs text-slate-400 leading-relaxed max-w-xs">
@@ -53,12 +53,17 @@ const Footer = () => (
       <div className="space-y-3">
         <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">Categories</h3>
         <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
-          <li><Link to="/category/acrylic" className="hover:text-[#E59500] transition-colors duration-200">Acrylic Plates</Link></li>
-          <li><Link to="/category/wooden" className="hover:text-[#E59500] transition-colors duration-200">Wooden Plates</Link></li>
-          <li><Link to="/category/acp" className="hover:text-[#E59500] transition-colors duration-200">ACP Plates</Link></li>
-          <li><Link to="/category/mild-steel" className="hover:text-[#E59500] transition-colors duration-200">Mild Steel</Link></li>
-          <li><Link to="/category/stainless-steel" className="hover:text-[#E59500] transition-colors duration-200">Stainless Steel</Link></li>
-          <li><Link to="/category/resin" className="hover:text-[#E59500] transition-colors duration-200">Resin Art</Link></li>
+          <li><Link to="/category/acrylic" className="hover:text-decorom-gold transition-colors duration-200">Acrylic Plates</Link></li>
+          <li><Link to="/category/wooden" className="hover:text-decorom-gold transition-colors duration-200">Wooden Plates</Link></li>
+          <li><Link to="/category/acp" className="hover:text-decorom-gold transition-colors duration-200">ACP Plates</Link></li>
+          <li><Link to="/category/mild-steel" className="hover:text-decorom-gold transition-colors duration-200">Mild Steel</Link></li>
+          <li><Link to="/category/stainless-steel" className="hover:text-decorom-gold transition-colors duration-200">Stainless Steel</Link></li>
+          <li><Link to="/category/resin" className="hover:text-decorom-gold transition-colors duration-200">Resin Art</Link></li>
+          <li><Link to="/category/led-nameplates" className="hover:text-decorom-gold transition-colors duration-200">LED Nameplates</Link></li>
+          <li><Link to="/category/vastu-religious-nameplates" className="hover:text-decorom-gold transition-colors duration-200">Vastu &amp; Religious</Link></li>
+          <li><Link to="/category/round-nameplates" className="hover:text-decorom-gold transition-colors duration-200">Round Nameplates</Link></li>
+          <li><Link to="/category/gujarati-nameplates" className="hover:text-decorom-gold transition-colors duration-200">Gujarati &amp; Hindi</Link></li>
+          <li><Link to="/category/office-desk-nameplates" className="hover:text-decorom-gold transition-colors duration-200">Office &amp; Desk</Link></li>
         </ul>
       </div>
 
@@ -66,12 +71,18 @@ const Footer = () => (
       <div className="space-y-3">
         <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">Quick Links</h3>
         <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
-          <li><Link to="/products" className="hover:text-[#E59500] transition-colors duration-200">All Products</Link></li>
-          <li><Link to="/best-sellers" className="hover:text-[#E59500] transition-colors duration-200">Best Sellers</Link></li>
-          <li><Link to="/custom-design" className="hover:text-[#E59500] transition-colors duration-200">Custom Design</Link></li>
-          <li><Link to="/customers" className="hover:text-[#E59500] transition-colors duration-200">Happy Customers</Link></li>
-          <li><Link to="/about" className="hover:text-[#E59500] transition-colors duration-200">About Us</Link></li>
-          <li><Link to="/contact" className="hover:text-[#E59500] transition-colors duration-200">Contact Us</Link></li>
+          <li><Link to="/products" className="hover:text-decorom-gold transition-colors duration-200">All Products</Link></li>
+          <li><Link to="/name-plate-ahmedabad" className="hover:text-decorom-gold transition-colors duration-200">Ahmedabad Nameplates</Link></li>
+          <li><Link to="/best-sellers" className="hover:text-decorom-gold transition-colors duration-200">Best Sellers</Link></li>
+          <li><Link to="/track-order" className="hover:text-decorom-gold transition-colors duration-200">Track Order</Link></li>
+          <li><Link to="/bulk-orders" className="hover:text-decorom-gold transition-colors duration-200">Bulk Orders</Link></li>
+          <li><Link to="/installation-guide" className="hover:text-decorom-gold transition-colors duration-200">Installation Guide</Link></li>
+          <li><Link to="/faq" className="hover:text-decorom-gold transition-colors duration-200">FAQ</Link></li>
+          <li><Link to="/wishlist" className="hover:text-decorom-gold transition-colors duration-200">Saved Wishlist</Link></li>
+          <li><Link to="/custom-design" className="hover:text-decorom-gold transition-colors duration-200">Custom Design</Link></li>
+          <li><Link to="/customers" className="hover:text-decorom-gold transition-colors duration-200">Happy Customers</Link></li>
+          <li><Link to="/about" className="hover:text-decorom-gold transition-colors duration-200">About Us</Link></li>
+          <li><Link to="/contact" className="hover:text-decorom-gold transition-colors duration-200">Contact Us</Link></li>
         </ul>
       </div>
 
@@ -79,10 +90,10 @@ const Footer = () => (
       <div className="space-y-3">
         <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">Policies</h3>
         <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
-          <li><Link to="/privacy-policy" className="hover:text-[#E59500] transition-colors duration-200">Privacy Policy</Link></li>
-          <li><Link to="/terms" className="hover:text-[#E59500] transition-colors duration-200">Terms &amp; Conditions</Link></li>
-          <li><Link to="/refund-policy" className="hover:text-[#E59500] transition-colors duration-200">Refund Policy</Link></li>
-          <li><Link to="/shipping-policy" className="hover:text-[#E59500] transition-colors duration-200">Shipping Policy</Link></li>
+          <li><Link to="/privacy-policy" className="hover:text-decorom-gold transition-colors duration-200">Privacy Policy</Link></li>
+          <li><Link to="/terms" className="hover:text-decorom-gold transition-colors duration-200">Terms &amp; Conditions</Link></li>
+          <li><Link to="/refund-policy" className="hover:text-decorom-gold transition-colors duration-200">Refund Policy</Link></li>
+          <li><Link to="/shipping-policy" className="hover:text-decorom-gold transition-colors duration-200">Shipping Policy</Link></li>
         </ul>
       </div>
 
@@ -92,25 +103,25 @@ const Footer = () => (
         <div className="space-y-2.5 text-xs sm:text-sm text-slate-300">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="group flex items-center gap-2 text-slate-400 hover:text-[#E59500] transition-colors duration-200"
+            className="group flex items-center gap-2 text-slate-400 hover:text-decorom-gold transition-colors duration-200"
           >
-            <Mail className="w-4 h-4 text-[#EA4335] group-hover:text-[#E59500] transition-colors shrink-0" />
+            <Mail className="w-4 h-4 text-[#EA4335] group-hover:text-decorom-gold transition-colors shrink-0" />
             <span className="truncate">{CONTACT_EMAIL}</span>
           </a>
           <a
             href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}
-            className="group flex items-center gap-2 text-slate-400 hover:text-[#E59500] transition-colors duration-200"
+            className="group flex items-center gap-2 text-slate-400 hover:text-decorom-gold transition-colors duration-200"
           >
-            <Phone className="w-4 h-4 text-[#10B981] group-hover:text-[#E59500] transition-colors shrink-0" />
+            <Phone className="w-4 h-4 text-[#10B981] group-hover:text-decorom-gold transition-colors shrink-0" />
             <span>{CONTACT_PHONE}</span>
           </a>
           <a
             href={GOOGLE_MAPS_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start gap-2 text-slate-400 hover:text-[#E59500] transition-colors duration-200"
+            className="group flex items-start gap-2 text-slate-400 hover:text-decorom-gold transition-colors duration-200"
           >
-            <MapPin className="w-4 h-4 text-[#EA4335] group-hover:text-[#E59500] transition-colors shrink-0 mt-0.5" />
+            <MapPin className="w-4 h-4 text-[#EA4335] group-hover:text-decorom-gold transition-colors shrink-0 mt-0.5" />
             <span>Ghatlodiya, Ahmedabad, Gujarat</span>
           </a>
         </div>
@@ -124,27 +135,27 @@ const Footer = () => (
             href={CONTACT_WHATSAPP_URL("Hi, I'm interested in a custom nameplate!")}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2 text-slate-400 hover:text-[#E59500] transition-colors duration-200"
+            className="group flex items-center gap-2 text-slate-400 hover:text-decorom-gold transition-colors duration-200"
           >
-            <WhatsappIcon className="w-4 h-4 text-[#25D366] group-hover:text-[#E59500] transition-colors shrink-0" />
+            <WhatsappIcon className="w-4 h-4 text-[#25D366] group-hover:text-decorom-gold transition-colors shrink-0" />
             <span>{CONTACT_PHONE}</span>
           </a>
           <a
             href="https://www.instagram.com/decorom.in/?utm_source=decorom_website&utm_medium=referral&utm_campaign=footer_social"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2 text-slate-400 hover:text-[#E59500] transition-colors duration-200"
+            className="group flex items-center gap-2 text-slate-400 hover:text-decorom-gold transition-colors duration-200"
           >
-            <InstagramIcon className="w-4 h-4 text-[#E4405F] group-hover:text-[#E59500] transition-colors shrink-0" />
+            <InstagramIcon className="w-4 h-4 text-[#E4405F] group-hover:text-decorom-gold transition-colors shrink-0" />
             <span>@decorom.in</span>
           </a>
           <a
             href="https://www.facebook.com/decoromindia/?utm_source=decorom_website&utm_medium=referral&utm_campaign=footer_social"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2 text-slate-400 hover:text-[#E59500] transition-colors duration-200"
+            className="group flex items-center gap-2 text-slate-400 hover:text-decorom-gold transition-colors duration-200"
           >
-            <FacebookIcon className="w-4 h-4 text-[#1877F2] group-hover:text-[#E59500] transition-colors shrink-0" />
+            <FacebookIcon className="w-4 h-4 text-[#1877F2] group-hover:text-decorom-gold transition-colors shrink-0" />
             <span>Decorom on Facebook</span>
           </a>
         </div>
@@ -153,13 +164,13 @@ const Footer = () => (
     </div>
 
     {/* Footer Bottom Bar — Left & Right aligned, with bottom padding for mobile floating buttons */}
-    <div className="bg-[#0B1120] border-t border-slate-800/80 py-3 text-slate-400 pb-16 sm:pb-3">
+    <div className="bg-decorom-obsidian border-t border-decorom-obsidian-hover py-3 text-slate-400 pb-16 sm:pb-3">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-row items-center justify-between gap-2 text-[10px] sm:text-xs">
         <p className="text-left whitespace-nowrap">&copy; {new Date().getFullYear()} Decorom. All Rights Reserved.</p>
         <p className="text-slate-400 text-right whitespace-nowrap">
           Made with <span className="text-red-500">♥</span> by{" "}
           <a
-            href="https://zendadigitalsolutions.com"
+            href="https://zendadigitalsolutions.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white font-medium transition-colors duration-200"

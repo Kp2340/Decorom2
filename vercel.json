@@ -10,9 +10,18 @@
       ],
       "destination": "https://www.decorom.in/$1",
       "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
     }
   ],
   "rewrites": [
+    {
+      "source": "/.well-known/:path*",
+      "destination": "/.well-known/:path*"
+    },
     {
       "source": "/ai-catalog.json",
       "destination": "/ai-catalog.json"

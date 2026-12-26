@@ -58,24 +58,24 @@ const Products = () => {
     <div className="min-h-screen bg-white pb-16">
       <SEO
         title="Custom Designer Nameplates in Ahmedabad | All Materials & Styles"
-        description="Explore 60+ designer door nameplates in Ahmedabad. Handcrafted acrylic, teak wood, SS 304, MS laser cut & resin nameplates starting at ₹799 with free delivery across India."
+        description="Explore 60+ designer door nameplates in Ahmedabad. Handcrafted acrylic, teak wood, SS 304, MS laser cut & resin nameplates starting at ₹999 with free delivery across India."
         keywords="designer nameplates ahmedabad, custom door nameplates, acrylic nameplates, wooden name plates, metal name plates online"
         url="https://www.decorom.in/products"
       />
 
       {/* Hero */}
-      <div className="bg-[#0F172A] text-white py-10 md:py-16">
+      <div className="bg-decorom-obsidian text-white py-10 md:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-2 md:mb-4">Our Masterpieces</h1>
           <p className="text-gray-300 max-w-2xl mx-auto text-sm md:text-lg">
-            Premium nameplates across 5 material categories - handcrafted in Ahmedabad.
+            Premium nameplates across 6 material categories - handcrafted in Ahmedabad.
           </p>
         </div>
       </div>
 
       {loading ? (
         <div className="flex justify-center items-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#E59500]" />
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-decorom-bronze" />
         </div>
       ) : (
         <div className="space-y-0">
@@ -84,14 +84,14 @@ const Products = () => {
               key={cat.id}
               id={`section-${slugify(cat.name)}`}
               className={`py-10 md:py-14 ${
-                idx % 2 === 0 ? "bg-cyan-50/60 border-b border-cyan-100/80" : "bg-white"
+                idx % 2 === 0 ? "bg-decorom-alabaster border-b border-decorom-border" : "bg-white"
               }`}
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section header */}
                 <div className="flex items-center justify-between mb-4 md:mb-8 border-b border-gray-200/60 pb-3 md:pb-4">
                   <div>
-                    <h2 className="text-xl md:text-3xl font-bold text-[#2C3E50] leading-tight">
+                    <h2 className="text-xl md:text-3xl font-bold text-decorom-obsidian leading-tight">
                       {cat.name} Collection
                     </h2>
                     <p className="text-gray-500 text-xs md:text-base hidden sm:block">
@@ -100,7 +100,7 @@ const Products = () => {
                   </div>
                   <Link
                     to={`/category/${slugify(cat.name)}`}
-                    className="text-[#E59500] font-bold text-sm md:text-base hover:text-[#CC8400] transition-colors whitespace-nowrap ml-4 inline-flex items-center cursor-pointer"
+                    className="text-decorom-bronze font-bold text-sm md:text-base hover:text-decorom-led-text transition-colors whitespace-nowrap ml-4 inline-flex items-center cursor-pointer"
                   >
                     View All -&gt;
                   </Link>

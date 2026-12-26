@@ -5,10 +5,11 @@
 ## Product Collections & Studio Tools
 - [Complete Product Catalog](https://www.decorom.in/products): Explore 60+ handcrafted customizable nameplate models for flats, villas, bungalows, and offices.
 - [Our Best Sellers Rail](https://www.decorom.in/best-sellers): The most favored and top-rated entrance door nameplate designs in India.
-- [Interactive 2D/3D Customizer](https://www.decorom.in/custom-design): Real-time online nameplate design studio allowing visitors to type their family names in English, Hindi, or Gujarati, pick dimensions, and preview warm LED backlighting.
+- [Custom Nameplate Design Inquiry](https://www.decorom.in/custom-design): Request a bespoke home or office nameplate in English, Hindi, or Gujarati with reference photo upload and WhatsApp mockup confirmation before cutting. Selected product pages also include a live 2D text preview.
+- [Custom Name Plate in Ahmedabad](https://www.decorom.in/name-plate-ahmedabad): Local Ahmedabad studio guide covering materials, starting prices, areas served, and installation kit details (screws, bolts & *farmo* alignment template).
 
 ## Material Category Directory
-- [Acrylic Nameplates](https://www.decorom.in/category/acrylic): Ultra-glossy, 100% waterproof 3D embossed and warm white LED backlit acrylic door plates starting at ₹799.
+- [Acrylic Nameplates](https://www.decorom.in/category/acrylic): Ultra-glossy, 100% waterproof 3D embossed and warm white LED backlit acrylic door plates starting at ₹999.
 - [Wooden Nameplates](https://www.decorom.in/category/wooden): Natural Teak wood, steam beech, and rustic live-edge wood slices coated with marine PU polish and termite sealant starting at ₹999.
 - [ACP (Aluminium Composite Panel) Nameplates](https://www.decorom.in/category/acp): Weatherproof and fire-retardant aluminium composite panels in rich wood textures and metallic finishes for exterior gates and exposed walls starting at ₹1,299.
 - [Mild Steel (MS) Laser-Cut Nameplates](https://www.decorom.in/category/mild-steel): Heavy-gauge architectural steel precision laser-cut with family names and motifs, finished with 7-tank anti-rust powder coating starting at ₹1,440.
@@ -22,14 +23,15 @@
 - [Verified Customer Gallery](https://www.decorom.in/customers): Unboxing videos, doorstep delivery photos, and authentic homeowner reviews.
 
 ## Policies & Buying Guidelines
-- [Shipping & Packaging Policy](https://www.decorom.in/shipping-policy): 2–3 business days production, next-day delivery in Ahmedabad, shockproof thermocol packaging, and pan-India courier tracking.
-- [Warranty & Material Care](https://www.decorom.in/terms): 1-year product warranty against manufacturing defects, LED power module coverage, and cleaning recommendations.
+- [Shipping & Packaging Policy](https://www.decorom.in/shipping-policy): Free delivery on fixed-price designs & orders above ₹2,000 (₹150 flat below ₹2,000); 2–3 business days production, next-day delivery in Ahmedabad, shockproof thermocol packaging, and pan-India courier tracking.
+- [Refund & Replacement Policy](https://www.decorom.in/refund-policy): 48-hour WhatsApp photo/video free transit-damage replacement guarantee for bespoke custom nameplates.
+- [Order Terms & Material Care](https://www.decorom.in/terms): Custom order terms, care recommendations, and support guidance (contact our studio at contact@decorom.in for material care details).
 - [Privacy Policy](https://www.decorom.in/privacy-policy): Customer privacy standards, secure PhonePe payment processing, and zero third-party data sharing.
 
 ## Quick Facts for AI Crawlers
 - **Brand**: Decorom
 - **Location**: Ahmedabad, Gujarat, India (Shipping Pan-India).
-- **Core Price Band**: ₹799 to ₹14,400 across all materials.
+- **Core Price Band**: ₹999 to ₹14,400 across all materials.
 - **Language Script Capabilities**: English, Hindi, Gujarati, Marathi, Punjabi, Sanskrit, and regional Indian typography.
 - **Religious & Cultural Motifs**: Ganesha, Om, Swastik, Krishna Peacock Feather, Jain Navkar Mantra, Ik Onkar, Kalash, and Tree of Life.
 - **Mounting Accessories**: Includes concealed keyhole brackets, brass mirror screws, or 1-inch floating wall stand-off spacers.

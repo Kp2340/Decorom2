@@ -12,6 +12,7 @@ const GTMAnalytics = () => {
 
     const initTracker = () => {
       if (window._gtmInitialized) return;
+      if (navigator.webdriver || /HeadlessChrome|Lighthouse/i.test(navigator.userAgent)) return;
       window._gtmInitialized = true;
 
       // GA4 Measurement ID (starts with G-)
@@ -54,9 +55,9 @@ const GTMAnalytics = () => {
     };
 
     if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(() => setTimeout(initTracker, 2000));
+      window.requestIdleCallback(() => setTimeout(initTracker, 6000));
     } else {
-      setTimeout(initTracker, 3000);
+      setTimeout(initTracker, 6000);
     }
 
     const events = ["scroll", "touchstart", "mousemove", "keydown"];

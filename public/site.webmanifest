@@ -5,16 +5,11 @@
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#db2777",
+  "theme_color": "#FFC841",
   "icons": [
     {
-      "src": "/logo/logo.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/logo/logo.png",
-      "sizes": "512x512",
+      "src": "/logo/favicon.png",
+      "sizes": "288x288",
       "type": "image/png"
     }
   ]

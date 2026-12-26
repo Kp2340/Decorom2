@@ -21,8 +21,8 @@ const NameInput = memo(({ value, onChange, zone, disabled = false }) => {
 
   return (
     <div className="mb-4">
-      <label className="block text-xs font-semibold text-[#2C3E50] mb-1">
-        {zone?.label || "Family Name"} <span className="text-red-500">*</span>
+      <label className="block text-xs font-semibold text-decorom-obsidian mb-1">
+        {zone?.label || "Family Name"} <span className="text-decorom-error">*</span>
       </label>
       <input
         type="text"
@@ -30,8 +30,8 @@ const NameInput = memo(({ value, onChange, zone, disabled = false }) => {
         onChange={handleChange}
         disabled={disabled}
         placeholder="Enter your family name"
-        className={`w-full px-3 py-2 border rounded-lg text-sm text-[#2C3E50] transition-all
-          ${!value?.trim() ? "border-red-300 focus:ring-red-500" : "border-slate-300 focus:ring-[#E59500] focus:border-[#E59500]"}
+        className={`w-full px-3 py-2 border rounded-lg text-sm text-decorom-obsidian transition-all
+          ${!value?.trim() ? "border-red-300 focus:ring-red-500" : "border-decorom-input-border/60 focus:ring-decorom-gold focus:border-decorom-obsidian"}
           focus:outline-none focus:ring-2
           disabled:bg-gray-100 disabled:cursor-not-allowed`}
         autoComplete="off"
