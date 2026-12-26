@@ -323,17 +323,17 @@ const ProductDetails = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-1.5 text-xs sm:text-sm text-slate-500">
           <Link to="/" className="hover:text-decorom-bronze transition-colors">Home</Link>
-          <span>/</span>
+          <span aria-hidden="true">&gt;</span>
           <Link to="/products" className="hover:text-decorom-bronze transition-colors">Products</Link>
           {productCategory && categorySlug && (
             <>
-              <span>/</span>
+              <span aria-hidden="true">&gt;</span>
               <Link to={`/category/${categorySlug}`} className="hover:text-decorom-bronze transition-colors truncate max-w-[140px]">
                 {productCategory.name} Nameplates
               </Link>
             </>
           )}
-          <span>/</span>
+          <span aria-hidden="true">&gt;</span>
           <span className="text-decorom-obsidian font-medium truncate max-w-[200px] sm:max-w-xs">{product.name}</span>
         </div>
       </nav>
