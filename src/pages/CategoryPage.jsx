@@ -212,13 +212,8 @@ const CategoryPage = () => {
       const price = getProductDisplayPrice(p);
       if (min !== null && price < min) return false;
       if (max !== null && price > max) return false;
-      if (ledOnly) {
-        const hasLed =
-          Boolean(p?.ledAvailable || p?.hasLight) ||
-          /\b(led|illuminated|backlit|backlight|warm\s*white)\b/i.test(
-            [p?.name, p?.description, p?.material].filter(Boolean).join(" ")
-          );
-        if (!hasLed) return false;
+      if (ledOnly && !p?.ledAvailable && !p?.hasLight) {
+        return false;
       }
       return true;
     });

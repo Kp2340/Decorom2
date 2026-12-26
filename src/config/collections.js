@@ -1,12 +1,5 @@
 import { isFixedPrice } from "../utils/productUtils";
 
-const hasTextMatch = (product, regex) => {
-  const haystack = [product?.name, product?.description, product?.material, product?.shape]
-    .filter(Boolean)
-    .join(" ");
-  return regex.test(haystack);
-};
-
 export const CURATED_COLLECTIONS = {
   "led-nameplates": {
     slug: "led-nameplates",
@@ -19,9 +12,7 @@ export const CURATED_COLLECTIONS = {
       "Shop custom LED backlit acrylic, wooden, and SS 304 door nameplates in Ahmedabad. Waterproof, energy-efficient lighting with free pan-India delivery.",
     seoKeywords:
       "led nameplate, backlit name plate, illuminated door nameplate ahmedabad, warm white led nameplate",
-    filter: (p) =>
-      Boolean(p?.ledAvailable || p?.hasLight) ||
-      hasTextMatch(p, /\b(led|illuminated|backlit|backlight|warm\s*white)\b/i),
+    filter: (p) => Boolean(p?.ledAvailable || p?.hasLight),
     highlights: [
       "Waterproof 12V LED strips with included power adapter",
       "Available in 3000K Warm White & 6500K Cool White glow",
@@ -49,12 +40,7 @@ export const CURATED_COLLECTIONS = {
       "Handcrafted Vastu-aligned house nameplates with Ganesha, Om, Swastik, Krishna, and Jain motifs in wood, acrylic, and metal. Free delivery across India.",
     seoKeywords:
       "vastu nameplate, ganesha nameplate, om swastik door name plate, religious nameplate ahmedabad",
-    filter: (p) =>
-      Boolean(p?.religious) ||
-      hasTextMatch(
-        p,
-        /\b(ganesha?|ganpati|om|swastik|krishna|swaminarayan|shiv|shiva|mahadev|vastu|morpankh|jain|navkar|kalash|trishul|shree)\b/i
-      ),
+    filter: (p) => Boolean(p?.religious),
     vastuTips: [
       {
         direction: "North Entrance",
@@ -104,10 +90,7 @@ export const CURATED_COLLECTIONS = {
       "Explore modern round, circle, and oval custom door nameplates in resin, wood, acrylic, and mild steel. Made in Ahmedabad with free pan-India delivery.",
     seoKeywords:
       "round nameplate, circle door name plate, oval nameplate, circular house name plate",
-    filter: (p) => {
-      if (p?.name?.toLowerCase().includes("tiger security")) return false;
-      return Boolean(p?.rounded) || hasTextMatch(p, /\b(circle|round|oval|circular)\b/i);
-    },
+    filter: (p) => Boolean(p?.rounded),
     highlights: [
       "Balanced circular proportions for apartment & villa doors",
       "Available in 12-inch, 15-inch, and 18-inch diameters",
@@ -131,12 +114,7 @@ export const CURATED_COLLECTIONS = {
       "Order custom Gujarati, Hindi, and Devanagari font house nameplates handcrafted in Ahmedabad. Free WhatsApp script proof before production.",
     seoKeywords:
       "gujarati nameplate, gujarati font name plate ahmedabad, hindi nameplate, jain navkar nameplate",
-    filter: (p) =>
-      Boolean(p?.gujaratiOrHindi) ||
-      hasTextMatch(
-        p,
-        /\b(gujarati|hindi|devanagari|jain|navkar|sanskrit|marathi|regional)\b/i
-      ),
+    filter: (p) => Boolean(p?.gujaratiOrHindi),
     highlights: [
       "Every Decorom nameplate can be customized in Gujarati or Hindi",
       "Includes farmo alignment template for crisp letter spacing",
@@ -160,16 +138,7 @@ export const CURATED_COLLECTIONS = {
       "Professional SS 304, PVD gold, and acrylic nameplates for offices, doctors, advocates, and corporate cabins. GST billing & bulk orders available.",
     seoKeywords:
       "office nameplate, desk name plate, doctor clinic nameplate, advocate chamber nameplate, ss 304 office signage",
-    filter: (p) => {
-      if (p?.name?.toLowerCase().includes("tiger security")) return false;
-      return (
-        Boolean(p?.officeDesk) ||
-        hasTextMatch(
-          p,
-          /\b(office|corporate|desk|chamber|clinic|advocate|doctor|company|plaque)\b/i
-        )
-      );
-    },
+    filter: (p) => Boolean(p?.officeDesk),
     highlights: [
       "Acid-etched SS 304 & PVD Titanium Gold corporate finishes",
       "Ideal for doctors, advocates, CAs, reception & cabin doors",
