@@ -61,6 +61,8 @@ const AdminDashboard = ({ mode }) => {
       setView("add");
       setLoading(false);
     } else {
+      setSelectedProduct(null);
+      setView("list");
       fetchProducts();
     }
   }, [productId, mode, navigate]);
@@ -266,6 +268,7 @@ const AdminDashboard = ({ mode }) => {
             </div>
 
             <ProductForm
+              key={selectedProduct?.id ?? "new"}
               initialData={selectedProduct}
               onSubmit={view === "add" ? handleCreate : handleUpdate}
               onCancel={() => {
