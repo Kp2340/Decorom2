@@ -13,8 +13,8 @@ export const getProducts = async (
   return response;
 };
 
-export const getProductById = async (id) => {
-  const response = await apiClient.get(`/api/products/${id}`);
+export const getProductById = async (idOrSlug) => {
+  const response = await apiClient.get(`/api/products/${encodeURIComponent(idOrSlug)}`);
   return response;
 };
 

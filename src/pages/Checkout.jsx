@@ -2,14 +2,14 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { AlertCircle } from "lucide-react";
 import { processCheckout } from "../api/checkout.api";
-import { getProductById } from "../api/products.api";
+import { getProductById, getAllProductsForSearch } from "../api/products.api";
 import { PLACEHOLDER_IMAGE, toImageUrls } from "../utils/imageUtils";
 import { initFirstVisit, getEligiblePromo, calculateDiscount } from "../utils/promoUtils";
 import PromoSection from "../components/PromoSection";
 import FreeDeliveryBanner from "../components/FreeDeliveryBanner";
 import useFreeDeliveryOffer from "../hooks/useFreeDeliveryOffer";
 import { isFixedPrice, parseDefaultSize } from "../utils/productUtils";
-import { extractProductId, getProductPath } from "../utils/productUrl";
+import { extractProductId, getProductPath, isUuid, slugifyProductName } from "../utils/productUrl";
 import { getDeliveryLines, FREE_DELIVERY_CODE } from "../utils/deliveryUtils";
 import { BEST_SELLER_IDS } from "../config/bestSellers";
 
@@ -60,7 +60,18 @@ const Checkout = () => {
     if (passedProduct) return; // Already have product from navigation state — skip fetch
     const loadProduct = async () => {
       try {
-        const data = await getProductById(productId);
+        let data;
+        try {
+          data = await getProductById(productId);
+        } catch (primaryErr) {
+          if (isUuid(productId)) throw primaryErr;
+          const allProducts = await getAllProductsForSearch();
+          const matched = allProducts.find(
+            (p) => p.slug === productId || slugifyProductName(p.name) === productId,
+          );
+          if (!matched?.id) throw primaryErr;
+          data = await getProductById(matched.id);
+        }
         setProduct(data);
       } catch {
         setApiError("Failed to load product details for checkout.");

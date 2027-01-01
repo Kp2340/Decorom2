@@ -176,7 +176,7 @@ async function prerender() {
   const productUrlModule = await import(
     pathToFileURL(path.join(rootDir, "src", "utils", "productUrl.js")).href
   );
-  const { getProductPath } = productUrlModule;
+  const { getProductPath, slugifyProductName } = productUrlModule;
   const bestSellerSet = new Set(BEST_SELLER_IDS || []);
 
   const liveProducts = await fetchLiveProducts();
@@ -185,7 +185,27 @@ async function prerender() {
   for (const prod of [...liveProducts, ...(BEST_SELLER_FALLBACKS || [])]) {
     if (prod?.id && !seenIds.has(prod.id)) {
       seenIds.add(prod.id);
-      products.push(prod);
+      products.push({ ...prod });
+    }
+  }
+
+  // Ensure unique slugs even if live API hasn't returned prod.slug yet
+  const usedSlugs = new Set();
+  for (const prod of products) {
+    if (prod.slug && String(prod.slug).trim()) {
+      usedSlugs.add(String(prod.slug).trim());
+    }
+  }
+  for (const prod of products) {
+    if (!prod.slug || !String(prod.slug).trim()) {
+      const base = slugifyProductName(prod.name) || "product";
+      let candidate = base;
+      let suffix = 2;
+      while (usedSlugs.has(candidate)) {
+        candidate = `${base}-${suffix++}`;
+      }
+      usedSlugs.add(candidate);
+      prod.slug = candidate;
     }
   }
 

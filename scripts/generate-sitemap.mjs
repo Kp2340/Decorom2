@@ -45,7 +45,7 @@ async function generateSitemap() {
   const productUrlModule = await import(
     pathToFileURL(path.join(rootDir, "src", "utils", "productUrl.js")).href
   );
-  const { getProductUrl } = productUrlModule;
+  const { getProductUrl, slugifyProductName } = productUrlModule;
 
   const urls = [
     { loc: `${BASE_URL}/`, lastmod: today, changefreq: "daily", priority: "1.0" },
@@ -106,7 +106,27 @@ async function generateSitemap() {
   for (const prod of [...liveProducts, ...(Array.isArray(BEST_SELLER_FALLBACKS) ? BEST_SELLER_FALLBACKS : [])]) {
     if (prod?.id && !seenIds.has(prod.id)) {
       seenIds.add(prod.id);
-      mergedProducts.push(prod);
+      mergedProducts.push({ ...prod });
+    }
+  }
+
+  // Ensure unique slugs even if live API hasn't returned prod.slug yet
+  const usedSlugs = new Set();
+  for (const prod of mergedProducts) {
+    if (prod.slug && String(prod.slug).trim()) {
+      usedSlugs.add(String(prod.slug).trim());
+    }
+  }
+  for (const prod of mergedProducts) {
+    if (!prod.slug || !String(prod.slug).trim()) {
+      const base = slugifyProductName(prod.name) || "product";
+      let candidate = base;
+      let suffix = 2;
+      while (usedSlugs.has(candidate)) {
+        candidate = `${base}-${suffix++}`;
+      }
+      usedSlugs.add(candidate);
+      prod.slug = candidate;
     }
   }
 

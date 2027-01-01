@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo, lazy, Suspense } from "react";
 import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
-import { getProductById, getProducts } from "../api/products.api";
+import { getProductById, getProducts, getAllProductsForSearch } from "../api/products.api";
 import ProductImageCarousel from "../components/ProductImageCarousel";
 import ProductPriceCalculator from "../components/ProductPriceCalculator";
 import ProductCard from "../components/ProductCard";
@@ -10,7 +10,7 @@ import { CONTACT_WHATSAPP_URL, GOOGLE_MAPS_REVIEWS_URL } from "../constants/cont
 import { CATEGORIES, slugify } from "../constants/categories";
 import { recordProductView } from "../utils/recentlyViewedUtils";
 import { isFixedPrice, getDisplayPrice } from "../utils/productUtils";
-import { extractProductId, getProductPath, getProductUrl } from "../utils/productUrl";
+import { extractProductId, getProductPath, getProductUrl, isUuid, slugifyProductName } from "../utils/productUrl";
 import { toImageUrls } from "../utils/imageUtils";
 import FreeDeliveryBanner from "../components/FreeDeliveryBanner";
 import TrustBadges from "../components/TrustBadges";
@@ -148,7 +148,18 @@ const ProductDetails = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const data = await getProductById(productId);
+        let data;
+        try {
+          data = await getProductById(productId);
+        } catch (primaryErr) {
+          if (isUuid(productId)) throw primaryErr;
+          const allProducts = await getAllProductsForSearch();
+          const matched = allProducts.find(
+            (p) => p.slug === productId || slugifyProductName(p.name) === productId,
+          );
+          if (!matched?.id) throw primaryErr;
+          data = await getProductById(matched.id);
+        }
         setProduct(data);
         recordProductView(data);
         const canonicalPath = getProductPath(data);
