@@ -65,7 +65,7 @@ const EXTENDED_FAQS = [
   },
   {
     q: "What if I want a design that isn't shown on the website?",
-    a: "Share your vision on our Custom Design page or via WhatsApp — our artisans can create a completely bespoke nameplate for you.",
+    a: "Share your photo or idea on our Custom Design page or via WhatsApp — our Ahmedabad studio team will prepare a custom layout proof for you before production.",
   },
   {
     q: "Can I speak to someone before placing an order?",

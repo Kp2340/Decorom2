@@ -42,7 +42,7 @@ const Footer = () => (
           />
         </Link>
         <p className="text-xs text-slate-400 leading-relaxed max-w-xs">
-          Handcrafted luxury designer nameplates made with precision in Ahmedabad, delivered pan-India.
+          Custom house and office nameplates made in Ghatlodiya, Ahmedabad, delivered across India.
         </p>
         <p className="text-xs text-slate-400">
           7-Day Guaranteed Delivery in Gujarat

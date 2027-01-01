@@ -30,8 +30,8 @@ const Hero = () => (
         </h1>
 
         <p className="text-sm sm:text-base md:text-lg text-gray-300 mb-6 sm:mb-8 max-w-xl mx-auto leading-relaxed">
-          Handcrafted with passion, designed with precision. Elevate your
-          entrance with our premium designer nameplates.
+          Made in our Ghatlodiya, Ahmedabad workshop — shipped ready to mount with
+          screws, bolts, and a <em>farmo</em> alignment template.
         </p>
 
         {/* Primary & Secondary Buttons */}

@@ -18,7 +18,7 @@ const AboutUs = () => {
           <div className="text-center mb-12">
             <h1 className="text-3xl font-semibold text-decorom-obsidian">About Us</h1>
             <p className="text-gray-500 mt-2 max-w-xl mx-auto text-sm">
-              Ahmedabad's trusted nameplate specialists — crafting bespoke pieces since 2019.
+              Ahmedabad's own nameplate workshop in Ghatlodiya — making custom door plates since 2019.
             </p>
           </div>
 
@@ -35,14 +35,14 @@ const AboutUs = () => {
               <h2 className="text-2xl font-semibold text-gray-800 mb-4">
                 Welcome to Decorom
               </h2>
-              <p className="text-gray-600 leading-relaxed mb-4 text-justify">
-                Nestled in the heart of Ahmedabad, Decorom stands as a beacon of elegance and innovation in the home décor industry. Crafting bespoke entrance decor since 2019, we have redefined the art of custom nameplates — cementing our status as a trusted local favourite.
+              <p className="text-gray-600 leading-relaxed mb-4">
+                Founded in 2019 in Ghatlodiya, Ahmedabad, Decorom builds custom house and office nameplates in-house — from laser-cut acrylic and teak wood to weatherproof ACP, mild steel, SS 304, and resin art.
               </p>
-              <p className="text-gray-600 leading-relaxed mb-4 text-justify">
-                We specialise in creating bespoke solutions that reflect your personal style and enhance the aesthetic appeal of your space. Whether you're looking to personalise your home with a custom nameplate or add a touch of sophistication with unique décor items, Decorom delivers unmatched quality and craftsmanship.
+              <p className="text-gray-600 leading-relaxed mb-4">
+                Before we cut any custom order, we share a WhatsApp layout proof in English, Gujarati, or Hindi so you can verify spelling, font, and size first.
               </p>
-              <p className="text-gray-600 leading-relaxed text-justify">
-                Our skilled artisans combine modern technology with traditional techniques to create nameplates that are visually stunning, durable, and weather-resistant — crafted from premium acrylic, wood, steel, and laser-cut designs.
+              <p className="text-gray-600 leading-relaxed">
+                Every plate ships installation-ready with screws, bolts, and a <em>farmo</em> alignment template, backed by our 48-hour transit-damage replacement guarantee across India.
               </p>
             </div>
           </div>
@@ -93,7 +93,7 @@ const AboutUs = () => {
                 <div className="w-14 h-14 mx-auto bg-decorom-linen border border-decorom-border flex items-center justify-center rounded-full mb-4 text-2xl">
                   🎨
                 </div>
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">Bespoke Designs</h3>
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">Custom-Made Designs</h3>
                 <p className="text-gray-600 text-sm">
                   Never templated, always personal. Every nameplate begins with a consultation to understand your style and home aesthetics.
                 </p>
@@ -123,7 +123,7 @@ const AboutUs = () => {
           <div className="bg-white shadow-md rounded-lg p-8 text-center mb-10">
             <h2 className="text-2xl font-semibold text-gray-800 mb-4">Our Vision</h2>
             <p className="text-gray-600 leading-relaxed max-w-3xl mx-auto">
-              We aim to make art and personalised décor accessible to every home. By blending craftsmanship with modern design innovation, our goal is to inspire individuals to create spaces that reflect their unique personality. Sustainable materials, innovative finishes, and a customer-first approach have made Decorom the preferred choice for discerning homeowners across Ahmedabad and beyond.
+              We focus on honest materials, clear pricing, and clean finishing — building durable nameplates for apartments, bungalows, offices, and housing societies across Ahmedabad and all of India.
             </p>
           </div>
 

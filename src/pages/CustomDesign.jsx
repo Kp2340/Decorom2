@@ -109,14 +109,13 @@ const CustomDesign = () => {
           {/* Content Side */}
           <div className="lg:w-1/2 space-y-8">
             <div className="inline-block px-4 py-2 bg-decorom-linen text-decorom-bronze rounded-full text-xs font-black tracking-widest uppercase mb-4 border border-decorom-border">
-              ✨ Bespoke Service
+              Custom Nameplate Studio
             </div>
             <h1 className="text-5xl lg:text-7xl font-black text-decorom-obsidian leading-tight">
-              Dream it.<br/>We'll <span className="text-decorom-bronze">Build it.</span>
+              Your Idea.<br/>Made in <span className="text-decorom-bronze">Ahmedabad.</span>
             </h1>
             <p className="text-xl text-decorom-stone leading-relaxed max-w-lg">
-              Can't find a design that fits your home? Share your vision with our master artisans. 
-              From material selection to custom typography, we'll create a masterpiece just for you.
+              Have a photo, sketch, or specific door size in mind? Share it below — we'll send a WhatsApp design proof in English, Gujarati, or Hindi before we start crafting.
             </p>
             
             <div className="flex flex-wrap gap-8 py-8 border-t border-decorom-border">

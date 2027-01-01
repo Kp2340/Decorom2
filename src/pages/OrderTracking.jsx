@@ -56,7 +56,7 @@ const OrderTracking = () => {
         <div className="min-h-screen flex items-center justify-center bg-gray-50 font-sans">
           <div className="text-center">
             <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-decorom-bronze"></div>
-            <p className="mt-4 text-gray-600 font-medium">Tracking your masterpiece...</p>
+            <p className="mt-4 text-gray-600 font-medium">Checking your order status...</p>
           </div>
         </div>
       );
@@ -219,7 +219,7 @@ const OrderTracking = () => {
 
                     {orderData?.status === 'VIDEO_SENT' && !orderData?.second50Paid && (
                       <div className="space-y-4">
-                         <p>Your masterpiece is ready! Please pay the remaining balance for safe dispatch.</p>
+                         <p>Your nameplate is ready! Please pay the remaining balance for dispatch.</p>
                          <div className="p-3 bg-white/50 rounded-xl border border-blue-100 flex justify-between items-center mb-2">
                             <span className="text-xs font-bold text-gray-500">Balance Due</span>
                             <span className="text-xl font-black text-blue-900">

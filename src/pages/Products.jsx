@@ -66,7 +66,7 @@ const Products = () => {
       {/* Hero */}
       <div className="bg-decorom-obsidian text-white py-10 md:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-2 md:mb-4">Our Masterpieces</h1>
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-2 md:mb-4">All Nameplates</h1>
           <p className="text-gray-300 max-w-2xl mx-auto text-sm md:text-lg">
             Premium nameplates across 6 material categories - handcrafted in Ahmedabad.
           </p>
