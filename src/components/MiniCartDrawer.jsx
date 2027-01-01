@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, X, Trash2, ShoppingBag, Sparkles } from "lucide-react";
 import { useWishlist } from "../wishlist/WishlistContext";
+import { getProductPath } from "../utils/productUrl";
 import { toImageUrls } from "../utils/imageUtils";
 import { calculateFinalPrice } from "../utils/pricingUtils";
 import { getDisplayPrice, isFixedPrice, parseDefaultSize } from "../utils/productUtils";
@@ -51,7 +52,7 @@ const MiniCartDrawer = () => {
   const handleCheckoutItem = (item) => {
     const config = buildDefaultConfig(item);
     closeDrawer();
-    navigate(`/products/${item.id}/checkout`, {
+    navigate(`${getProductPath(item)}/checkout`, {
       state: {
         product: item,
         config,

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState, useRef, useCallback } from "react"
 import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
 import { getProducts } from "../api/products.api";
 import ProductCard from "../components/ProductCard";
+import { getProductPath } from "../utils/productUrl";
 import ProductFilters from "../components/ProductFilters";
 import SEO from "../components/SEO";
 import { FAQStructuredData, BreadcrumbStructuredData, CollectionPageStructuredData } from "../components/StructuredData";
@@ -370,7 +371,7 @@ const CategoryPage = () => {
                 <ProductCard
                   key={product.id}
                   product={product}
-                  onClick={() => navigate(`/products/${product.id}`)}
+                  onClick={() => navigate(getProductPath(product))}
                 />
               ))}
             </div>

@@ -5,6 +5,7 @@ import ProductForm from "../components/ProductForm";
 import ConfirmModal from "../components/ConfirmModal";
 import { useAuth } from "../auth/AuthContext";
 import { useNavigate, useParams } from "react-router-dom";
+import { extractProductId, getProductPath } from "../utils/productUrl";
 
 const AdminDashboard = ({ mode }) => {
   const [products, setProducts] = useState([]);
@@ -18,7 +19,8 @@ const AdminDashboard = ({ mode }) => {
 
   const { logout } = useAuth();
   const navigate = useNavigate();
-  const { productId } = useParams();
+  const { productId: rawProductParam } = useParams();
+  const productId = extractProductId(rawProductParam);
 
   // Load products or single product for direct edit/delete route
   const fetchProducts = async () => {
@@ -90,7 +92,7 @@ const AdminDashboard = ({ mode }) => {
     try {
       await updateProduct(selectedProduct.id, formData);
       if (productId) {
-        navigate(`/products/${selectedProduct.id}`);
+        navigate(getProductPath(selectedProduct));
       } else {
         setView("list");
         setSelectedProduct(null);
@@ -254,7 +256,7 @@ const AdminDashboard = ({ mode }) => {
               <button
                 onClick={() => {
                   if (productId) {
-                    navigate(`/products/${productId}`);
+                    navigate(getProductPath(selectedProduct || productId));
                   } else if (mode === "add") {
                     navigate("/admin");
                   } else {
@@ -273,7 +275,7 @@ const AdminDashboard = ({ mode }) => {
               onSubmit={view === "add" ? handleCreate : handleUpdate}
               onCancel={() => {
                 if (productId) {
-                  navigate(`/products/${productId}`);
+                  navigate(getProductPath(selectedProduct || productId));
                 } else if (mode === "add") {
                   navigate("/admin");
                 } else {
@@ -295,7 +297,7 @@ const AdminDashboard = ({ mode }) => {
           setIsDeleteModalOpen(false);
           setProductToDelete(null);
           if (productId) {
-            navigate(`/products/${productId}`);
+            navigate(getProductPath(productToDelete || productId));
           }
         }}
         loading={actionLoading}

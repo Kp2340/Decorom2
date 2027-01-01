@@ -2,6 +2,7 @@ import React, { memo, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import { Heart } from "lucide-react";
+import { getProductPath } from "../utils/productUrl";
 import {
   BLUR_PLACEHOLDER,
   PLACEHOLDER_IMAGE,
@@ -71,7 +72,7 @@ const ProductCard = memo(({ product, onClick }) => {
       {/* Image Container - Fixed aspect ratio prevents layout shift */}
       <div className="relative w-full aspect-[3/4] bg-slate-100 overflow-hidden">
         <Link
-          to={`/products/${product.id}`}
+          to={getProductPath(product)}
           onClick={(e) => {
             if (onClick) {
               e.preventDefault();
@@ -137,7 +138,7 @@ const ProductCard = memo(({ product, onClick }) => {
         {/* Product Name */}
         <h3 className="text-sm sm:text-base font-semibold text-decorom-obsidian leading-snug line-clamp-2 min-h-[2.5rem] group-hover:text-decorom-bronze transition-colors">
           <Link
-            to={`/products/${product.id}`}
+            to={getProductPath(product)}
             onClick={(e) => {
               if (onClick) {
                 e.preventDefault();

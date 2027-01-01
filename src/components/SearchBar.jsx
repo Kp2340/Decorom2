@@ -5,6 +5,7 @@ import { Search, X } from "lucide-react";
 import { getAllProductsForSearch } from "../api/products.api";
 import { searchProducts } from "../utils/searchUtils";
 import { toImageUrls, PLACEHOLDER_IMAGE } from "../utils/imageUtils";
+import { getProductPath } from "../utils/productUrl";
 
 /**
  * Animated Morphing Search Bar:
@@ -84,8 +85,8 @@ const SearchBar = ({ headerBtnClass }) => {
     handleClose();
   };
 
-  const goToProduct = (id) => {
-    navigate(`/products/${id}`);
+  const goToProduct = (productOrId) => {
+    navigate(getProductPath(productOrId));
     handleClose();
   };
 
@@ -152,7 +153,7 @@ const SearchBar = ({ headerBtnClass }) => {
                   {results.map((product) => (
                     <li key={product.id}>
                       <button
-                        onClick={() => goToProduct(product.id)}
+                        onClick={() => goToProduct(product)}
                         className="w-full flex items-center gap-2.5 p-2 text-left hover:bg-amber-50/60 rounded-xl transition-colors cursor-pointer group"
                       >
                         <div className="w-10 h-10 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-200">

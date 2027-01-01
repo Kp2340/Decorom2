@@ -2,6 +2,7 @@ import React from "react";
 import { Helmet } from "react-helmet-async";
 import { toImageUrls } from "../utils/imageUtils";
 import { isFixedPrice } from "../utils/productUtils";
+import { getProductUrl } from "../utils/productUrl";
 
 /**
  * FAQPage JSON-LD schema for AEO (Answer Engine Optimization)
@@ -37,7 +38,7 @@ export const ProductStructuredData = ({ product }) => {
 
   const rawPrice = product.basePrice ?? product.price;
   const price = Number(rawPrice) > 0 ? Number(rawPrice) : null;
-  const canonicalProductUrl = `https://www.decorom.in/products/${product.id}`;
+  const canonicalProductUrl = getProductUrl(product);
 
   const extractedImages = toImageUrls(product).filter(
     (u) => typeof u === "string" && u.trim().length > 0 && !u.startsWith("data:")
@@ -176,7 +177,7 @@ export const CollectionPageStructuredData = ({ name, description, url, products 
         "@type": "ListItem",
         "position": index + 1,
         "name": prod.name,
-        "url": `https://www.decorom.in/products/${prod.id}`,
+        "url": getProductUrl(prod),
       })),
     },
   };

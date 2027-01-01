@@ -2,6 +2,7 @@ import React, { useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getAllProductsForSearch } from "../api/products.api";
 import ProductCard from "../components/ProductCard";
+import { getProductPath } from "../utils/productUrl";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import { CATEGORIES, slugify } from "../constants/categories";
@@ -112,7 +113,7 @@ const Products = () => {
                       key={product.id}
                       product={product}
                       onClick={() =>
-                        navigate(`/products/${product.id}`, {
+                        navigate(getProductPath(product), {
                           state: { fromSection: slugify(cat.name) },
                         })
                       }

@@ -2,6 +2,7 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getAllProductsForSearch } from "../api/products.api";
 import { searchProducts } from "../utils/searchUtils";
+import { getProductPath } from "../utils/productUrl";
 import ProductCard from "../components/ProductCard";
 import SEO from "../components/SEO";
 
@@ -48,7 +49,7 @@ const SearchResults = () => {
                 <ProductCard
                   key={product.id}
                   product={product}
-                  onClick={() => navigate(`/products/${product.id}`)}
+                  onClick={() => navigate(getProductPath(product))}
                 />
               ))}
             </div>

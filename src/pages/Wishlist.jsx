@@ -2,6 +2,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { useWishlist } from "../wishlist/WishlistContext";
 import ProductCard from "../components/ProductCard";
 import SEO from "../components/SEO";
+import { getProductPath } from "../utils/productUrl";
 
 const Wishlist = () => {
   const { items } = useWishlist();
@@ -37,7 +38,7 @@ const Wishlist = () => {
               <ProductCard
                 key={product.id}
                 product={product}
-                onClick={() => navigate(`/products/${product.id}`)}
+                onClick={() => navigate(getProductPath(product))}
               />
             ))}
           </div>

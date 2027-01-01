@@ -9,13 +9,15 @@ import PromoSection from "../components/PromoSection";
 import FreeDeliveryBanner from "../components/FreeDeliveryBanner";
 import useFreeDeliveryOffer from "../hooks/useFreeDeliveryOffer";
 import { isFixedPrice, parseDefaultSize } from "../utils/productUtils";
+import { extractProductId, getProductPath } from "../utils/productUrl";
 import { getDeliveryLines, FREE_DELIVERY_CODE } from "../utils/deliveryUtils";
 import { BEST_SELLER_IDS } from "../config/bestSellers";
 
 const Checkout = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { productId } = useParams();
+  const { productId: rawProductParam } = useParams();
+  const productId = extractProductId(rawProductParam);
   const { config, product: passedProduct } = location.state || {};
 
   // Use product passed via navigation state; fetch from API only if missing (direct URL access)
@@ -109,7 +111,7 @@ const Checkout = () => {
   // Redirect if user hit checkout directly without configuration
   useEffect(() => {
     if (!config) {
-      navigate(`/products/${productId}`);
+      navigate(getProductPath(product || productId));
     }
   }, [config, navigate, productId]);
 

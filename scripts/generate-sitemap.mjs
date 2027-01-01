@@ -42,6 +42,11 @@ async function generateSitemap() {
   const bestSellersModule = await import(bestSellersUrl);
   const { BEST_SELLER_FALLBACKS } = bestSellersModule;
 
+  const productUrlModule = await import(
+    pathToFileURL(path.join(rootDir, "src", "utils", "productUrl.js")).href
+  );
+  const { getProductUrl } = productUrlModule;
+
   const urls = [
     { loc: `${BASE_URL}/`, lastmod: today, changefreq: "daily", priority: "1.0" },
     { loc: `${BASE_URL}/products`, lastmod: today, changefreq: "daily", priority: "0.9" },
@@ -114,7 +119,7 @@ async function generateSitemap() {
       : today;
 
     urls.push({
-      loc: `${BASE_URL}/products/${prod.id}`,
+      loc: getProductUrl(prod),
       lastmod,
       changefreq: "weekly",
       priority: "0.8",

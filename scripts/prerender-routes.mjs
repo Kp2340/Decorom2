@@ -172,6 +172,11 @@ async function prerender() {
     pathToFileURL(path.join(rootDir, "src", "config", "bestSellers.js")).href
   );
   const { BEST_SELLER_IDS, BEST_SELLER_FALLBACKS } = bestSellersModule;
+
+  const productUrlModule = await import(
+    pathToFileURL(path.join(rootDir, "src", "utils", "productUrl.js")).href
+  );
+  const { getProductPath } = productUrlModule;
   const bestSellerSet = new Set(BEST_SELLER_IDS || []);
 
   const liveProducts = await fetchLiveProducts();
@@ -361,7 +366,7 @@ async function prerender() {
   );
   const homeFeaturedProducts = (bestSellerProducts.length > 0 ? bestSellerProducts : products).slice(0, 12);
   const homeProductLinksHtml = homeFeaturedProducts
-    .map((p) => `<li><a href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></li>`)
+    .map((p) => `<li><a href="${escapeHtml(getProductPath(p))}">${escapeHtml(p.name)}</a></li>`)
     .join("");
 
   let count = 0;
@@ -416,7 +421,7 @@ async function prerender() {
     const linksList =
       listSource.length > 0
         ? `<ul>${listSource
-            .map((p) => `<li><a href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></li>`)
+            .map((p) => `<li><a href="${escapeHtml(getProductPath(p))}">${escapeHtml(p.name)}</a></li>`)
             .join("")}</ul>`
         : "";
     const bodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><h1>${escapeHtml(
@@ -462,7 +467,7 @@ async function prerender() {
       resolveCategorySlugs(p.material, CATEGORIES, slugify).includes(slug)
     );
     const productLinks = (catProducts.length > 0 ? catProducts : products.slice(0, 8))
-      .map((p) => `<li><a href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></li>`)
+      .map((p) => `<li><a href="${escapeHtml(getProductPath(p))}">${escapeHtml(p.name)}</a></li>`)
       .join("");
 
     const bodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><h1>${escapeHtml(
@@ -495,7 +500,7 @@ async function prerender() {
   }
 
   for (const prod of products) {
-    const route = `/products/${prod.id}`;
+    const route = getProductPath(prod);
     const canonical = `${BASE_URL}${route}`;
     const image = upgradeImageUrl(prod.thumbnailUrl);
     const sizeText = formatSize(prod.defaultSize);
@@ -565,7 +570,7 @@ async function prerender() {
       )
       .slice(0, 4);
     const relatedHtml = related
-      .map((r) => `<li><a href="/products/${escapeHtml(r.id)}">${escapeHtml(r.name)}</a></li>`)
+      .map((r) => `<li><a href="${escapeHtml(getProductPath(r))}">${escapeHtml(r.name)}</a></li>`)
       .join("");
 
     const bodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <a href="/products">Products</a>${
@@ -599,6 +604,22 @@ async function prerender() {
       bodyHtml
     );
     count++;
+
+    // Legacy UUID redirect + canonical stub so Google drops bare UUIDs and indexes the readable slug
+    if (route !== `/products/${prod.id}`) {
+      const legacyDir = path.join(distDir, "products", String(prod.id));
+      fs.mkdirSync(legacyDir, { recursive: true });
+      const legacyHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>${escapeHtml(
+        title
+      )}</title><meta name="robots" content="noindex, follow" /><link rel="canonical" href="${escapeHtml(
+        canonical
+      )}" /><meta http-equiv="refresh" content="0;url=${escapeHtml(
+        route
+      )}" /></head><body><p>Moved permanently to <a href="${escapeHtml(
+        route
+      )}">${escapeHtml(prod.name)}</a>.</p></body></html>`;
+      fs.writeFileSync(path.join(legacyDir, "index.html"), legacyHtml, "utf-8");
+    }
   }
 
   console.log(`[Prerender] Generated ${count} static route HTML files in dist/ (plus root /index.html = ${count + 1} total URLs).`);

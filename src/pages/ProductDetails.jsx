@@ -10,6 +10,7 @@ import { CONTACT_WHATSAPP_URL, GOOGLE_MAPS_REVIEWS_URL } from "../constants/cont
 import { CATEGORIES, slugify } from "../constants/categories";
 import { recordProductView } from "../utils/recentlyViewedUtils";
 import { isFixedPrice, getDisplayPrice } from "../utils/productUtils";
+import { extractProductId, getProductPath, getProductUrl } from "../utils/productUrl";
 import { toImageUrls } from "../utils/imageUtils";
 import FreeDeliveryBanner from "../components/FreeDeliveryBanner";
 import TrustBadges from "../components/TrustBadges";
@@ -85,7 +86,8 @@ const renderProductDescription = (text = "") => {
 };
 
 const ProductDetails = () => {
-  const { productId } = useParams();
+  const { productId: rawProductParam } = useParams();
+  const productId = extractProductId(rawProductParam);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { isAuthenticated } = useAuth();
@@ -149,6 +151,10 @@ const ProductDetails = () => {
         const data = await getProductById(productId);
         setProduct(data);
         recordProductView(data);
+        const canonicalPath = getProductPath(data);
+        if (canonicalPath && `/products/${rawProductParam}` !== canonicalPath) {
+          navigate(`${canonicalPath}${window.location.search || ""}`, { replace: true });
+        }
       } catch {
         setError("Failed to load product details");
       } finally {
@@ -156,7 +162,7 @@ const ProductDetails = () => {
       }
     };
     fetchProduct();
-  }, [productId]);
+  }, [productId, rawProductParam, navigate]);
 
   // "You may also like" — match exact or alias material, fallback to catalog list so composite/MS/SS SKUs stay populated.
   useEffect(() => {
@@ -214,7 +220,7 @@ const ProductDetails = () => {
     }
     setDimensionError("");
 
-    navigate(`/products/${product.id}/checkout`, {
+    navigate(`${getProductPath(product)}/checkout`, {
       state: { config, product },
     });
   };
@@ -246,7 +252,7 @@ const ProductDetails = () => {
         <SEO
           title="Custom Designer Nameplate"
           description="View handcrafted custom designer door nameplates from Decorom in Ahmedabad, Gujarat with free delivery across India."
-          url={`https://www.decorom.in/products/${productId}`}
+          url={getProductUrl(productId)}
         />
         <div className="text-center py-20">Loading...</div>
       </>
@@ -258,7 +264,7 @@ const ProductDetails = () => {
         <SEO
           title="Product Unavailable"
           description="Unable to load nameplate details right now."
-          url={`https://www.decorom.in/products/${productId}`}
+          url={getProductUrl(productId)}
           noindex={true}
         />
         <div className="text-center py-20 text-red-500">{error}</div>
@@ -271,7 +277,7 @@ const ProductDetails = () => {
         <SEO
           title="Product Not Found"
           description="The requested nameplate could not be found."
-          url={`https://www.decorom.in/products/${productId}`}
+          url={getProductUrl(productId)}
           noindex={true}
         />
         <div className="text-center py-20">Product not found</div>
@@ -281,7 +287,7 @@ const ProductDetails = () => {
 
   const displayPrice = getDisplayPrice(product, config && config.isValid ? config.price : 0);
 
-  const productUrl = `https://www.decorom.in/products/${product.id}`;
+  const productUrl = getProductUrl(product);
   const highCtrTitle = `${product.name} | Custom Door Nameplate in Ahmedabad`;
   const cleanMetaDesc = stripMarkdown(product.description || "");
   const highCtrDesc = cleanMetaDesc
@@ -526,7 +532,7 @@ const ProductDetails = () => {
               <ProductCard
                 key={related.id}
                 product={related}
-                onClick={() => navigate(`/products/${related.id}`)}
+                onClick={() => navigate(getProductPath(related))}
               />
             ))}
           </div>

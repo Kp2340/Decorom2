@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getRecentlyViewed } from "../utils/recentlyViewedUtils";
 import { toImageUrls, responsiveImageProps, PLACEHOLDER_IMAGE } from "../utils/imageUtils";
+import { getProductPath } from "../utils/productUrl";
 
 /**
  * Shows the last few products the visitor viewed (localStorage only).
@@ -29,7 +30,7 @@ const RecentlyViewedRail = () => {
             return (
               <div
                 key={product.id}
-                onClick={() => navigate(`/products/${product.id}`)}
+                onClick={() => navigate(getProductPath(product))}
                 className="group cursor-pointer bg-white rounded-xl overflow-hidden border border-decorom-border hover:shadow-md transition-shadow product-card-lift"
               >
                 <div className="aspect-square bg-decorom-linen/50">

@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getFeaturedProducts } from "../api/products.api";
+import { getProductPath } from "../utils/productUrl";
 import { BEST_SELLER_IDS, BEST_SELLER_FALLBACKS } from "../config/bestSellers";
 import SEO from "../components/SEO";
 import FreeDeliveryBanner from "../components/FreeDeliveryBanner";
@@ -84,7 +85,7 @@ const BestSellers = () => {
             : products.map((product, index) => (
                 <Link
                   key={product.id}
-                  to={`/products/${product.id}`}
+                  to={getProductPath(product)}
                   className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 product-card-lift cursor-pointer flex flex-col h-full"
                 >
                   {/* Image + Rank Badge */}

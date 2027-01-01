@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
+import { getProductPath } from '../utils/productUrl';
 import 'swiper/css';
 import { Link } from 'react-router-dom';
 import { getFeaturedProducts } from '../api/products.api';
@@ -99,7 +100,7 @@ const HorizontalRail = () => {
           {slides.map((item, index) => (
             <SwiperSlide key={`${item.id}-${index}`} style={{ width: '220px' }}>
               <Link
-                to={`/products/${item.id}`}
+                to={getProductPath(item)}
                 className="group cursor-pointer bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-[280px]"
               >
                 <div className="relative h-[200px] w-full overflow-hidden bg-gray-100">

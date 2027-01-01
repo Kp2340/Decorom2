@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, Compass, Sparkles } from "lucide-react";
+import { getProductPath } from "../utils/productUrl";
 import { getProducts } from "../api/products.api";
 import ProductCard from "../components/ProductCard";
 import SEO from "../components/SEO";
@@ -198,7 +199,7 @@ const CollectionPage = ({ slug }) => {
               <ProductCard
                 key={product.id}
                 product={product}
-                onClick={() => navigate(`/products/${product.id}`)}
+                onClick={() => navigate(getProductPath(product))}
               />
             ))}
           </div>
