@@ -116,7 +116,10 @@ const FAQ = () => {
         <div className="relative mb-6">
           <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
           <input
+            id="faq-search"
+            name="faq-search"
             type="text"
+            aria-label="Search frequently asked questions"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search questions…"

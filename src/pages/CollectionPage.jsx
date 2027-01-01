@@ -119,6 +119,7 @@ const CollectionPage = ({ slug }) => {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <h2 className="sr-only">{collection.name} Products</h2>
         {/* Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <p className="text-sm font-medium text-decorom-stone">

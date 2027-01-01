@@ -117,7 +117,7 @@ const ProductCard = memo(({ product, onClick }) => {
           }}
           aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={wishlisted}
-          className="absolute top-2.5 right-2.5 z-10 p-2 rounded-full bg-white/95 backdrop-blur-xs shadow-xs hover:bg-white text-slate-400 hover:text-decorom-bronze transition-colors cursor-pointer"
+          className="absolute top-2 right-2 z-10 w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-white/95 backdrop-blur-xs shadow-xs hover:bg-white text-slate-600 hover:text-decorom-bronze transition-colors cursor-pointer"
         >
           <Heart
             className={`w-4 h-4 transition-colors ${wishlisted ? "fill-decorom-gold text-decorom-bronze" : "currentColor"}`}
@@ -151,10 +151,10 @@ const ProductCard = memo(({ product, onClick }) => {
 
         {/* Specs/Customization Type */}
         <div className="text-xs text-decorom-stone space-y-0.5 flex-1">
-          {product.material && <p className="truncate"><span className="text-slate-400">Material:</span> {product.material}</p>}
+          {product.material && <p className="truncate"><span className="text-slate-600 font-medium">Material:</span> {product.material}</p>}
           {(product.defaultSize || product.size) && (
             <p className="truncate">
-              <span className="text-slate-400">Size:</span>{" "}
+              <span className="text-slate-600 font-medium">Size:</span>{" "}
               {w > 0 && h > 0 ? `${w}" × ${h}"` : `${product.defaultSize || product.size}"`}
             </p>
           )}

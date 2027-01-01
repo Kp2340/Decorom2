@@ -58,7 +58,7 @@ const Header = () => {
         : "text-slate-300 hover:text-decorom-gold pl-3"
     }`;
 
-  const headerBtnClass = `w-8 h-8 p-[4px] rounded-[88px] transition-all duration-200 cursor-pointer shadow-xs flex items-center justify-center shrink-0 ${
+  const headerBtnClass = `w-11 h-11 sm:w-9 sm:h-9 p-2 sm:p-[4px] rounded-[88px] transition-all duration-200 cursor-pointer shadow-xs flex items-center justify-center shrink-0 ${
     isTransparent
       ? "border border-white/20 bg-white/10 backdrop-blur-md text-white hover:bg-decorom-gold hover:text-decorom-obsidian hover:border-decorom-gold"
       : "border border-transparent bg-white text-decorom-bronze hover:bg-decorom-gold hover:text-decorom-obsidian"

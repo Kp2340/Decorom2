@@ -121,17 +121,17 @@ const CustomDesign = () => {
             
             <div className="flex flex-wrap gap-8 py-8 border-t border-decorom-border">
                 <div>
-                    <h4 className="font-black text-decorom-obsidian text-2xl">48h</h4>
+                    <p className="font-black text-decorom-obsidian text-2xl">48h</p>
                     <p className="text-sm text-decorom-stone">Design Draft</p>
                 </div>
                 <div className="w-px h-12 bg-decorom-border"/>
                 <div>
-                    <h4 className="font-black text-decorom-obsidian text-2xl">100%</h4>
+                    <p className="font-black text-decorom-obsidian text-2xl">100%</p>
                     <p className="text-sm text-decorom-stone">Handcrafted</p>
                 </div>
                 <div className="w-px h-12 bg-decorom-border"/>
                 <div>
-                    <h4 className="font-black text-decorom-obsidian text-2xl">Life</h4>
+                    <p className="font-black text-decorom-obsidian text-2xl">Life</p>
                     <p className="text-sm text-decorom-stone">Time Support</p>
                 </div>
             </div>
