@@ -22,6 +22,8 @@ const SearchBar = ({ headerBtnClass }) => {
   const { data: products = [] } = useQuery({
     queryKey: ["allProductsForSearch"],
     queryFn: getAllProductsForSearch,
+    enabled: isOpen || query.trim().length > 0,
+    staleTime: 5 * 60 * 1000,
   });
 
   // Auto-focus input on expand
