@@ -34,7 +34,7 @@ const Footer = () => (
       <div className="col-span-2 md:col-span-3 lg:col-span-1 space-y-3">
         <Link to="/" className="inline-block" aria-label="Decorom Home footer">
           <img
-            src="/logo/decorom-email.png"
+            src="/logo/decorom-nav.webp"
             alt="Decorom"
             width="80"
             height="42"

@@ -102,7 +102,7 @@ const Header = () => {
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 xl:relative xl:left-auto xl:top-auto xl:translate-x-0 xl:translate-y-0 xl:flex-1 xl:flex xl:justify-start z-40">
             <NavLink to="/" onClick={closeMenu} className="flex items-center" aria-label="Decorom Homepage">
               <img
-                src="/logo/decorom-email.png"
+                src="/logo/decorom-nav.webp"
                 alt="Decorom"
                 width="72"
                 height="38"
@@ -239,7 +239,7 @@ const Header = () => {
         {/* Mobile Logo + Close */}
         <div className="flex items-center justify-between p-4 border-b border-decorom-obsidian-hover">
           <img
-            src="/logo/decorom-email.png"
+            src="/logo/decorom-nav.webp"
             alt="Decorom"
             width="72"
             height="38"

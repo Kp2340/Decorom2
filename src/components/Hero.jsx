@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import TrustBadges from "./TrustBadges";
 
@@ -7,12 +6,12 @@ const Hero = () => (
 
     {/* Background — Optimized quality & responsive srcSet to accelerate LCP */}
     <img
-      src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=70&w=800"
+      src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&fm=webp&q=55&w=800"
       srcSet="
-        https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=70&w=640 640w,
-        https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=70&w=800 800w,
-        https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=75&w=1200 1200w,
-        https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=75&w=1600 1600w
+        https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&fm=webp&q=55&w=640 640w,
+        https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&fm=webp&q=55&w=800 800w,
+        https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&fm=webp&q=65&w=1200 1200w,
+        https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&fm=webp&q=65&w=1600 1600w
       "
       sizes="100vw"
       alt="Modern Home Interior"
@@ -36,12 +35,7 @@ const Hero = () => (
         </p>
 
         {/* Primary & Secondary Buttons */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4, delay: 0.2 }}
-          className="flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4"
-        >
+        <div className="flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
           <Link
             to="/products"
             className="px-7 py-3.5 bg-decorom-gold hover:bg-decorom-gold-hover text-decorom-obsidian border border-decorom-gold text-xs sm:text-sm md:text-base font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg shadow-decorom-gold/25 cursor-pointer inline-flex items-center gap-2"
@@ -67,7 +61,7 @@ const Hero = () => (
           >
             Customize Yours
           </Link>
-        </motion.div>
+        </div>
       </div>
     </div>
 
