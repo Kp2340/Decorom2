@@ -346,10 +346,28 @@ async function prerender() {
     return `<li><a href="/category/${escapeHtml(slug)}">${escapeHtml(cat.name)} Nameplates</a></li>`;
   }).join("");
 
+  const curatedCollectionLinksHtml = [
+    { slug: "led-nameplates", label: "LED & Backlit Nameplates" },
+    { slug: "vastu-religious-nameplates", label: "Vastu & Religious Nameplates" },
+    { slug: "round-nameplates", label: "Round & Circle Nameplates" },
+    { slug: "gujarati-nameplates", label: "Gujarati & Hindi Nameplates" },
+    { slug: "office-desk-nameplates", label: "Office & Desk Nameplates" },
+  ]
+    .map((c) => `<li><a href="/category/${c.slug}">${c.label}</a></li>`)
+    .join("");
+
+  const bestSellerProducts = products.filter(
+    (p) => bestSellerSet.has(p.id) || p.featured === true
+  );
+  const homeFeaturedProducts = (bestSellerProducts.length > 0 ? bestSellerProducts : products).slice(0, 12);
+  const homeProductLinksHtml = homeFeaturedProducts
+    .map((p) => `<li><a href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></li>`)
+    .join("");
+
   let count = 0;
 
   // Prerender root / (dist/index.html) preserving baseline LocalBusiness JSON-LD & hero preload
-  const homeBodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><h1>Unique Nameplates for Your Dream Home</h1><p>Shop handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin designer door nameplates in Ahmedabad, Gujarat with free delivery across India.</p><nav aria-label="Categories"><ul>${categoryLinksHtml}<li><a href="/name-plate-ahmedabad">Custom Name Plate in Ahmedabad</a></li><li><a href="/best-sellers">Best Sellers</a></li><li><a href="/products">All Products</a></li></ul></nav></main>`;
+  const homeBodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><h1>Unique Nameplates for Your Dream Home</h1><p>Shop handcrafted acrylic, wooden, ACP, mild steel, stainless steel (SS 304), and resin designer door nameplates in Ahmedabad, Gujarat with free delivery across India.</p><nav aria-label="Categories"><ul>${categoryLinksHtml}${curatedCollectionLinksHtml}<li><a href="/name-plate-ahmedabad">Custom Name Plate in Ahmedabad</a></li><li><a href="/best-sellers">Best Sellers</a></li><li><a href="/products">All Products</a></li><li><a href="/custom-design">Custom Design</a></li><li><a href="/bulk-orders">Bulk &amp; Society Orders</a></li><li><a href="/installation-guide">Installation Guide</a></li><li><a href="/faq">FAQs</a></li><li><a href="/customers">Happy Customers</a></li><li><a href="/track-order">Track Order</a></li></ul></nav>${homeProductLinksHtml ? `<section><h2>Popular Designer Nameplates</h2><ul>${homeProductLinksHtml}</ul></section>` : ""}</main>`;
   writeRouteHtml(
     template,
     "/",
@@ -364,22 +382,46 @@ async function prerender() {
     { preserveJsonLd: true, stripHeroPreload: false }
   );
 
-  const bestSellerProducts = products.filter(
-    (p) => bestSellerSet.has(p.id) || p.featured === true
-  );
+  const filterCollectionProducts = (route) => {
+    switch (route) {
+      case "/category/led-nameplates":
+        return products.filter((p) => p.ledAvailable === true);
+      case "/category/vastu-religious-nameplates":
+        return products.filter((p) => p.religious === true);
+      case "/category/round-nameplates":
+        return products.filter((p) => {
+          const shape = String(p.shape || "").toLowerCase();
+          return shape.includes("round") || shape.includes("circle") || shape.includes("oval") || shape.includes("capsule");
+        });
+      case "/category/gujarati-nameplates":
+        return products.filter((p) => p.gujaratiOrHindi === true);
+      case "/category/office-desk-nameplates":
+        return products.filter((p) => p.officeDesk === true);
+      default:
+        return [];
+    }
+  };
 
   for (const page of staticPages) {
     const canonical = `${BASE_URL}${page.route}`;
-    const listSource = page.route === "/best-sellers" ? bestSellerProducts : products.slice(0, 68);
+    let listSource = [];
+    if (page.route === "/products") {
+      listSource = products;
+    } else if (page.route === "/best-sellers") {
+      listSource = bestSellerProducts;
+    } else if (page.route.startsWith("/category/")) {
+      const matched = filterCollectionProducts(page.route);
+      listSource = matched.length > 0 ? matched : products.slice(0, 12);
+    }
     const linksList =
-      page.route === "/products" || page.route === "/best-sellers"
+      listSource.length > 0
         ? `<ul>${listSource
             .map((p) => `<li><a href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></li>`)
             .join("")}</ul>`
         : "";
     const bodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><h1>${escapeHtml(
       page.heading
-    )}</h1><p>${escapeHtml(page.summary)}</p><nav aria-label="Categories"><ul>${categoryLinksHtml}</ul></nav>${linksList}<p><a href="/">Back to Decorom Home</a></p></main>`;
+    )}</h1><p>${escapeHtml(page.summary)}</p><nav aria-label="Categories"><ul>${categoryLinksHtml}${curatedCollectionLinksHtml}</ul></nav>${linksList}<p><a href="/">Back to Decorom Home</a></p></main>`;
 
     writeRouteHtml(
       template,
@@ -526,13 +568,17 @@ async function prerender() {
       .map((r) => `<li><a href="/products/${escapeHtml(r.id)}">${escapeHtml(r.name)}</a></li>`)
       .join("");
 
-    const bodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products">Products</a>${
-      catSlug ? ` / <a href="/category/${escapeHtml(catSlug)}">${escapeHtml(catName)} Nameplates</a>` : ""
+    const bodyHtml = `<main data-prerender-body="true" style="padding:2rem;max-width:960px;margin:0 auto"><nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <a href="/products">Products</a>${
+      catSlug ? ` &gt; <a href="/category/${escapeHtml(catSlug)}">${escapeHtml(catName)} Nameplates</a>` : ""
     }</nav><h1>${escapeHtml(prod.name)}</h1><img src="${escapeHtml(image)}" alt="${escapeHtml(
       prod.name
-    )}" /><p>${escapeHtml(description)}</p>${
-      price > 0 ? `<p><strong>Price:</strong> ₹${escapeHtml(price)}</p>` : ""
-    }${catSlug ? `<p><a href="/category/${escapeHtml(catSlug)}">View all ${escapeHtml(catName)} Nameplates</a></p>` : ""}${
+    )}" /><p>${escapeHtml(description)}</p><ul>${
+      prod.material ? `<li><strong>Material:</strong> ${escapeHtml(prod.material)}</li>` : ""
+    }${sizeText ? `<li><strong>Standard Size:</strong> ${escapeHtml(sizeText)}</li>` : ""}${
+      price > 0 ? `<li><strong>Price:</strong> ₹${escapeHtml(price)} (In Stock)</li>` : ""
+    }<li><strong>Customization:</strong> English, Gujarati, or Hindi scripts with custom symbols &amp; WhatsApp proof before production</li><li><strong>Included Mounting Kit:</strong> Concealed keyhole brackets, brass/SS screws &amp; bolts, and <em>farmo</em> alignment template</li><li><strong>Delivery:</strong> Handcrafted in Ghatlodiya, Ahmedabad with free pan-India doorstep shipping</li></ul><p>${
+      catSlug ? `<a href="/category/${escapeHtml(catSlug)}">View all ${escapeHtml(catName)} Nameplates</a> | ` : ""
+    }<a href="/installation-guide">Installation Guide</a> | <a href="/name-plate-ahmedabad">Ahmedabad Nameplate Studio</a></p>${
       relatedHtml ? `<section><h2>Related Nameplates</h2><ul>${relatedHtml}</ul></section>` : ""
     }</main>`;
 
