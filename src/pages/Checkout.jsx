@@ -3,13 +3,14 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { AlertCircle } from "lucide-react";
 import { processCheckout } from "../api/checkout.api";
 import { getProductById } from "../api/products.api";
-import { toImageUrls } from "../utils/imageUtils";
+import { PLACEHOLDER_IMAGE, toImageUrls } from "../utils/imageUtils";
 import { initFirstVisit, getEligiblePromo, calculateDiscount } from "../utils/promoUtils";
 import PromoSection from "../components/PromoSection";
 import FreeDeliveryBanner from "../components/FreeDeliveryBanner";
 import useFreeDeliveryOffer from "../hooks/useFreeDeliveryOffer";
 import { isFixedPrice, parseDefaultSize } from "../utils/productUtils";
 import { getDeliveryLines, FREE_DELIVERY_CODE } from "../utils/deliveryUtils";
+import { BEST_SELLER_IDS } from "../config/bestSellers";
 
 const Checkout = () => {
   const location = useLocation();
@@ -48,6 +49,7 @@ const Checkout = () => {
   // A fixed-price best seller: no size editing, no user-selectable promos, ₹150 delivery that
   // FREEDELIVERY waives automatically. Mirrors CheckoutController's fixedPrice branch.
   const fixedPrice = isFixedPrice(product);
+  const isBestSeller = BEST_SELLER_IDS.includes(product?.id);
   const offer = useFreeDeliveryOffer();
   const delivery = getDeliveryLines(product, config?.price ?? 0, offer.active);
 
@@ -113,8 +115,7 @@ const Checkout = () => {
 
   if (!product || !config) return null;
   const productImages = toImageUrls(product);
-  const productImageSrc =
-    productImages[0] || "https://via.placeholder.com/64x64?text=No+Image";
+  const productImageSrc = productImages[0] || PLACEHOLDER_IMAGE;
 
   const handleShippingChange = (e) => {
     const { name, value } = e.target;
@@ -344,16 +345,16 @@ const Checkout = () => {
   }
 
   return (
-    <div className="min-h-screen bg-cyan-50/60 py-10 md:py-16">
+    <div className="min-h-screen bg-decorom-alabaster py-10 md:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold mb-8 text-center text-[#2C3E50]">
+        <h1 className="text-3xl font-bold mb-8 text-center text-decorom-obsidian">
           Checkout
         </h1>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Order Summary */}
-          <div className="bg-white border border-cyan-100 p-6 rounded-2xl shadow-sm h-fit">
-            <h2 className="text-xl font-semibold mb-4 text-[#2C3E50]">
+          <div className="bg-white border border-decorom-border p-6 rounded-2xl shadow-sm h-fit">
+            <h2 className="text-xl font-semibold mb-4 text-decorom-obsidian">
               Order Summary
             </h2>
           <div className="flex items-center space-x-4 mb-4">
@@ -365,7 +366,7 @@ const Checkout = () => {
             <div>
               <h3 className="font-medium">{product.name}</h3>
               <p className="text-sm text-gray-500">
-                {config.height}" x {config.width}"
+                {config.width}" × {config.height}" (W × H)
               </p>
             </div>
           </div>
@@ -391,7 +392,7 @@ const Checkout = () => {
           </div>
 
           {fixedPrice ? (
-            <div className="mt-4 rounded-lg bg-[#FFFDD0]/60 border border-amber-100 p-3">
+            <div className="mt-4 rounded-lg bg-decorom-linen border border-decorom-border p-3">
               <div className="space-y-1.5 text-sm">
                 <div className="flex justify-between text-gray-700">
                   <span>Product</span>
@@ -427,7 +428,7 @@ const Checkout = () => {
                   <span className="text-xs font-semibold uppercase text-slate-500">
                     Total
                   </span>
-                  <span className="text-2xl font-bold text-[#2C3E50]">
+                  <span className="text-2xl font-bold text-decorom-obsidian">
                     ₹{delivery.total.toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -449,7 +450,7 @@ const Checkout = () => {
                 <p className="text-xs text-emerald-700 font-bold mb-0.5">
                   − ₹{promoInfo.deductionAmount?.toLocaleString("en-IN")} ({appliedPromoCode})
                 </p>
-                <p className="text-2xl font-bold text-[#2C3E50]">
+                <p className="text-2xl font-bold text-decorom-obsidian">
                   ₹{promoInfo.discountedTotal?.toLocaleString("en-IN")}
                 </p>
               </>
@@ -458,7 +459,7 @@ const Checkout = () => {
                 <p className="text-xs text-slate-500 mb-1 font-semibold uppercase">
                   Estimated Price
                 </p>
-                <p className="text-2xl font-bold text-[#2C3E50]">
+                <p className="text-2xl font-bold text-decorom-obsidian">
                   ~ ₹{config.price?.toLocaleString("en-IN")}
                 </p>
               </>
@@ -505,10 +506,10 @@ const Checkout = () => {
               }`}
             >
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <h3 className="text-lg font-bold text-[#2C3E50] flex items-center gap-2">
+                <h3 className="text-lg font-bold text-decorom-obsidian flex items-center gap-2">
                   <span
                     className={`w-8 h-8 font-bold rounded-full flex items-center justify-center text-sm ${
-                      errors.namePlateDetails ? "bg-red-100 text-red-600" : "bg-[#FFFDD0] text-[#E59500]"
+                      errors.namePlateDetails ? "bg-red-100 text-red-600" : "bg-decorom-linen text-decorom-bronze"
                     }`}
                   >
                     1
@@ -541,7 +542,7 @@ const Checkout = () => {
                   className={`w-full border-2 rounded-xl p-4 outline-none transition-all resize-none font-medium ${
                     errors.namePlateDetails
                       ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
-                      : "border-gray-100 focus:border-[#E59500] focus:ring-1 focus:ring-[#E59500]"
+                      : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
                   }`}
                 />
                 <div className="flex justify-between mt-1 text-[10px] font-bold text-gray-400">
@@ -558,10 +559,10 @@ const Checkout = () => {
               }`}
             >
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <h3 className="text-lg font-bold text-[#2C3E50] flex items-center gap-2">
+                <h3 className="text-lg font-bold text-decorom-obsidian flex items-center gap-2">
                   <span
                     className={`w-8 h-8 font-bold rounded-full flex items-center justify-center text-sm ${
-                      errors.height || errors.width ? "bg-red-100 text-red-600" : "bg-[#FFFDD0] text-[#E59500]"
+                      errors.height || errors.width ? "bg-red-100 text-red-600" : "bg-decorom-linen text-decorom-bronze"
                     }`}
                   >
                     2
@@ -578,38 +579,19 @@ const Checkout = () => {
                 <>
                   <div className="flex items-center justify-between rounded-xl border-2 border-gray-100 bg-gray-50 p-4">
                     <span className="font-bold text-gray-900">
-                      {config.height}" × {config.width}"
+                      {config.width}" × {config.height}" (W × H)
                     </span>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                      Standard size
+                      {isBestSeller ? "Best Seller · Standard size" : "Fixed Size & Price"}
                     </span>
                   </div>
                   <p className="text-[10px] font-medium text-gray-400">
-                    * This best seller ships in one standard size.
+                    * {isBestSeller ? "This best seller ships in one standard size." : "This design ships in one fixed standard size."}
                   </p>
                 </>
               ) : (
                 <>
                   <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <div className="flex justify-between items-center mb-1.5 flex-wrap gap-1">
-                        <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider">Height</label>
-                        {errors.height && (
-                          <span className="text-xs font-semibold text-red-600">{errors.height}</span>
-                        )}
-                      </div>
-                      <input
-                        type="number"
-                        name="height"
-                        value={customDetails.height}
-                        onChange={handleCustomChange}
-                        className={`w-full border-2 rounded-xl p-4 outline-none transition-all font-bold no-spinner ${
-                          errors.height
-                            ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
-                            : "border-gray-100 focus:border-[#E59500] focus:ring-1 focus:ring-[#E59500]"
-                        }`}
-                      />
-                    </div>
                     <div>
                       <div className="flex justify-between items-center mb-1.5 flex-wrap gap-1">
                         <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider">Width</label>
@@ -625,7 +607,26 @@ const Checkout = () => {
                         className={`w-full border-2 rounded-xl p-4 outline-none transition-all font-bold no-spinner ${
                           errors.width
                             ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
-                            : "border-gray-100 focus:border-[#E59500] focus:ring-1 focus:ring-[#E59500]"
+                            : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
+                        }`}
+                      />
+                    </div>
+                    <div>
+                      <div className="flex justify-between items-center mb-1.5 flex-wrap gap-1">
+                        <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider">Height</label>
+                        {errors.height && (
+                          <span className="text-xs font-semibold text-red-600">{errors.height}</span>
+                        )}
+                      </div>
+                      <input
+                        type="number"
+                        name="height"
+                        value={customDetails.height}
+                        onChange={handleCustomChange}
+                        className={`w-full border-2 rounded-xl p-4 outline-none transition-all font-bold no-spinner ${
+                          errors.height
+                            ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
+                            : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
                         }`}
                       />
                     </div>
@@ -652,10 +653,10 @@ const Checkout = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between flex-wrap gap-2">
-                    <h3 className="text-lg font-bold text-[#2C3E50] flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-decorom-obsidian flex items-center gap-2">
                       <span
                         className={`w-8 h-8 font-bold rounded-full flex items-center justify-center text-sm ${
-                          hasDeliveryErrors ? "bg-red-100 text-red-600" : "bg-[#FFFDD0] text-[#E59500]"
+                          hasDeliveryErrors ? "bg-red-100 text-red-600" : "bg-decorom-linen text-decorom-bronze"
                         }`}
                       >
                         3
@@ -691,7 +692,7 @@ const Checkout = () => {
                         className={`w-full border-2 rounded-xl p-3 outline-none transition-all font-medium ${
                           errors.fullName
                             ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
-                            : "border-gray-100 focus:border-[#E59500] focus:ring-1 focus:ring-[#E59500]"
+                            : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
                         }`}
                       />
                     </div>
@@ -717,7 +718,7 @@ const Checkout = () => {
                         className={`w-full border-2 rounded-xl p-3 outline-none transition-all font-medium ${
                           errors.email
                             ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
-                            : "border-gray-100 focus:border-[#E59500] focus:ring-1 focus:ring-[#E59500]"
+                            : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
                         }`}
                       />
                     </div>
@@ -743,7 +744,7 @@ const Checkout = () => {
                         className={`w-full border-2 rounded-xl p-3 outline-none transition-all font-medium ${
                           errors.phone
                             ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
-                            : "border-gray-100 focus:border-[#E59500] focus:ring-1 focus:ring-[#E59500]"
+                            : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
                         }`}
                       />
                     </div>
@@ -770,7 +771,7 @@ const Checkout = () => {
                       className={`w-full border-2 rounded-xl p-4 outline-none transition-all resize-none font-medium ${
                         errors.address
                           ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
-                          : "border-gray-100 focus:border-[#E59500] focus:ring-1 focus:ring-[#E59500]"
+                          : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
                       }`}
                     />
                   </div>
@@ -797,7 +798,7 @@ const Checkout = () => {
                         className={`w-full border-2 rounded-xl p-3 outline-none transition-all font-medium ${
                           errors.city
                             ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
-                            : "border-gray-100 focus:border-[#E59500] focus:ring-1 focus:ring-[#E59500]"
+                            : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
                         }`}
                       />
                     </div>
@@ -824,7 +825,7 @@ const Checkout = () => {
                         className={`w-full border-2 rounded-xl p-3 outline-none transition-all font-medium ${
                           errors.pincode
                             ? "border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-950"
-                            : "border-gray-100 focus:border-[#E59500] focus:ring-1 focus:ring-[#E59500]"
+                            : "border-gray-100 focus:border-decorom-obsidian focus:ring-1 focus:ring-decorom-gold"
                         }`}
                       />
                     </div>
@@ -836,7 +837,7 @@ const Checkout = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-8 bg-white text-[#E59500] border border-[#E59500] hover:bg-[#E59500] hover:text-white font-bold py-4 rounded-xl shadow-md transition-all duration-300 active:scale-95 text-base tracking-wide uppercase disabled:opacity-50 cursor-pointer"
+              className="w-full mt-8 bg-decorom-gold hover:bg-decorom-gold-hover text-decorom-obsidian border border-decorom-gold font-bold py-4 rounded-xl shadow-md transition-all duration-300 active:scale-95 text-base tracking-wide uppercase disabled:opacity-50 cursor-pointer"
             >
               {loading ? "Processing..." : "Checkout →"}
             </button>

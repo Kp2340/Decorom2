@@ -12,7 +12,7 @@ export const PROMO_CODES = {
     expiryMode: "END_OF_DAY",
     isActive: true,
     label: "New Visit Offer",
-    description: "₹500 off your first order above ₹2,500. Valid till midnight today!",
+    description: "Flat ₹500 off orders ₹2,500+ with code NEW500.",
     badgeColor: "green",
     icon: "🎁",
   },

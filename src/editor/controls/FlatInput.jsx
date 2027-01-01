@@ -20,7 +20,7 @@ const FlatInput = memo(({ value, onChange, zone, disabled = false }) => {
 
   return (
     <div className="mb-4">
-      <label className="block text-xs font-semibold text-[#2C3E50] mb-1">
+      <label className="block text-xs font-semibold text-decorom-obsidian mb-1">
         {zone?.label || "Flat / House No."}
         <span className="text-slate-400 font-normal ml-1">(Optional)</span>
       </label>
@@ -30,8 +30,8 @@ const FlatInput = memo(({ value, onChange, zone, disabled = false }) => {
         onChange={handleChange}
         disabled={disabled}
         placeholder="e.g., A-501"
-        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-[#2C3E50]
-          focus:outline-none focus:ring-2 focus:ring-[#E59500] focus:border-[#E59500]
+        className="w-full px-3 py-2 border border-decorom-input-border/60 rounded-lg text-sm text-decorom-obsidian
+          focus:outline-none focus:ring-2 focus:ring-decorom-gold focus:border-decorom-obsidian
           disabled:bg-gray-100 disabled:cursor-not-allowed transition-all"
         autoComplete="off"
       />

@@ -7,6 +7,7 @@
   "scripts": {
     "prebuild": "node scripts/generate-sitemap.mjs",
     "build": "vite build",
+    "postbuild": "node scripts/prerender-routes.mjs",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
     "lint": "eslint .",
     "preview": "vite preview --host",
@@ -26,7 +27,7 @@
     "react-dom": "19.2.7",
     "react-helmet-async": "3.0.0",
     "react-lazy-load-image-component": "1.6.3",
-    "react-router-dom": "7.18.4",
+    "react-router-dom": "7.18.7",
     "swiper": "14.0.5"
   },
   "devDependencies": {
@@ -46,5 +47,8 @@
     "vite": "8.3.5",
     "vite-plugin-image-optimizer": "2.0.3",
     "vitest": "4.1.12"
+  },
+  "overrides": {
+    "css-what": ">=8.1.0"
   }
 }

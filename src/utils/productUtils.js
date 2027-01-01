@@ -22,10 +22,10 @@ export const getDisplayPrice = (product, calculatedPrice = 0) => {
   return calculatedPrice > 0 ? calculatedPrice : (product.basePrice ?? product.price ?? 0);
 };
 
-/** Parses a stored `defaultSize` such as "24x12" or "24 * 12" into `{ width, height }`. */
+/** Parses a stored `defaultSize` such as "24x12", "24 × 12", or "24 * 12" into `{ width, height }`. */
 export const parseDefaultSize = (sizeStr) => {
   if (!sizeStr || typeof sizeStr !== "string") return { width: 0, height: 0 };
-  const match = sizeStr.toLowerCase().match(/(\d+)\s*[x*]\s*(\d+)/);
+  const match = sizeStr.match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/i);
   if (!match) return { width: 0, height: 0 };
   return { width: Number(match[1]) || 0, height: Number(match[2]) || 0 };
 };

@@ -1,12 +1,13 @@
 import React from "react";
 import SEO from "../components/SEO";
+import { CONTACT_EMAIL, CONTACT_WHATSAPP_URL } from "../constants/contact";
 
 const RefundPolicy = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
       <SEO
         title="Refund & Cancellation Policy"
-        description="Decorom's policy on bespoke custom nameplates, 24-hour damaged item reporting, transit replacements, and quality guarantees."
+        description="Decorom's policy on bespoke custom nameplates, 48-hour WhatsApp photo/video transit-damage replacement guarantee, and cancellations."
         keywords="decorom refund policy, custom nameplate replacement ahmedabad, return policy decorom"
         url="https://www.decorom.in/refund-policy"
       />
@@ -28,20 +29,28 @@ const RefundPolicy = () => {
 
         <section>
           <h2 className="text-xl font-semibold mb-3 text-black">
-            2. Damaged or Defective Items
+            2. Free 48-Hour Transit-Damage Replacement Guarantee
           </h2>
           <p>
-            Refunds are only processed for damaged/defective items reported
-            within <strong>24 hours of delivery</strong>. If you receive a
-            damaged item, please contact us immediately with photographic
-            evidence at{" "}
+            If your nameplate arrives damaged in transit or has a manufacturing defect, you are covered by our{" "}
+            <strong>48-hour free transit-damage replacement guarantee</strong>. Please share photo or unboxing video proof within{" "}
+            <strong>48 hours of delivery</strong> on{" "}
             <a
-              href="mailto:decorom213@gmail.com"
-              className="text-blue-600 hover:underline"
+              href={CONTACT_WHATSAPP_URL("Hello Decorom! I need help with a transit-damaged order.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-decorom-bronze font-medium hover:underline"
             >
-              decorom213@gmail.com
+              WhatsApp
+            </a>{" "}
+            or email us at{" "}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="text-decorom-bronze font-medium hover:underline"
+            >
+              {CONTACT_EMAIL}
             </a>
-            .
+            , and we will craft and ship a free replacement at no extra cost.
           </p>
         </section>
 

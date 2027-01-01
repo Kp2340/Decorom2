@@ -1,4 +1,5 @@
 import { Phone } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { CONTACT_WHATSAPP_URL, CONTACT_PHONE } from "../constants/contact";
 
 const WhatsAppIcon = () => (
@@ -7,14 +8,18 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-const FloatingButtons = () => (
-  <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2 sm:gap-3 items-end">
+const FloatingButtons = () => {
+  const { pathname } = useLocation();
+  const isProductDetail = /^\/products\/[^/]+\/?$/.test(pathname);
+
+  return (
+  <div className={`fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-50 ${isProductDetail ? "hidden sm:flex" : "flex"} flex-col gap-2 sm:gap-3 items-end`}>
     {/* Call button */}
     <a
       href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}
       title={`Call us: ${CONTACT_PHONE}`}
       aria-label="Call Decorom"
-      className="group relative flex items-center justify-center rounded-full bg-[#10B981] hover:bg-[#E59500] text-white shadow-lg transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#E59500] focus:ring-offset-2 w-10 h-10 sm:w-12 sm:h-12"
+      className="group relative flex items-center justify-center rounded-full bg-decorom-success hover:bg-decorom-gold text-white hover:text-decorom-obsidian shadow-lg transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-decorom-gold focus:ring-offset-2 w-10 h-10 sm:w-12 sm:h-12"
     >
       <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
       {/* Tooltip */}
@@ -30,7 +35,7 @@ const FloatingButtons = () => (
       rel="noopener noreferrer"
       title="Chat on WhatsApp"
       aria-label="Chat with Decorom on WhatsApp"
-      className="group relative flex items-center justify-center rounded-full bg-[#25D366] hover:bg-[#E59500] text-white shadow-xl shadow-green-600/30 hover:shadow-[#E59500]/30 transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-offset-2 w-11 h-11 sm:w-13 sm:h-13"
+      className="group relative flex items-center justify-center rounded-full bg-decorom-whatsapp hover:bg-decorom-gold text-white hover:text-decorom-obsidian shadow-xl shadow-black/20 hover:shadow-decorom-gold/30 transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-decorom-gold focus:ring-offset-2 w-11 h-11 sm:w-13 sm:h-13"
     >
       <WhatsAppIcon />
       {/* Tooltip */}
@@ -39,6 +44,7 @@ const FloatingButtons = () => (
       </span>
     </a>
   </div>
-);
+  );
+};
 
 export default FloatingButtons;

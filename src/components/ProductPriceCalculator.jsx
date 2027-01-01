@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { calculateFinalPrice } from "../utils/pricingUtils";
 import { isFixedPrice, parseDefaultSize as parseSize } from "../utils/productUtils";
+import { BEST_SELLER_IDS } from "../config/bestSellers";
 
 /**
  * ProductPriceCalculator
@@ -18,6 +19,7 @@ import { isFixedPrice, parseDefaultSize as parseSize } from "../utils/productUti
 const ProductPriceCalculator = ({ product, onChange, externalDimensions = null }) => {
   const { basePrice = 0, defaultSize, material = "" } = product || {};
   const fixed = isFixedPrice(product);
+  const isBestSeller = BEST_SELLER_IDS.includes(product?.id);
 
   const defaultDims = useMemo(() => parseSize(defaultSize), [defaultSize]);
 
@@ -111,20 +113,22 @@ const ProductPriceCalculator = ({ product, onChange, externalDimensions = null }
   // Fixed SKU: one price, one size, nothing to configure.
   if (fixed) {
     return (
-      <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 mt-4">
-        <h4 className="text-base font-bold mb-3 text-[#2C3E50]">Best Seller — Fixed Price</h4>
+      <div className="bg-decorom-alabaster p-4 rounded-xl border border-decorom-border mt-4">
+        <h4 className="text-base font-bold mb-3 text-decorom-obsidian">
+          {isBestSeller ? "Best Seller — Fixed Price" : "Fixed Size & Price"}
+        </h4>
 
-        <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2">
-          <span className="text-sm font-medium text-[#334155]">Size</span>
-          <span className="text-sm font-bold text-[#2C3E50]">
-            {defaultDims.height || "?"}" × {defaultDims.width || "?"}"
+        <div className="flex items-center justify-between rounded-lg border border-decorom-border bg-white px-3 py-2">
+          <span className="text-sm font-medium text-decorom-stone">Size (Width × Height)</span>
+          <span className="text-sm font-bold text-decorom-obsidian">
+            {defaultDims.width || "?"}" × {defaultDims.height || "?"}"
           </span>
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-200 pt-3">
-          <span className="font-medium text-[#334155]">Price:</span>
+        <div className="flex items-center justify-between border-t border-decorom-border pt-3">
+          <span className="font-medium text-decorom-stone">Price:</span>
           <div className="text-right">
-            <span className="text-2xl font-bold text-[#2C3E50]">
+            <span className="text-2xl font-bold text-decorom-obsidian">
               ₹{Number(basePrice).toLocaleString("en-IN")}
             </span>
             <p className="text-[10px] text-slate-400">Inclusive of all taxes</p>
@@ -135,27 +139,14 @@ const ProductPriceCalculator = ({ product, onChange, externalDimensions = null }
   }
 
   return (
-    <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 mt-4">
-      <h4 className="text-base font-bold mb-3 text-[#2C3E50]">
+    <div className="bg-decorom-alabaster p-4 rounded-xl border border-decorom-border mt-4">
+      <h4 className="text-base font-bold mb-3 text-decorom-obsidian">
         Interactive Price Calculator
       </h4>
 
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
-          <label className="block text-xs font-semibold text-[#2C3E50] mb-1">
-            Height (inch)
-          </label>
-          <input
-            type="number"
-            min="1"
-            max="96"
-            value={height}
-            onChange={(e) => setHeight(e.target.value)}
-            className="w-full border rounded-lg px-3 py-2 border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#E59500] focus:border-[#E59500] text-sm text-[#2C3E50] bg-white transition-all"
-          />
-        </div>
-        <div>
-          <label className="block text-xs font-semibold text-[#2C3E50] mb-1">
+          <label className="block text-xs font-semibold text-decorom-obsidian mb-1">
             Width (inch)
           </label>
           <input
@@ -164,20 +155,33 @@ const ProductPriceCalculator = ({ product, onChange, externalDimensions = null }
             max="96"
             value={width}
             onChange={(e) => setWidth(e.target.value)}
-            className="w-full border rounded-lg px-3 py-2 border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#E59500] focus:border-[#E59500] text-sm text-[#2C3E50] bg-white transition-all"
+            className="w-full border rounded-lg px-3 py-2 border-decorom-input-border/60 focus:outline-none focus:ring-2 focus:ring-decorom-gold focus:border-decorom-obsidian text-sm text-decorom-obsidian bg-white transition-all"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-decorom-obsidian mb-1">
+            Height (inch)
+          </label>
+          <input
+            type="number"
+            min="1"
+            max="96"
+            value={height}
+            onChange={(e) => setHeight(e.target.value)}
+            className="w-full border rounded-lg px-3 py-2 border-decorom-input-border/60 focus:outline-none focus:ring-2 focus:ring-decorom-gold focus:border-decorom-obsidian text-sm text-decorom-obsidian bg-white transition-all"
           />
         </div>
       </div>
 
-      <div className="space-y-2.5 border-t border-slate-200 pt-3 mb-4">
+      <div className="space-y-2.5 border-t border-decorom-border pt-3 mb-4">
         <label className="flex items-center space-x-3 cursor-pointer group">
           <input
             type="checkbox"
             checked={withLighting}
             onChange={(e) => setWithLighting(e.target.checked)}
-            className="w-4 h-4 rounded text-[#E59500] accent-[#E59500] focus:ring-[#E59500]"
+            className="w-4 h-4 rounded text-decorom-bronze accent-decorom-bronze focus:ring-decorom-gold"
           />
-          <span className="text-xs sm:text-sm text-[#334155] font-medium group-hover:text-[#2C3E50]">
+          <span className="text-xs sm:text-sm text-decorom-stone font-medium group-hover:text-decorom-obsidian">
             Include LED Lighting (Warm/White)
           </span>
         </label>
@@ -187,9 +191,9 @@ const ProductPriceCalculator = ({ product, onChange, externalDimensions = null }
             type="checkbox"
             checked={withFitting}
             onChange={(e) => setWithFitting(e.target.checked)}
-            className="w-4 h-4 rounded text-[#E59500] accent-[#E59500] focus:ring-[#E59500]"
+            className="w-4 h-4 rounded text-decorom-bronze accent-decorom-bronze focus:ring-decorom-gold"
           />
-          <span className="text-xs sm:text-sm text-[#334155] font-medium group-hover:text-[#2C3E50]">
+          <span className="text-xs sm:text-sm text-decorom-stone font-medium group-hover:text-decorom-obsidian">
             Professional Installation (+₹500)
           </span>
         </label>
@@ -199,13 +203,13 @@ const ProductPriceCalculator = ({ product, onChange, externalDimensions = null }
         <p>Dimensions: 1x1" to 96x96" | Material: {material || "Standard"}</p>
       </div>
 
-      <div className="flex items-center justify-between border-t border-slate-200 pt-3">
-        <span className="text-xs sm:text-sm font-semibold text-[#334155]">Total Calculated Price:</span>
+      <div className="flex items-center justify-between border-t border-decorom-border pt-3">
+        <span className="text-xs sm:text-sm font-semibold text-decorom-stone">Total Calculated Price:</span>
         <div className="text-right">
-          <span className="text-2xl font-bold text-[#2C3E50]">
+          <span className="text-2xl font-bold text-decorom-obsidian">
             ₹{finalPrice.toLocaleString("en-IN")}
           </span>
-          <p className="text-[10px] text-emerald-700 font-medium">✓ Inclusive of all taxes & free design</p>
+          <p className="text-[10px] text-decorom-success font-medium">✓ Inclusive of all taxes & free design</p>
         </div>
       </div>
     </div>

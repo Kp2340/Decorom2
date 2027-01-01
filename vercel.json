@@ -10,28 +10,25 @@
       ],
       "destination": "https://www.decorom.in/$1",
       "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/ai-catalog.json",
-      "destination": "/ai-catalog.json"
+      "source": "/.well-known/:file(llms\\.txt|llms-full\\.txt|ai-catalog\\.json)",
+      "destination": "/:file"
     },
     {
-      "source": "/llms.txt",
-      "destination": "/llms.txt"
+      "source": "/.well-known/:path*",
+      "destination": "/.well-known/:path*"
     },
     {
-      "source": "/llms-full.txt",
-      "destination": "/llms-full.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "destination": "/sitemap.xml"
-    },
-    {
-      "source": "/robots.txt",
-      "destination": "/robots.txt"
+      "source": "/:file(ai-catalog\\.json|llms\\.txt|llms-full\\.txt|sitemap\\.xml|robots\\.txt)",
+      "destination": "/:file"
     },
     {
       "source": "/api",
@@ -113,7 +110,7 @@
     {
       "source": "/(.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.webp|.*\\.svg|.*\\.ico)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
       ]
     }
   ]

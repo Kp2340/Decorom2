@@ -118,15 +118,15 @@ const ImageCarousel = ({ images = [], videoUrl = null }) => {
                 </>
               ) : (
                 <>
-                  <Volume2 className="w-3.5 h-3.5 text-[#E59500]" />
+                  <Volume2 className="w-3.5 h-3.5 text-decorom-gold" />
                   <span>Mute</span>
                 </>
               )}
             </button>
 
             {/* Video Badge */}
-            <div className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-[#0F172A]/80 backdrop-blur-xs text-white text-[11px] font-semibold flex items-center gap-1.5 shadow-xs">
-              <Play className="w-3 h-3 fill-current text-[#E59500]" />
+            <div className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-decorom-obsidian/85 backdrop-blur-xs text-white text-[11px] font-semibold flex items-center gap-1.5 shadow-xs">
+              <Play className="w-3 h-3 fill-current text-decorom-gold" />
               <span>Craftsmanship Video</span>
             </div>
           </div>
@@ -163,7 +163,7 @@ const ImageCarousel = ({ images = [], videoUrl = null }) => {
           <button
             onClick={prevSlide}
             aria-label="Previous image"
-            className="absolute top-1/2 left-3 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-[#0F172A] hover:text-white text-[#2C3E50] shadow-md flex items-center justify-center transition-colors opacity-90 hover:opacity-100 cursor-pointer z-20"
+            className="absolute top-1/2 left-3 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-decorom-obsidian hover:text-white text-decorom-obsidian shadow-md flex items-center justify-center transition-colors opacity-90 hover:opacity-100 cursor-pointer z-20"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -171,7 +171,7 @@ const ImageCarousel = ({ images = [], videoUrl = null }) => {
           <button
             onClick={nextSlide}
             aria-label="Next image"
-            className="absolute top-1/2 right-3 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-[#0F172A] hover:text-white text-[#2C3E50] shadow-md flex items-center justify-center transition-colors opacity-90 hover:opacity-100 cursor-pointer z-20"
+            className="absolute top-1/2 right-3 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-decorom-obsidian hover:text-white text-decorom-obsidian shadow-md flex items-center justify-center transition-colors opacity-90 hover:opacity-100 cursor-pointer z-20"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -185,7 +185,7 @@ const ImageCarousel = ({ images = [], videoUrl = null }) => {
                 aria-label={`Go to slide ${index + 1}`}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                   index === current
-                    ? "w-6 bg-[#E59500]"
+                    ? "w-6 bg-decorom-gold"
                     : "w-2 bg-slate-300/80 hover:bg-slate-400"
                 }`}
               />

@@ -37,37 +37,37 @@ const CookieConsentBanner = () => {
       className="fixed bottom-3 left-3 right-3 md:left-auto md:right-4 md:bottom-4 md:max-w-sm z-50 bg-white/95 backdrop-blur-md border border-gray-200 shadow-2xl rounded-2xl p-3.5 md:p-4 transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
     >
       <div className="flex items-start gap-2.5">
-        <div className="p-1.5 bg-[#FFFDD0] text-[#E59500] rounded-lg shrink-0 mt-0.5">
+        <div className="p-1.5 bg-decorom-linen text-decorom-bronze rounded-lg shrink-0 mt-0.5">
           <ShieldCheck className="w-4 h-4" />
         </div>
-        <div className="flex-1 text-xs text-[#334155]">
-          <p className="font-semibold text-[#2C3E50] mb-0.5 text-xs">We value your privacy</p>
+        <div className="flex-1 text-xs text-decorom-stone">
+          <p className="font-semibold text-decorom-obsidian mb-0.5 text-xs">We value your privacy</p>
           <p className="leading-relaxed text-xs">
             We use cookies to improve experience and analyze traffic. Read our{" "}
-            <Link to="/privacy" className="text-[#E59500] underline font-medium hover:text-[#CC8400]">
+            <Link to="/privacy-policy" className="text-decorom-bronze underline font-medium hover:text-decorom-led-text">
               Privacy Policy
             </Link>.
           </p>
         </div>
         <button
           onClick={() => handleAccept("essential")}
-          className="text-slate-400 hover:text-slate-600 p-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E59500]"
+          className="text-slate-400 hover:text-decorom-obsidian p-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-decorom-bronze"
           aria-label="Close cookie banner"
         >
           <X className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      <div className="flex items-center gap-2 mt-3 pt-2.5 border-t border-slate-100">
+      <div className="flex items-center gap-2 mt-3 pt-2.5 border-t border-decorom-border">
         <button
           onClick={() => handleAccept("all")}
-          className="flex-1 px-3 py-1.5 bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-bold rounded-lg shadow-2xs transition-colors cursor-pointer"
+          className="flex-1 px-3 py-1.5 bg-decorom-obsidian hover:bg-decorom-obsidian-hover text-white text-xs font-bold rounded-lg shadow-2xs transition-colors cursor-pointer"
         >
           Accept All
         </button>
         <button
           onClick={() => handleAccept("essential")}
-          className="flex-1 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+          className="flex-1 px-3 py-1.5 bg-decorom-linen hover:bg-decorom-border text-decorom-obsidian text-xs font-semibold rounded-lg transition-colors cursor-pointer"
         >
           Essential Only
         </button>

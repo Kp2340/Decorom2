@@ -1,6 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { deleteProductImage } from "../api/admin.api";
 
+const unwrapEditorConfig = (raw) => {
+  let current = raw;
+  let depth = 0;
+  while (typeof current === "string" && depth < 25) {
+    const trimmed = current.trim();
+    if (!trimmed) return null;
+    try {
+      current = JSON.parse(trimmed);
+      depth += 1;
+    } catch {
+      return null;
+    }
+  }
+  return current && typeof current === "object" && !Array.isArray(current) ? current : null;
+};
+
 const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
   const [formData, setFormData] = useState({
     name: "",
@@ -13,6 +29,10 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
     // would silently make every newly created product a fixed-price SKU.
     customizable: true,
     featured: false,
+    ledAvailable: false,
+    religious: false,
+    gujaratiOrHindi: false,
+    officeDesk: false,
     editorConfig: "",
   });
   const [images, setImages] = useState([]); // File objects
@@ -149,9 +169,14 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         defaultSize: initialData.defaultSize || "",
         customizable: Boolean(initialData.customizable),
         featured: Boolean(initialData.featured),
-        editorConfig: initialData.editorConfig
-          ? JSON.stringify(initialData.editorConfig, null, 2)
-          : "",
+        ledAvailable: Boolean(initialData.ledAvailable ?? initialData.hasLight),
+        religious: Boolean(initialData.religious),
+        gujaratiOrHindi: Boolean(initialData.gujaratiOrHindi),
+        officeDesk: Boolean(initialData.officeDesk),
+        editorConfig: (() => {
+          const parsed = unwrapEditorConfig(initialData.editorConfig);
+          return parsed ? JSON.stringify(parsed, null, 2) : "";
+        })(),
       });
 
       // Handle existing images with IDs - backend returns 'images' array
@@ -271,15 +296,16 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
       return;
     }
 
-    // editorConfig MUST be sent as a JSON string inside the single "data" field.
-    // Validate it is valid JSON before sending (but keep it as a string).
-    if (formData.editorConfig) {
-      try {
-        JSON.parse(formData.editorConfig);
-      } catch {
+    // editorConfig MUST be sent as a single JSON-encoded string inside "data".
+    // Unwrap any accidentally double-escaped input before re-serializing once.
+    let serializedEditorConfig = "{}";
+    if (formData.editorConfig && formData.editorConfig.trim()) {
+      const parsedConfig = unwrapEditorConfig(formData.editorConfig);
+      if (!parsedConfig) {
         setError("Invalid JSON in Editor Config");
         return;
       }
+      serializedEditorConfig = JSON.stringify(parsedConfig);
     }
 
     const payload = {
@@ -291,7 +317,11 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
       ...(formData.defaultSize ? { defaultSize: formData.defaultSize } : {}),
       customizable: Boolean(formData.customizable),
       featured: Boolean(formData.featured),
-      editorConfig: formData.editorConfig || "{}", // backend expects string
+      ledAvailable: Boolean(formData.ledAvailable),
+      religious: Boolean(formData.religious),
+      gujaratiOrHindi: Boolean(formData.gujaratiOrHindi),
+      officeDesk: Boolean(formData.officeDesk),
+      editorConfig: serializedEditorConfig, // backend expects single JSON string
       imageOrder: existingImages
         .map((img) => img.id)
         .filter((id) => id && !String(id).startsWith("temp-") && !String(id).startsWith("link-")),
@@ -454,6 +484,36 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         </div>
       </div>
 
+      <div className="rounded-lg border border-decorom-border bg-decorom-alabaster p-4">
+        <p className="text-sm font-semibold text-decorom-obsidian mb-3">
+          Collection Flags
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          {[
+            { name: "ledAvailable", label: "LED Available" },
+            { name: "religious", label: "Religious / Vastu" },
+            { name: "gujaratiOrHindi", label: "Gujarati / Hindi" },
+            { name: "officeDesk", label: "Office / Desk" },
+          ].map((flag) => (
+            <label
+              key={flag.name}
+              htmlFor={flag.name}
+              className="flex items-center gap-2.5 text-sm font-medium text-decorom-obsidian cursor-pointer select-none"
+            >
+              <input
+                id={flag.name}
+                type="checkbox"
+                name={flag.name}
+                checked={formData[flag.name]}
+                onChange={handleChange}
+                className="h-4 w-4 rounded border-decorom-input-border accent-decorom-gold focus:ring-decorom-gold"
+              />
+              <span>{flag.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
       <div>
         <label className="block text-sm font-medium text-gray-700">
           Description
@@ -481,8 +541,8 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
                 defaultHeight: 8,
                 fonts: ["Cinzel", "Great Vibes", "Montserrat", "Playfair Display"],
                 textZones: [
-                  { id: "family_name", label: "Family Name / Main Text", placeholder: "The Patels", default: "The Patels" },
-                  { id: "house_number", label: "House Number / Flat No.", placeholder: "A-302", default: "A-302" }
+                  { id: "familyName", label: "Family Name / Main Text", placeholder: "The Patels", default: "The Patels" },
+                  { id: "flatNumber", label: "House Number / Flat No.", placeholder: "A-302", default: "A-302" }
                 ]
               };
               setFormData((prev) => ({

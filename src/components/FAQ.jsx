@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { ChevronDown, Search } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
@@ -86,11 +87,11 @@ const FAQ = () => {
     );
   }, [query]);
 
-  // Generate valid schema.org/FAQPage JSON-LD Structured Data
+  // Generate valid schema.org/FAQPage JSON-LD matching only visible FAQs
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: ALL_FAQS.map((faq) => ({
+    mainEntity: filteredFaqs.map((faq) => ({
       "@type": "Question",
       name: faq.q,
       acceptedAnswer: {
@@ -101,15 +102,15 @@ const FAQ = () => {
   };
 
   return (
-    <section className="py-14 bg-slate-50/70 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-slate-200 before:to-transparent">
+    <section className="py-14 bg-decorom-alabaster relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-decorom-border before:to-transparent">
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#2C3E50]">Frequently Asked Questions</h2>
-          <p className="text-[#334155] mt-1.5 text-sm">Everything you need to know before ordering.</p>
+          <h2 className="text-2xl md:text-3xl font-bold text-decorom-obsidian">Frequently Asked Questions</h2>
+          <p className="text-decorom-stone mt-1.5 text-sm">Everything you need to know before ordering.</p>
         </div>
 
         <div className="relative mb-6">
@@ -119,7 +120,7 @@ const FAQ = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search questions…"
-            className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-full text-sm text-[#2C3E50] focus:outline-none focus:ring-2 focus:ring-[#E59500] focus:border-[#E59500] transition-all"
+            className="w-full pl-10 pr-4 py-2.5 border border-decorom-input-border/60 rounded-full text-sm text-decorom-obsidian bg-white focus:outline-none focus:ring-2 focus:ring-decorom-gold focus:border-decorom-obsidian transition-all"
           />
         </div>
 
@@ -128,13 +129,13 @@ const FAQ = () => {
         ) : (
           <div className="space-y-2">
             {filteredFaqs.map((faq) => (
-              <div key={faq.q} className="border border-slate-200 rounded-xl overflow-hidden">
+              <div key={faq.q} className="border border-decorom-border rounded-xl overflow-hidden">
                 <button
-                  className="w-full flex items-center justify-between px-5 py-4 text-left bg-white hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#E59500] cursor-pointer"
+                  className="w-full flex items-center justify-between px-5 py-4 text-left bg-white hover:bg-decorom-linen/50 transition-colors focus:outline-none focus:ring-2 focus:ring-decorom-gold cursor-pointer"
                   onClick={() => setOpen(open === faq.q ? null : faq.q)}
                   aria-expanded={open === faq.q}
                 >
-                  <span className="font-semibold text-[#2C3E50] text-sm md:text-base pr-4">{faq.q}</span>
+                  <span className="font-semibold text-decorom-obsidian text-sm md:text-base pr-4">{faq.q}</span>
                   <ChevronDown
                     className="w-5 h-5 shrink-0 text-slate-400 transition-transform duration-300"
                     style={{ transform: open === faq.q ? "rotate(180deg)" : "rotate(0deg)" }}
@@ -145,7 +146,7 @@ const FAQ = () => {
                   className="overflow-hidden transition-all duration-300 ease-in-out"
                   style={{ maxHeight: open === faq.q ? "200px" : "0px" }}
                 >
-                  <p className="px-5 pb-4 pt-1 text-[#334155] text-sm leading-relaxed border-t border-slate-100">
+                  <p className="px-5 pb-4 pt-1 text-decorom-stone text-sm leading-relaxed border-t border-decorom-border/60">
                     {faq.a}
                   </p>
                 </div>
@@ -154,11 +155,11 @@ const FAQ = () => {
           </div>
         )}
 
-        <p className="text-center mt-7 text-sm text-[#334155]">
+        <p className="text-center mt-7 text-sm text-decorom-stone">
           Still have questions?{" "}
-          <a href="/contact" className="text-[#E59500] hover:text-[#CC8400] font-semibold hover:underline">
+          <Link to="/contact" className="text-decorom-bronze hover:text-decorom-led-text font-semibold hover:underline">
             Get in touch →
-          </a>
+          </Link>
         </p>
       </div>
     </section>

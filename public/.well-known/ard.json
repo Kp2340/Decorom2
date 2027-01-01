@@ -1,0 +1,92 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Decorom — Custom Designer Nameplates"
+  },
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:decorom:catalog:acrylic-nameplates",
+      "displayName": "Custom Acrylic Nameplates",
+      "type": "application/json",
+      "url": "https://www.decorom.in/category/acrylic",
+      "representativeQueries": [
+        "acrylic nameplate design for home",
+        "golden acrylic nameplate online ahmedabad",
+        "custom acrylic embossed flat door plate"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:decorom:catalog:wooden-nameplates",
+      "displayName": "Handcrafted Teak Wood Nameplates",
+      "type": "application/json",
+      "url": "https://www.decorom.in/category/wooden",
+      "representativeQueries": [
+        "wooden nameplate for bungalow",
+        "natural teak wood engraved nameplate",
+        "name plate for house ahmedabad"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:decorom:catalog:acp-nameplates",
+      "displayName": "Weatherproof ACP Nameplates",
+      "type": "application/json",
+      "url": "https://www.decorom.in/category/acp",
+      "representativeQueries": [
+        "acp nameplate for main gate",
+        "outdoor weatherproof nameplate",
+        "wood finish acp laser cut plate"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:decorom:catalog:mild-steel-nameplates",
+      "displayName": "Mild Steel Laser-Cut Nameplates",
+      "type": "application/json",
+      "url": "https://www.decorom.in/category/mild-steel",
+      "representativeQueries": [
+        "metal nameplate for villa gate",
+        "laser cut ms nameplate ahmedabad",
+        "powder coated steel outdoor sign"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:decorom:catalog:stainless-steel-nameplates",
+      "displayName": "SS 304 Stainless Steel Nameplates",
+      "type": "application/json",
+      "url": "https://www.decorom.in/category/stainless-steel",
+      "representativeQueries": [
+        "ss 304 stainless steel nameplate",
+        "gold pvd titanium coated nameplate",
+        "office executive metal door sign"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:decorom:catalog:resin-nameplates",
+      "displayName": "Handcrafted Resin Art Nameplates",
+      "type": "application/json",
+      "url": "https://www.decorom.in/category/resin",
+      "representativeQueries": [
+        "resin nameplate with ocean waves",
+        "handcrafted epoxy resin nameplate",
+        "geode crystal design resin board"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:decorom:studio:ahmedabad",
+      "displayName": "Custom Name Plate in Ahmedabad",
+      "type": "application/json",
+      "url": "https://www.decorom.in/name-plate-ahmedabad",
+      "representativeQueries": [
+        "custom name plate in ahmedabad",
+        "name plate maker ghatlodiya ahmedabad",
+        "house name plate shop ahmedabad"
+      ]
+    }
+  ]
+}

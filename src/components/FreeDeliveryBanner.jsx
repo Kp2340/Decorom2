@@ -1,31 +1,19 @@
 import { Truck } from "lucide-react";
-import useCountdown from "../hooks/useCountdown";
-import useFreeDeliveryOffer from "../hooks/useFreeDeliveryOffer";
 
 /**
- * "Free delivery until midnight" headline with a live countdown.
- *
- * Styled on TrustBadges.jsx (the existing full-width yellow strip) rather than introduced as a
- * site-wide announcement bar: Header.jsx is `fixed h-16`, App.jsx compensates with `pt-16`, and
- * Hero.jsx hardcodes `calc(100vh - 64px)`, so a global bar would mean editing all three.
+ * Free delivery & WhatsApp proof announcement banner.
  *
  * @param {"strip"|"inline"} variant  strip = full-width page banner, inline = inside a card
  */
 const FreeDeliveryBanner = ({ variant = "strip", className = "" }) => {
-  const offer = useFreeDeliveryOffer();
-  const { label, expired } = useCountdown(offer.deadline);
-
-  if (!offer.active || expired) return null;
-
   if (variant === "inline") {
     return (
       <div
-        className={`flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-3 py-2 ${className}`}
+        className={`flex items-center gap-2 rounded-xl border border-decorom-border bg-decorom-linen px-3 py-2 ${className}`}
       >
-        <Truck className="h-4 w-4 shrink-0 text-green-700" aria-hidden="true" />
-        <p className="text-[11px] font-bold leading-snug text-green-800">
-          FREE delivery on this best seller —{" "}
-          <span className="font-mono tabular-nums text-rose-600">{label}</span> left
+        <Truck className="h-4 w-4 shrink-0 text-decorom-bronze" aria-hidden="true" />
+        <p className="text-[11px] font-semibold leading-snug text-decorom-obsidian">
+          Free delivery on fixed-price designs &amp; orders above ₹2,000 · Order before 4 PM for next-day WhatsApp design proof
         </p>
       </div>
     );
@@ -33,17 +21,15 @@ const FreeDeliveryBanner = ({ variant = "strip", className = "" }) => {
 
   return (
     <section
-      className={`border-y border-amber-200/80 bg-[#FFFDD0] py-3 ${className}`}
-      aria-live="polite"
+      className={`border-y border-decorom-border bg-decorom-linen py-3 ${className}`}
     >
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 text-center">
-        <Truck className="h-5 w-5 text-[#2C3E50]" aria-hidden="true" />
-        <p className="text-sm font-bold uppercase tracking-wide text-[#2C3E50]">
-          Free delivery on all best sellers
+        <Truck className="h-5 w-5 text-decorom-obsidian" aria-hidden="true" />
+        <p className="text-sm font-bold uppercase tracking-wide text-decorom-obsidian">
+          Free delivery on fixed-price designs &amp; orders above ₹2,000
         </p>
-        <p className="text-xs font-semibold text-[#334155]">
-          Limited time offer ·{" "}
-          <span className="font-mono tabular-nums font-bold text-[#E59500]">{label}</span> left
+        <p className="text-xs font-semibold text-decorom-stone">
+          Order before 4 PM for next-day WhatsApp design proof
         </p>
       </div>
     </section>
